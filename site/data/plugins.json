@@ -1384,7 +1384,7 @@
     },
     {
       "name": "wstack",
-      "version": "0.13.1",
+      "version": "0.13.2",
       "sourceUrl": "https://github.com/21-BreakinCode/wStack",
       "taglineHtml": "A task workflow: confirm the spec, execute, verify with evidence, deliver",
       "summaryHtml": "<p>wStack runs each task as one pipeline in its own herdr session. It keeps task notes in your Obsidian vault and posts evidence on the pull request. Handover commands pass work between sessions. Service contracts record how each service works, and a drift check finds contracts that no longer match the code.</p>",
@@ -1501,6 +1501,52 @@
         }
       ],
       "changelog": [
+        {
+          "version": "0.13.2",
+          "date": "2026-11-29",
+          "changes": [
+            {
+              "type": "fix",
+              "html": "A Secret file whose key ends in <code>.yml</code>, <code>.yaml</code>, or <code>.json</code> gives one gate key per leaf, like a ConfigMap file. Other Secret files stay one key."
+            },
+            {
+              "type": "fix",
+              "html": "Container env in a StatefulSet, DaemonSet, Job, or CronJob goes through the key gate and into the env file. Before, only a Deployment's env did."
+            },
+            {
+              "type": "fix",
+              "html": "A values template can loop over a Vault list field and read nested Vault fields such as <code>.Data.data.mongo.uri</code>. The static render seeds lists and nested maps. A short item from Vault stays a Vault key, so it needs <code>swap</code> or <code>allow_real</code>."
+            },
+            {
+              "type": "fix",
+              "html": "An env var with <code>valueFrom.secretKeyRef</code> or <code>valueFrom.configMapKeyRef</code> gets its value from the chart's Secret or ConfigMap."
+            },
+            {
+              "type": "fix",
+              "html": "<code>Edges: none</code> is a complete feature header, for a stack of one app. A run with no real edge says that it proved no cross-service call."
+            },
+            {
+              "type": "feat",
+              "html": "<code>outside:</code> in the root slice's <code>stack.yaml</code> keeps neighbors out of the stack. Their edges become stub edges and outside edges."
+            },
+            {
+              "type": "feat",
+              "html": "If exactly one env repo tree is clean and at <code>origin/&lt;branch&gt;</code> on <code>origin/HEAD</code>, the build picks it with no question."
+            },
+            {
+              "type": "feat",
+              "html": "If a slice command or entrypoint does not hold the image CMD, <code>stack-up</code> prints a warning."
+            },
+            {
+              "type": "fix",
+              "html": "A slice folder with neither <code>stack.yaml</code> nor <code>compose.yml</code> counts as no slice."
+            },
+            {
+              "type": "feat",
+              "html": "A slice can declare <code>cdn: { bucket: &lt;name&gt; }</code>. The stack then serves that bucket of the storage emulator over HTTPS at <code>${WSTACK_CDN_HOST}</code>, with a throwaway local CA in <code>/render/cdn/</code>."
+            }
+          ]
+        },
         {
           "version": "0.13.1",
           "date": "2026-11-29",
