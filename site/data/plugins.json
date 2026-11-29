@@ -1384,7 +1384,7 @@
     },
     {
       "name": "wstack",
-      "version": "0.13.2",
+      "version": "0.13.3",
       "sourceUrl": "https://github.com/21-BreakinCode/wStack",
       "taglineHtml": "A task workflow: confirm the spec, execute, verify with evidence, deliver",
       "summaryHtml": "<p>wStack runs each task as one pipeline in its own herdr session. It keeps task notes in your Obsidian vault and posts evidence on the pull request. Handover commands pass work between sessions. Service contracts record how each service works, and a drift check finds contracts that no longer match the code.</p>",
@@ -1501,6 +1501,32 @@
         }
       ],
       "changelog": [
+        {
+          "version": "0.13.3",
+          "date": "2026-11-29",
+          "changes": [
+            {
+              "type": "fix",
+              "html": "A Secret <code>.yml</code>, <code>.yaml</code>, or <code>.json</code> entry splits into leaf keys in the render container too. The pinned yq 4.30.8 read the old pattern differently."
+            },
+            {
+              "type": "fix",
+              "html": "A glob <code>allow_real</code> never covers a Vault key. A Vault value needs an exact <code>allow_real</code> entry or a swap."
+            },
+            {
+              "type": "fix",
+              "html": "The static seed covers a Vault field read through a pipe, such as <code>.Data.data.webhook_url | sprig_b64enc</code>."
+            },
+            {
+              "type": "fix",
+              "html": "A static render failure prints the first consul-template or helm error line. A nil values key adds a hint about <code>render.values</code>. A real render still prints only the label."
+            },
+            {
+              "type": "fix",
+              "html": "Key names keep a Vault value that is a plain identifier, such as <code>service_account</code>. Values and logs stay redacted."
+            }
+          ]
+        },
         {
           "version": "0.13.2",
           "date": "2026-11-29",
