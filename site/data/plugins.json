@@ -1384,7 +1384,7 @@
     },
     {
       "name": "wstack",
-      "version": "0.13.3",
+      "version": "0.13.4",
       "sourceUrl": "https://github.com/21-BreakinCode/wStack",
       "taglineHtml": "A task workflow: confirm the spec, execute, verify with evidence, deliver",
       "summaryHtml": "<p>wStack runs each task as one pipeline in its own herdr session. It keeps task notes in your Obsidian vault and posts evidence on the pull request. Handover commands pass work between sessions. Service contracts record how each service works, and a drift check finds contracts that no longer match the code.</p>",
@@ -1501,6 +1501,44 @@
         }
       ],
       "changelog": [
+        {
+          "version": "0.13.4",
+          "date": "2026-11-29",
+          "changes": [
+            {
+              "type": "feat",
+              "html": "A paused job and a handover note link to each other. <code>/wstack:pause-work</code> writes a short &quot;Where it stands&quot; block into the linked handover note, for a person. The job folder stays the version for agents. <code>/wstack:continue-work</code> starts from a handover note too. A linked job is kept until its note is archived, and <code>/wstack:wrap-up-handovers</code> shows each linked job."
+            },
+            {
+              "type": "feat",
+              "html": "<code>stack.run(app, command, timeout, service, env)</code> starts a one-shot job of a slice service, for a service that only runs as a CronJob. The host checks each request, and the runner gets no Docker access."
+            },
+            {
+              "type": "feat",
+              "html": "<code>stack.stub(to_app, path, body, status)</code> sets a stub answer for one scenario. <code>stack.storage_put(bucket, path, data)</code> puts a file into the storage emulator."
+            },
+            {
+              "type": "fix",
+              "html": "The key gate runs after each render, before its table is offered. Every key that the gate stops on gets a table row."
+            },
+            {
+              "type": "fix",
+              "html": "A slice edit or a compose.yml edit on an up stack takes the stack down and rebuilds it."
+            },
+            {
+              "type": "fix",
+              "html": "The final scan no longer deletes a bundle for public text. Public service-account fields leave the secret list, text the person wrote does not count, and the report is redacted first. Each hit names its file, line, and Vault reference."
+            },
+            {
+              "type": "fix",
+              "html": "The command check compares shell tokens. The label <code>wstack.cmd: own</code> skips it for a worker or init container."
+            },
+            {
+              "type": "change",
+              "html": "The table header reads &quot;Inputs hash&quot;, so each approved table asks for approval once more."
+            }
+          ]
+        },
         {
           "version": "0.13.3",
           "date": "2026-11-29",
