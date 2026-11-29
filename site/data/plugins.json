@@ -1384,7 +1384,7 @@
     },
     {
       "name": "wstack",
-      "version": "0.13.5",
+      "version": "0.13.6",
       "sourceUrl": "https://github.com/21-BreakinCode/wStack",
       "taglineHtml": "A task workflow: confirm the spec, execute, verify with evidence, deliver",
       "summaryHtml": "<p>wStack runs each task as one pipeline in its own herdr session. It keeps task notes in your Obsidian vault and posts evidence on the pull request. Handover commands pass work between sessions. Service contracts record how each service works, and a drift check finds contracts that no longer match the code.</p>",
@@ -1501,6 +1501,20 @@
         }
       ],
       "changelog": [
+        {
+          "version": "0.13.6",
+          "date": "2026-11-29",
+          "changes": [
+            {
+              "type": "fix",
+              "html": "http.har and the Pub/Sub taps keep an app name that equals a Vault value. Before, a stub path showed a Vault label there."
+            },
+            {
+              "type": "fix",
+              "html": "A real Vault key takes the field name that the static render named. Two Vault fields can hold one value, and the table named the first match before."
+            }
+          ]
+        },
         {
           "version": "0.13.5",
           "date": "2026-11-29",
