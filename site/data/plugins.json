@@ -1384,7 +1384,7 @@
     },
     {
       "name": "wstack",
-      "version": "0.13.4",
+      "version": "0.13.5",
       "sourceUrl": "https://github.com/21-BreakinCode/wStack",
       "taglineHtml": "A task workflow: confirm the spec, execute, verify with evidence, deliver",
       "summaryHtml": "<p>wStack runs each task as one pipeline in its own herdr session. It keeps task notes in your Obsidian vault and posts evidence on the pull request. Handover commands pass work between sessions. Service contracts record how each service works, and a drift check finds contracts that no longer match the code.</p>",
@@ -1501,6 +1501,36 @@
         }
       ],
       "changelog": [
+        {
+          "version": "0.13.5",
+          "date": "2026-11-29",
+          "changes": [
+            {
+              "type": "fix",
+              "html": "Report tables keep every cell after redaction, so report.html builds again."
+            },
+            {
+              "type": "fix",
+              "html": "A Vault value that equals an app name, a service name, or a stub path no longer replaces those names in the evidence."
+            },
+            {
+              "type": "fix",
+              "html": "A key from template text stays a literal in the real table. Before, a matching Vault value made it a Vault key."
+            },
+            {
+              "type": "fix",
+              "html": "The static gate skips the seed placeholder of a whole-secret read. The real gate checks the real leaves."
+            },
+            {
+              "type": "fix",
+              "html": "A CMD of <code>sh -c</code> or <code>bash -c</code> counts as shell form in the command check."
+            },
+            {
+              "type": "feat",
+              "html": "For a tree on its default branch, stack-build says that the tree gets no pre-push hook."
+            }
+          ]
+        },
         {
           "version": "0.13.4",
           "date": "2026-11-29",
