@@ -1,3 +1,8 @@
+## 3.0.1 — 2026-11-29
+
+- **fix:** `check_note.py` accepts a non-empty frontmatter `tags` property (list, inline list, or scalar) as the tag requirement. An inline tag on body line 1 stays valid. The failure text is now "no tags: need frontmatter tags or an inline tag line 1". `note-formats.md` documents both forms.
+- **fix:** the SessionStart primer tells Claude to wait for Obsidian to re-index after outside writes before `obsidian move`/`rename`, and to grep for nested `[[...[[` or the old link name afterward. Obsidian wrote links at stale offsets after outside writes.
+
 ## 3.0.0 — 2026-11-22
 
 - **BREAKING:** the handover commands moved to the wStack plugin. obsidian-kit no longer ships them, their hook, or their scripts. Install wStack 0.2.0 or later and use the new commands.

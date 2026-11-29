@@ -42,10 +42,19 @@ CONCEPT_OK = "---\nnote-type: concept\n---\n#domain/llm\n\n## Claude Subagents\n
 assert check_note("concept", "Claude__subagents.md", CONCEPT_OK) == []
 failures = check_note("concept", "x.md", "## Title\n" + "- line\n" * 50)
 assert "missing note-type property" in failures
-assert "line 1 is not a tag line" in failures
+assert "no tags: need frontmatter tags or an inline tag line 1" in failures
 assert "missing bold one-sentence claim" in failures
 assert any(failure.startswith("over one screen") for failure in failures)
 assert "missing Related:" in failures and "missing Sources:" not in failures
+# Tags: frontmatter list passes, inline line 1 passes, neither fails.
+NO_TAG_REASON = "no tags: need frontmatter tags or an inline tag line 1"
+BODY = "## T\n**Claim.**\n\nRelated: [[a]]\n"
+assert NO_TAG_REASON not in check_note("concept", "x.md", "---\nnote-type: concept\ntags:\n  - bucket/knowledge\n  - domain/http\n---\n\n" + BODY)
+assert NO_TAG_REASON not in check_note("concept", "x.md", "---\nnote-type: concept\ntags: [a/b]\n---\n" + BODY)
+assert NO_TAG_REASON not in check_note("concept", "x.md", "---\nnote-type: concept\n---\n#a/b\n\n" + BODY)
+assert NO_TAG_REASON in check_note("concept", "x.md", "---\nnote-type: concept\n---\n\n" + BODY)
+assert NO_TAG_REASON in check_note("concept", "x.md", "---\nnote-type: concept\ntags:\npublished: false\n---\n\n" + BODY)
+assert NO_TAG_REASON in check_note("concept", "x.md", "---\nnote-type: concept\ntags: []\n---\n\n" + BODY)
 # A bold claim may sit in a quote or a callout line.
 for claim_line in ("> **Claim.**", "> [!danger] **Claim.**"):
     quoted = f"---\nnote-type: concept\n---\n#t\n\n## T\n{claim_line}\n\nRelated: [[a]]\n"

@@ -1002,7 +1002,7 @@
     },
     {
       "name": "obsidian-kit",
-      "version": "3.0.0",
+      "version": "3.0.1",
       "sourceUrl": "https://github.com/21-BreakinCode/cc-plugins/tree/main/obsidian-kit",
       "taglineHtml": "One plugin for the vault: draw, format, tag",
       "summaryHtml": "<p>create-excali and update-excali build Excalidraw drawings through ExcalidrawAutomate, lint the geometry, and review the real PNG render. format-note writes and checks notes by their note-type (map, concept, takeaway, literature, fleeting) and keeps the ASCII-diagram and callout rules of the old visualize skill. migrate-notes sets note-type across a vault and renames map notes, as one approved plan. audit-tags finds false, duplicate, typo, and off-taxonomy tags and applies one approved rename plan with backups. session-wrap-up, session-pick-up, and session-recommend turn a working session into reflection take-aways and, after one approval, Zettelkasten cards in the vault. A dedicated skill writes and checks controlled Traditional Chinese inside the vault. A SessionStart hook primes Claude to treat the obsidian CLI as the source of truth. Vault opinions live in the vault file .obsidian-kit.json. No cross-plugin deps.</p>",
@@ -1064,6 +1064,20 @@
       "dependsOn": [],
       "config": [],
       "changelog": [
+        {
+          "version": "3.0.1",
+          "date": "2026-11-29",
+          "changes": [
+            {
+              "type": "fix",
+              "html": "<code>check_note.py</code> accepts a non-empty frontmatter <code>tags</code> property (list, inline list, or scalar) as the tag requirement. An inline tag on body line 1 stays valid. The failure text is now &quot;no tags: need frontmatter tags or an inline tag line 1&quot;. <code>note-formats.md</code> documents both forms."
+            },
+            {
+              "type": "fix",
+              "html": "the SessionStart primer tells Claude to wait for Obsidian to re-index after outside writes before <code>obsidian move</code>/<code>rename</code>, and to grep for nested <code>[[...[[</code> or the old link name afterward. Obsidian wrote links at stale offsets after outside writes."
+            }
+          ]
+        },
         {
           "version": "3.0.0",
           "date": "2026-11-22",

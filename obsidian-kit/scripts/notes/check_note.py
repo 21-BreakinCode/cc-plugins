@@ -13,6 +13,8 @@ from common.vault import VaultConfigError, find_vault_root, is_in_scope, load_co
 
 ONE_SCREEN_LINES = 45
 TAG_LINE = re.compile(r"^#[^\s#]")
+# A non-empty frontmatter `tags` property: `tags: a`, `tags: [a]`, or a `- a` list below `tags:`.
+FRONTMATTER_TAGS = re.compile(r"^tags:[ \t]*(\[\s*[^\]\s]|[^\s\[]|\n[ \t]*-[ \t]*\S)", re.MULTILINE)
 TITLE_LINE = re.compile(r"^#{1,2} \S")
 # The claim may sit in a quote or a callout: "> **x**", "> [!danger] **x**".
 BOLD_CLAIM = re.compile(r"^(>\s*(\[![\w-]+\]\s*)?)?\*\*.+\*\*")
@@ -31,8 +33,8 @@ def check_note(note_type: str, file_name: str, text: str, keep_map_name: bool = 
     failures = []
     if read_property(frontmatter, "note-type") is None:
         failures.append("missing note-type property")
-    if not TAG_LINE.match(body_lines[0]):
-        failures.append("line 1 is not a tag line")
+    if not TAG_LINE.match(body_lines[0]) and not FRONTMATTER_TAGS.search(frontmatter):
+        failures.append("no tags: need frontmatter tags or an inline tag line 1")
     if not any(TITLE_LINE.match(line) for line in body_lines):
         failures.append("missing # or ## title")
     if note_type in CLAIM_TYPES and not any(BOLD_CLAIM.match(line) for line in body_lines):

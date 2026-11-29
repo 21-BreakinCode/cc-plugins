@@ -1,7 +1,8 @@
 # Note formats by note-type
 
-Every in-scope note has `note-type:` in frontmatter and inline tags from the taxonomy
-on line 1 of the body. Tags come only from the `## Allowed` table of the taxonomy file
+Every in-scope note has `note-type:` in frontmatter and tags from the taxonomy. Both forms
+are valid: a non-empty `tags:` property in frontmatter, or inline tags on line 1 of the body
+(the templates below show the inline form). Tags come only from the `## Allowed` table of the taxonomy file
 (`taxonomyPath` in `.obsidian-kit.json`). If no tag fits, propose one and ask the user.
 
 ## map

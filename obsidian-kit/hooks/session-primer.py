@@ -10,6 +10,7 @@ PRIMER = """This project is an Obsidian vault (obsidian-kit).
 - read: read, search, search:context, outline, links, backlinks, tags, properties
 - write: create, append, prepend, property:set, property:remove
 - organize: move, rename, delete (delete moves to trash; wikilinks auto-update)
+- After files were written outside Obsidian, wait a few seconds for re-indexing before `move`/`rename` on notes they link to. After any move, grep the changed files for `[[...[[` or the old link name.
 - recover: history, history:read, history:restore, sync:history, sync:restore, diff
 - inspect: orphans, deadends, unresolved, vault, file, wordcount
 - develop: eval, dev:screenshot, dev:errors, dev:console, plugin:reload
