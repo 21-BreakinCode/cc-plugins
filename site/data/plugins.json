@@ -1398,7 +1398,7 @@
     },
     {
       "name": "wstack",
-      "version": "0.14.2",
+      "version": "0.14.3",
       "sourceUrl": "https://github.com/21-BreakinCode/wStack",
       "taglineHtml": "A task workflow: confirm the spec, execute, verify with evidence, deliver",
       "summaryHtml": "<p>wStack runs each task as one pipeline in its own herdr session. It keeps task notes in your Obsidian vault and posts evidence on the pull request. Handover commands pass work between sessions. Service contracts record how each service works, and a drift check finds contracts that no longer match the code.</p>",
@@ -1515,6 +1515,24 @@
         }
       ],
       "changelog": [
+        {
+          "version": "0.14.3",
+          "date": "2026-11-30",
+          "changes": [
+            {
+              "type": "fix",
+              "html": "A code task worktree starts at a fresh fetch of the remote default branch, not at the HEAD of the main checkout. Before, a checkout on a feature branch carried its unrelated commits into the task."
+            },
+            {
+              "type": "change",
+              "html": "<code>decision: interact</code> pages use answer-me-with-html <code>ask</code> blocks. You answer on the page, press Reply, and paste the reply into the chat, on a laptop and on a phone alike. The local answer server from 0.14.2 (<code>decision-ask.sh</code>) is gone, so nothing runs while a task waits. One page can hold several questions, and its title starts with the task slug, so pages of several tasks stay apart."
+            },
+            {
+              "type": "fix",
+              "html": "When the Goal names a ticket key, for example <code>CR-2887</code> or a Jira browse URL, the task branch is <code>&lt;email local part&gt;/&lt;ticket key&gt;/&lt;slug&gt;</code>, the form that ticket-key hooks read. Without a key it stays <code>wstack/&lt;slug&gt;</code>. <code>task_branch</code> in <code>spec.md</code> records the name, and Execute and Deliver read it. The exit-5 cleanup hint prints the real branch."
+            }
+          ]
+        },
         {
           "version": "0.14.2",
           "date": "2026-11-30",
