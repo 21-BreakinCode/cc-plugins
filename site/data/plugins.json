@@ -1398,7 +1398,7 @@
     },
     {
       "name": "wstack",
-      "version": "0.14.5",
+      "version": "0.14.6",
       "sourceUrl": "https://github.com/21-BreakinCode/wStack",
       "taglineHtml": "A task workflow: confirm the spec, execute, verify with evidence, deliver",
       "summaryHtml": "<p>wStack runs each task as one pipeline in its own herdr session. It keeps task notes in your Obsidian vault and posts evidence on the pull request. Handover commands pass work between sessions. Service contracts record how each service works, and a drift check finds contracts that no longer match the code.</p>",
@@ -1515,6 +1515,16 @@
         }
       ],
       "changelog": [
+        {
+          "version": "0.14.6",
+          "date": "2026-12-01",
+          "changes": [
+            {
+              "type": "fix",
+              "html": "The test suite passes under <code>/bin/bash</code> 3.2. Bash 3.2 brace-expands a quoted JSON object such as <code>&quot;{\\&quot;a\\&quot;: 1, \\&quot;b\\&quot;: 2}&quot;</code> inside <code>&quot;$(...)&quot;</code>. Because of that, 10 cases in three test files sent split JSON and failed. Some <code>refused</code> cases passed only because the split JSON was refused too. The runner and gate tests now turn brace expansion off, and the settings test reuses its <code>guard_reason</code> helper. The shipped scripts had no such failure under bash 3.2."
+            }
+          ]
+        },
         {
           "version": "0.14.5",
           "date": "2026-12-01",
