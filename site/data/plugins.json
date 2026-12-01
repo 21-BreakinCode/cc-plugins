@@ -1398,7 +1398,7 @@
     },
     {
       "name": "wstack",
-      "version": "0.14.6",
+      "version": "0.15.0",
       "sourceUrl": "https://github.com/21-BreakinCode/wStack",
       "taglineHtml": "A task workflow: confirm the spec, execute, verify with evidence, deliver",
       "summaryHtml": "<p>wStack runs each task as one pipeline in its own herdr session. It keeps task notes in your Obsidian vault and posts evidence on the pull request. Handover commands pass work between sessions. Service contracts record how each service works, and a drift check finds contracts that no longer match the code.</p>",
@@ -1515,6 +1515,44 @@
         }
       ],
       "changelog": [
+        {
+          "version": "0.15.0",
+          "date": "2026-12-01",
+          "changes": [
+            {
+              "type": "feat",
+              "html": "Gate is the theme of every page that <code>scripts/render-page.sh</code> renders: spec, review, retro, decision, board, and stack report. <code>themes/notion.json</code> is gone. <code>--theme-file</code> still sets another theme."
+            },
+            {
+              "type": "feat",
+              "html": "<code>templates/page-guide.md</code> is the one page guide for every page. A page opens with a callout that holds the answer, and a page that needs an answer ends with an ask."
+            },
+            {
+              "type": "feat",
+              "html": "You approve a spec with the Reply button. <code>spec.html</code> ends with the ask &quot;Approve this spec?&quot;. A Reply pick of Approve or a typed <code>approve</code> approves. An untouched ask never approves."
+            },
+            {
+              "type": "feat",
+              "html": "Every task stops at the ship ask &quot;Ship this task?&quot; on <code>review.html</code>, with the options Deliver, Fix first, and Hold. The new status is <code>awaiting-ship</code>, and the new stop stage is <code>ship</code>. A typed <code>deliver</code>, <code>fix first</code>, or <code>hold</code> also works. Your Deliver sets <code>ship_approved_at</code> in <code>report.md</code> and approves every target, a merge included. Claude never sets it."
+            },
+            {
+              "type": "feat",
+              "html": "With <code>decision: sleep</code> or <code>away: on</code>, Claude answers the ship ask. It picks Deliver for a passing task with no blocking finding, and Hold otherwise. It records a <code>ship</code> row in the Decisions table. The risk judge still judges each target that needs approval. The final reply lists every Decisions row."
+            },
+            {
+              "type": "feat",
+              "html": "The retro page has an ask that picks the proposals to apply. The vault note holds no ask block."
+            },
+            {
+              "type": "change",
+              "html": "The stack report starts with a callout &quot;N of M scenarios pass&quot; and shows a status cell for each scenario."
+            },
+            {
+              "type": "change",
+              "html": "Mobile artifacts stay as they are. Release 0.16.0 removes them."
+            }
+          ]
+        },
         {
           "version": "0.14.6",
           "date": "2026-12-01",
