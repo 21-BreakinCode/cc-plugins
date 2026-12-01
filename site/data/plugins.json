@@ -1398,7 +1398,7 @@
     },
     {
       "name": "wstack",
-      "version": "0.15.0",
+      "version": "0.16.0",
       "sourceUrl": "https://github.com/21-BreakinCode/wStack",
       "taglineHtml": "A task workflow: confirm the spec, execute, verify with evidence, deliver",
       "summaryHtml": "<p>wStack runs each task as one pipeline in its own herdr session. It keeps task notes in your Obsidian vault and posts evidence on the pull request. Handover commands pass work between sessions. Service contracts record how each service works, and a drift check finds contracts that no longer match the code.</p>",
@@ -1451,6 +1451,10 @@
         {
           "name": "pause-work",
           "descriptionHtml": "Pause the work of this session."
+        },
+        {
+          "name": "phone-link",
+          "descriptionHtml": "Print a phone link for a wStack page, served by answer-me-with-html over Tailscale."
         },
         {
           "name": "run-retro",
@@ -1515,6 +1519,64 @@
         }
       ],
       "changelog": [
+        {
+          "version": "0.16.0",
+          "date": "2026-12-01",
+          "changes": [
+            {
+              "type": "feat",
+              "html": "<code>/wstack:phone-link [page]</code> prints a phone link for a wStack page. With no page, it takes the newest page under <code>~/.wstack/pages/</code>. It copies the page into the answer-me-with-html pages folder and prints the <code>am serve</code> link. If <code>am serve</code> does not run, it prints the command that starts it (<code>am serve --tailscale --port 8765 --secret-file ~/.wstack/am-serve-secret</code>) and exits 3. A server without <code>--tailscale</code> also gives exit 3, because a phone cannot open a <code>127.0.0.1</code> link. It never starts the server itself. If you set the am <code>pages_dir</code> setting, the copy goes there."
+            },
+            {
+              "type": "change",
+              "html": "With <code>device: mobile</code> or <code>--mobile</code>, the spec, review, and decision pages each get a phone link, not a Claude artifact. If no server runs, the task tells you the start command and goes on. Remote Control for task sessions stays."
+            },
+            {
+              "type": "change",
+              "html": "<code>render-page.sh</code> and <code>phone-link.sh</code> find am.mjs the same way, through <code>scripts/lib/am_path.sh</code>."
+            },
+            {
+              "type": "change",
+              "html": "The artifact rule <code>skills/start-task/references/mobile.md</code> and the <code>mobile-publish</code> eval are gone."
+            },
+            {
+              "type": "change",
+              "html": "The <code>dev_mode</code> values in <code>wStack.yaml</code> are now <code>local_only</code> and <code>to_remote</code>. <code>local_only</code> keeps every step on this computer, and it replaces <code>quiet</code>. <code>to_remote</code> lets steps reach the remote (push, pull request, deploy, upload), and it replaces <code>work</code>. The default is <code>to_remote</code> Mon-Fri 9:00-18:30, else <code>local_only</code>."
+            },
+            {
+              "type": "change",
+              "html": "The old names <code>quiet</code> and <code>work</code> still work. <code>/wstack:mode status</code> shows the new name and asks you to rename the old one, for example <code>dev_mode: to_remote (wStack.yaml, old name work: rename it)</code>."
+            },
+            {
+              "type": "change",
+              "html": "<code>/wstack:mode set dev_mode</code> takes only <code>local_only</code>, <code>to_remote</code>, or <code>default</code>. It refuses <code>work</code> and <code>quiet</code> and names the new value. The quiet-mode hold message now says <code>/wstack-set dev_mode to_remote</code>. Quiet mode itself keeps its name: the flag <code>~/.wstack/quiet</code> and <code>/wstack:mode quiet on|off</code> do not change."
+            },
+            {
+              "type": "fix",
+              "html": "The spec tag also covers the spec frontmatter and the contract gate patch. The keys that the flow writes while the page is open (<code>status</code>, <code>approved_at</code>, <code>session_ids</code>, <code>paused_from</code>) stay out. The ship tag also covers the spec body and, for a <code>code</code> task, the commit of the task worktree. A task that waits at an ask during the update gets &quot;no answer&quot; for its next Reply once. Type the answer, or answer on the new page."
+            },
+            {
+              "type": "fix",
+              "html": "A failed hash tool makes <code>page-head.sh</code> exit 2. Before, it printed a question with an empty tag."
+            },
+            {
+              "type": "fix",
+              "html": "The goal on the spec page ends at the first sentence again, also before a lowercase word."
+            },
+            {
+              "type": "fix",
+              "html": "Approve and Deliver ask back only the comments that no earlier Reply of the task holds. answer-me-with-html restores old comments from the browser, and those are not asked again. <code>scripts/reply-comments.sh</code> finds the new comments. Change and Fix first also take only the new comments. If none is left, Claude asks what to change."
+            },
+            {
+              "type": "feat",
+              "html": "A typed <code>cancel</code> at the ship stop writes the retro note and cancels the task, like Cancel at the retry limit."
+            },
+            {
+              "type": "fix",
+              "html": "A failing loop in <code>tests/test_skills.sh</code> no longer ends the whole test file."
+            }
+          ]
+        },
         {
           "version": "0.15.0",
           "date": "2026-12-01",
