@@ -48,15 +48,15 @@ Two parts form one loop. An edit → eval → keep/discard engine improves code,
 
 ## Review & Design
 
-### [code-reviewer](./code-reviewer/README.md) · `v3.0.0`
+### [code-reviewer](./code-reviewer/README.md) · `v3.1.0`
 
 *Multi-agent PR review with a per-repo policy layer*
 
-Runs five reviewers in parallel on a PR: correctness, tests, security, ops, and simplicity (ponytail and /simplify rules). If the repo has a local review policy, a sixth reviewer cites the repo's own red-flags, pitfalls, and hotspots. Includes `refresh-policy`, which learns that policy from merged git and PR history. After the report, it builds a local review page that you read step by step: architecture diagrams before and after the PR, then each finding with the real code as evidence. You choose a call for each finding and paste the reply into the chat. Claude posts the GitHub review after your approval.
+Runs five reviewers in parallel on a PR: correctness, tests, security, ops, and simplicity (ponytail and /simplify rules). If the repo has a local review policy, a sixth reviewer cites the repo's own red-flags, pitfalls, and hotspots. Includes `refresh-policy`, which learns that policy from merged git and PR history. After the report, it builds a local review page in the Night Shift theme: architecture diagrams before and after the PR, then each finding with the real code and inline diffs as evidence. You answer on the page and paste the reply into the chat. Each reply makes a new page version that shows what changed and answers your questions. Claude posts the GitHub review after your approval. `/code-reviewer:re-review` checks the earlier findings against new commits, and `/code-reviewer:clean` deletes the reviews of merged PRs. The review page is inspired by and built with answer-me-with-html (MIT) by QingYunA.
 
 **Install** · `claude plugin install code-reviewer@21-breakincode`
 
-**Commands** · `/code-reviewer:review-pr`
+**Commands** · `/code-reviewer:clean` · `/code-reviewer:re-review` · `/code-reviewer:review-pr`
 
 ### [receipts](./receipts/README.md) · `v0.6.0`
 

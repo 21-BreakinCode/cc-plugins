@@ -283,19 +283,27 @@
     },
     {
       "name": "code-reviewer",
-      "version": "3.0.0",
+      "version": "3.1.0",
       "sourceUrl": "https://github.com/21-BreakinCode/cc-plugins/tree/main/code-reviewer",
       "taglineHtml": "Multi-agent PR review with a per-repo policy layer",
-      "summaryHtml": "<p>Runs five reviewers in parallel on a PR: correctness, tests, security, ops, and simplicity (ponytail and /simplify rules). If the repo has a local review policy, a sixth reviewer cites the repo's own red-flags, pitfalls, and hotspots. Includes <code>refresh-policy</code>, which learns that policy from merged git and PR history. After the report, it builds a local review page that you read step by step: architecture diagrams before and after the PR, then each finding with the real code as evidence. You choose a call for each finding and paste the reply into the chat. Claude posts the GitHub review after your approval.</p>",
+      "summaryHtml": "<p>Runs five reviewers in parallel on a PR: correctness, tests, security, ops, and simplicity (ponytail and /simplify rules). If the repo has a local review policy, a sixth reviewer cites the repo's own red-flags, pitfalls, and hotspots. Includes <code>refresh-policy</code>, which learns that policy from merged git and PR history. After the report, it builds a local review page in the Night Shift theme: architecture diagrams before and after the PR, then each finding with the real code and inline diffs as evidence. You answer on the page and paste the reply into the chat. Each reply makes a new page version that shows what changed and answers your questions. Claude posts the GitHub review after your approval. <code>/code-reviewer:re-review</code> checks the earlier findings against new commits, and <code>/code-reviewer:clean</code> deletes the reviews of merged PRs. The review page is inspired by and built with answer-me-with-html (MIT) by QingYunA.</p>",
       "zhTW": {
         "taglineHtml": "多代理 PR 審查，加上各 repo 自己的審查政策",
-        "summaryHtml": "<p>外掛在 PR 上平行執行五個審查員。五個審查員負責正確性、測試、安全、維運與簡潔度。簡潔度審查採用 ponytail 與 /simplify 規則。如果 repo 有本地審查政策，第六個審查員會引用它。政策記錄該 repo 自己的警訊、陷阱與熱點。<code>refresh-policy</code> 從已合併的 git 與 PR 歷史學習這份政策。報告之後，外掛會建立一個本地審查頁面，讓你一步一步閱讀。頁面先用架構圖呈現 PR 前後的變化，再逐一列出發現，並用真實程式碼當證據。你為每個發現選擇處理方式，再把回覆貼回對話。你核准後，Claude 在 GitHub 發布審查。</p>"
+        "summaryHtml": "<p>外掛在 PR 上平行執行五個審查員。五個審查員負責正確性、測試、安全、維運與簡潔度。簡潔度審查採用 ponytail 與 /simplify 規則。如果 repo 有本地審查政策，第六個審查員會引用它。政策記錄該 repo 自己的警訊、陷阱與熱點。<code>refresh-policy</code> 從已合併的 git 與 PR 歷史學習這份政策。報告之後，外掛會用 Night Shift 主題建立一個本地審查頁面。頁面先用架構圖呈現 PR 前後的變化，再逐一列出發現，並用真實程式碼與行內 diff 當證據。你在頁面上作答，再把回覆貼回對話。每次回覆都會產生新版頁面，頂端列出變更並回答你的問題。你核准後，Claude 在 GitHub 發布審查。<code>/code-reviewer:re-review</code> 用新的 commit 檢查先前的發現，<code>/code-reviewer:clean</code> 刪除已合併 PR 的審查。審查頁面的靈感與建置工具來自 QingYunA 的 answer-me-with-html（MIT 授權）。</p>"
       },
       "category": "review",
       "install": "claude plugin install code-reviewer@21-breakincode",
       "update": "claude plugin marketplace update 21-breakincode && claude plugin update code-reviewer@21-breakincode",
       "oneLiner": "Multi-agent PR review: five common reviewers (correctness, tests, security, ops, simplicity) plus an optional repo-specific policy reviewer that reads a local .review-policy/ dir, then a step-by-step local review page with before/after architecture diagrams that posts your chosen GitHub review.",
       "commands": [
+        {
+          "name": "/code-reviewer:clean",
+          "descriptionHtml": "Delete the stored reviews and pages of merged PRs"
+        },
+        {
+          "name": "/code-reviewer:re-review",
+          "descriptionHtml": "Review a PR again after new commits: check the last findings and run the full review again"
+        },
         {
           "name": "/code-reviewer:review-pr",
           "descriptionHtml": "Multi-agent PR review with an interactive review page: five common reviewers plus an optional repo-specific policy layer"
@@ -316,6 +324,44 @@
         }
       ],
       "changelog": [
+        {
+          "version": "3.1.0",
+          "date": "2026-12-01",
+          "changes": [
+            {
+              "type": "feat",
+              "html": "the review page always uses the Night Shift theme, bundled in <code>lib/themes/night-shift.json</code>. Diff evidence uses the inline view: a changed line shows its removed and added words in one row."
+            },
+            {
+              "type": "feat",
+              "html": "<code>lib/am.mjs</code> is answer-me-with-html v0.6.4 (MIT). It embeds the Bangers font, so <code>lib/am-OFL-Bangers.txt</code> ships its SIL Open Font License 1.1. The README credits answer-me-with-html."
+            },
+            {
+              "type": "feat",
+              "html": "reviews stay in <code>~/.claude/code-reviewer/reviews/&lt;owner&gt;/&lt;repo&gt;/pr-&lt;number&gt;/round-&lt;n&gt;/</code>, not in a temp dir. <code>lib/review-store.sh</code> makes and finds the round dirs."
+            },
+            {
+              "type": "feat",
+              "html": "each pasted reply makes a new page version. The first panel shows what changed since the last version, and &quot;Your questions&quot; shows each question of the user with its answer. Earlier answers are suggested again. Each version stays in <code>history/</code>. The steps are in <code>references/reply-loop.md</code>."
+            },
+            {
+              "type": "feat",
+              "html": "a UserPromptSubmit hook finds the stored review of a pasted reply from the page title, so a reply works after <code>/compact</code>."
+            },
+            {
+              "type": "feat",
+              "html": "new <code>/code-reviewer:re-review &lt;pr&gt;</code>. The new <code>followup-checker</code> agent judges each earlier finding against the new commits and the author replies. At the same time, the full review runs again on the new head. The page opens with &quot;What changed since the last review&quot;."
+            },
+            {
+              "type": "feat",
+              "html": "new <code>/code-reviewer:clean</code>. It asks GitHub for the state of each stored PR. After your approval, it deletes the reviews of merged PRs. If you choose, it also deletes the reviews of closed PRs."
+            },
+            {
+              "type": "test",
+              "html": "tests for the review store, the clean script, the reply hook, page versions, and the follow-up panel."
+            }
+          ]
+        },
         {
           "version": "3.0.0",
           "date": "2026-11-11",
