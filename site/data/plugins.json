@@ -1444,7 +1444,7 @@
     },
     {
       "name": "wstack",
-      "version": "0.16.1",
+      "version": "0.17.0",
       "sourceUrl": "https://github.com/21-BreakinCode/wStack",
       "taglineHtml": "A task workflow: confirm the spec, execute, verify with evidence, deliver",
       "summaryHtml": "<p>wStack runs each task as one pipeline in its own herdr session. It keeps task notes in your Obsidian vault and posts evidence on the pull request. Handover commands pass work between sessions. Service contracts record how each service works, and a drift check finds contracts that no longer match the code.</p>",
@@ -1459,8 +1459,8 @@
       "commands": [],
       "skills": [
         {
-          "name": "board",
-          "descriptionHtml": "Show every open RD (a task session), the ones that wait for the user first, write a snapshot page, and close finished workspaces."
+          "name": "audit-review",
+          "descriptionHtml": "Bring the pull request feedback of a delivered wStack task back into the task."
         },
         {
           "name": "build-stack",
@@ -1565,6 +1565,48 @@
         }
       ],
       "changelog": [
+        {
+          "version": "0.17.0",
+          "date": "2026-12-02",
+          "changes": [
+            {
+              "type": "feat",
+              "html": "A task has one page, <code>$HOME/.wstack/pages/&lt;task_id&gt;/task.html</code>, with a sticky navbar: Design, Develop details, Review points, Decisions. It replaces <code>spec.html</code>, <code>review.html</code>, and <code>decision-&lt;n&gt;.html</code>. Every stage writes its section."
+            },
+            {
+              "type": "feat",
+              "html": "The vault task folder holds <code>task.md</code> at its root (status, page link, branch, pr, <code>shipped_head</code>, <code>audited_head</code>, <code>audited_at</code>). Every other task file is in <code>work/</code>."
+            },
+            {
+              "type": "feat",
+              "html": "<code>/wstack:start-task</code> runs in the current session. A <code>code</code> task gets a git worktree and the session enters it with <code>EnterWorktree</code>. If Claude Code refuses, it prints a <code>cd ... &amp;&amp; claude ...</code> line."
+            },
+            {
+              "type": "feat",
+              "html": "<code>/wstack:audit-review [task]</code> reads the task files and the pull request: new commits, base moves, new comments since <code>audited_at</code>, and CI checks. It runs the reviewer in audit mode and rebuilds Review points. It asks per mismatch (fix the code to the design, or update the design to the code) and per comment (fix, reply, or skip). It asks before it pushes, replies, and merges (<code>gh pr merge --merge</code>). Then the task is <code>delivered</code> (merged) or <code>cancelled</code> (closed)."
+            },
+            {
+              "type": "feat",
+              "html": "Deliver opens the pull request and sets the new status <code>in-review</code>."
+            },
+            {
+              "type": "change",
+              "html": "The sleep Decisions table reads <code>| Topic | Decision | Options with pros and cons | Impact scope |</code>, sorted high, medium, low."
+            },
+            {
+              "type": "breaking",
+              "html": "<code>/wstack:board</code>, its <code>--watch</code> option, and the board snapshot page are gone."
+            },
+            {
+              "type": "breaking",
+              "html": "<code>resume-task.sh</code>, the herdr task workspace, the per-task Claude session, the task-session Remote Control names, <code>scripts/lib/herdr.sh</code>, and the herdr preflight warning are gone. Run another Claude session to work on tasks in parallel."
+            },
+            {
+              "type": "breaking",
+              "html": "The <code>merge</code> deliver target is gone. Merge in <code>/wstack:audit-review</code>."
+            }
+          ]
+        },
         {
           "version": "0.16.1",
           "date": "2026-12-01",
