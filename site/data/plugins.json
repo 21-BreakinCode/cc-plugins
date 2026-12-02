@@ -1444,7 +1444,7 @@
     },
     {
       "name": "wstack",
-      "version": "0.17.0",
+      "version": "0.17.1",
       "sourceUrl": "https://github.com/21-BreakinCode/wStack",
       "taglineHtml": "A task workflow: confirm the spec, execute, verify with evidence, deliver",
       "summaryHtml": "<p>wStack runs each task as one pipeline in its own herdr session. It keeps task notes in your Obsidian vault and posts evidence on the pull request. Handover commands pass work between sessions. Service contracts record how each service works, and a drift check finds contracts that no longer match the code.</p>",
@@ -1565,6 +1565,16 @@
         }
       ],
       "changelog": [
+        {
+          "version": "0.17.1",
+          "date": "2026-12-02",
+          "changes": [
+            {
+              "type": "fix",
+              "html": "The settings template that <code>/wstack:init-service</code> writes now describes 0.17.0. <code>mobile</code> prints a phone link for the task page. <code>dev_mode</code> takes <code>to_remote</code> or <code>only_local</code>. <code>decision</code> names the Decisions section and the active section of the task page."
+            }
+          ]
+        },
         {
           "version": "0.17.0",
           "date": "2026-12-02",
