@@ -1444,7 +1444,7 @@
     },
     {
       "name": "wstack",
-      "version": "0.17.2",
+      "version": "0.17.3",
       "sourceUrl": "https://github.com/21-BreakinCode/wStack",
       "taglineHtml": "A task workflow: confirm the spec, execute, verify with evidence, deliver",
       "summaryHtml": "<p>wStack runs each task as one pipeline in its own herdr session. It keeps task notes in your Obsidian vault and posts evidence on the pull request. Handover commands pass work between sessions. Service contracts record how each service works, and a drift check finds contracts that no longer match the code.</p>",
@@ -1565,6 +1565,56 @@
         }
       ],
       "changelog": [
+        {
+          "version": "0.17.3",
+          "date": "2026-12-02",
+          "changes": [
+            {
+              "type": "fix",
+              "html": "<code>/wstack:audit-review</code> reads <code>blocking_findings</code> in <code>review.md</code> before the push and before the merge ask. A blocking finding from an earlier run now stops both, as a new one does. The audit lists it as a mismatch with the pick <code>fix code to design</code>, so a fix and its review can clear it."
+            },
+            {
+              "type": "fix",
+              "html": "<code>/wstack:audit-review</code> shows a comment from the same second as the last collect again. Before, such a comment never came back."
+            },
+            {
+              "type": "fix",
+              "html": "The Review points section of the task page keeps the labels Alignment, Mismatches, Comments, and Checks. <code>audit.md</code> now starts with a short <code>## Review points</code> summary."
+            },
+            {
+              "type": "fix",
+              "html": "After you approve the spec, the goal line of <code>task.md</code> holds the first sentence of the approved Goal. Before, it kept the rough idea from the launch. The new script <code>scripts/task-goal-set.sh</code> writes the line."
+            },
+            {
+              "type": "fix",
+              "html": "A launch that fails with exit 6 or 7 now also sets <code>task.md</code> to <code>cancelled</code>. Before, <code>task.md</code> stayed at <code>drafting</code>."
+            },
+            {
+              "type": "fix",
+              "html": "At the end of Deliver, the task page is built again. It shows the current status, and the ship ask is gone for the status <code>in-review</code> or <code>delivered</code>."
+            },
+            {
+              "type": "fix",
+              "html": "The review gate needs the Develop details section in <code>task.html</code>. The page of the spec step alone no longer passes."
+            },
+            {
+              "type": "fix",
+              "html": "A page build with no ask file keeps the open interact question on the page. An answered question file is renamed <code>ask-&lt;n&gt;.done.md</code>."
+            },
+            {
+              "type": "fix",
+              "html": "<code>/wstack:start-task</code> and <code>/wstack:audit-review</code> compare real paths. A session in a subfolder of the worktree, or under a symlink, no longer leaves and enters the worktree again."
+            },
+            {
+              "type": "fix",
+              "html": "A <code>HOME</code> that holds <code>|</code> or <code>&amp;</code> no longer breaks the page link in <code>task.md</code>."
+            },
+            {
+              "type": "docs",
+              "html": "The spec says that the audit drops the comments of your own gh login. Deliver says where the pull request number comes from. The retro file heading <code>## RD answers</code> is now <code>## Task answers</code>, and the docs say &quot;task session&quot; in place of &quot;RD&quot;. The ship-stop eval and a contract eval grader use the 0.17 words."
+            }
+          ]
+        },
         {
           "version": "0.17.2",
           "date": "2026-12-02",
