@@ -1444,7 +1444,7 @@
     },
     {
       "name": "wstack",
-      "version": "0.17.3",
+      "version": "0.18.0",
       "sourceUrl": "https://github.com/21-BreakinCode/wStack",
       "taglineHtml": "A task workflow: confirm the spec, execute, verify with evidence, deliver",
       "summaryHtml": "<p>wStack runs each task as one pipeline in its own herdr session. It keeps task notes in your Obsidian vault and posts evidence on the pull request. Handover commands pass work between sessions. Service contracts record how each service works, and a drift check finds contracts that no longer match the code.</p>",
@@ -1565,6 +1565,32 @@
         }
       ],
       "changelog": [
+        {
+          "version": "0.18.0",
+          "date": "2026-12-02",
+          "changes": [
+            {
+              "type": "feat",
+              "html": "The <code>wstack-settings</code> plugin is now part of this repository, in <code>mods/wstack-settings</code>, and the wstack marketplace lists it. Install it with <code>claude plugin install wstack-settings@wstack</code>. Before, it was a local mod outside the repository."
+            },
+            {
+              "type": "fix",
+              "html": "A press on a key in the band above the prompt now sticks. It always writes the other value to <code>wStack.yaml</code>. Before, a press on <code>dev_mode</code> sent the old names <code>work</code> and <code>quiet</code>, which <code>wstack-mode.sh set</code> refuses. A press on a value from the file went back to the time default, so the band showed <code>(auto)</code> again."
+            },
+            {
+              "type": "fix",
+              "html": "The band shows <code>(auto)</code> only for a time default. A <code>dev_mode</code> with an old name in the file shows without <code>(auto)</code>, and a press writes the new name. An invalid value shows <code>(invalid)</code>."
+            },
+            {
+              "type": "fix",
+              "html": "A press writes the other value of what the band shows. A hand edit of <code>wStack.yaml</code> or a new time default after the draw does not change that."
+            },
+            {
+              "type": "fix",
+              "html": "<code>wstack-mode.sh set</code> replaces the line that wStack reads. Before, a hand-written line with a comment, quotes, no space after the colon, or an invalid value stayed in place. The command then added a second line that wStack never read, so the value did not change. Now the command also removes such a second line."
+            }
+          ]
+        },
         {
           "version": "0.17.3",
           "date": "2026-12-02",
