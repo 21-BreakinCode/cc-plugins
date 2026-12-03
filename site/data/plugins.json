@@ -1444,7 +1444,7 @@
     },
     {
       "name": "wstack",
-      "version": "0.19.0",
+      "version": "0.20.0",
       "sourceUrl": "https://github.com/21-BreakinCode/wStack",
       "taglineHtml": "A task workflow: confirm the spec, execute, verify with evidence, deliver",
       "summaryHtml": "<p>wStack runs each task as one pipeline in its own herdr session. It keeps task notes in your Obsidian vault and posts evidence on the pull request. Handover commands pass work between sessions. Service contracts record how each service works, and a drift check finds contracts that no longer match the code.</p>",
@@ -1565,6 +1565,24 @@
         }
       ],
       "changelog": [
+        {
+          "version": "0.20.0",
+          "date": "2026-12-03",
+          "changes": [
+            {
+              "type": "breaking",
+              "html": "The settings band above the prompt is now part of the <code>wstack</code> plugin. One install gives you the workflow and the band. The marketplace no longer lists <code>wstack-settings</code>. If you installed it, run <code>claude plugin uninstall wstack-settings@wstack</code>, so only one band and one <code>/wstack-set</code> remain."
+            },
+            {
+              "type": "change",
+              "html": "The band shows in every project while <code>wstack</code> is on. A project with no <code>wStack.yaml</code> shows the <code>/wstack:init-service</code> hint. The band has no separate off switch."
+            },
+            {
+              "type": "change",
+              "html": "The band runs <code>scripts/wstack-mode.sh</code> of its own plugin, and it reads <code>vault_path</code> and <code>tasks_dir</code> from the <code>wstack</code> options. Before, it looked up the <code>wstack</code> install with <code>claude plugin list</code> and read the options from the settings files."
+            }
+          ]
+        },
         {
           "version": "0.19.0",
           "date": "2026-12-03",
