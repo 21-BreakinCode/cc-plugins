@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.8.0 - 2026-12-03
+
+- **feat:** add the "Prose edits → inline word diff" format rule. A prose line that keeps most of its words now shows as one bullet with the old words struck through and the new words in inline code, instead of a whole-line `diff` block.
+
 ## 0.7.0 - 2026-10-17
 
 - **feat:** add a Stop hook, `scripts/require-ask-picker.py`. When a turn ends with a plain-text question and did not call `AskUserQuestion`, the hook blocks the turn once and asks Claude to re-ask with the picker. It skips a second stop in a row (`stop_hook_active`), it obeys `CLAUDE_ADHD_REVIEW=0`, and it fails open on errors.

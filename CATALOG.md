@@ -70,7 +70,7 @@ A Stop hook that enforces provable claims. When the finished turn asserts a **FA
 
 ## Workflow & Handover
 
-### [adhd-review](./adhd-review/README.md) · `v0.7.0`
+### [adhd-review](./adhd-review/README.md) · `v0.8.0`
 
 *Action-first replies, blockers before FYI*
 

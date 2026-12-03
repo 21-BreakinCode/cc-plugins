@@ -67,6 +67,11 @@ above already stands subagents down, so this never leaks into an agent hop.
 -  const result = fetch(url)
 +  const result = await fetch(url, { signal })
 ```
+- **Prose edits → inline word diff.** When a line of prose keeps most of its words, do not
+  use a ````diff` block. Write the line once as a bullet. Strike the old words and put the
+  new words in inline code, so the eye lands on the change:
+
+  - proxy = a server ~~between the phone and the internet that relays its traffic~~ `that relays the phone's traffic to the internet.`
 - **Data/request flow path → flow diagram.** Pipeline-shaped movement (client → gateway →
   service → response) renders as a visual flow diagram with labeled nodes.
 - **Done/shipped work + what the user needs to check → done/action view.** Separate
