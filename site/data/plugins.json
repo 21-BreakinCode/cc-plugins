@@ -1529,9 +1529,7 @@
           "descriptionHtml": "Vault-wide daily wrap-up."
         }
       ],
-      "dependsOn": [
-        "answer-me-with-html@answer-me-with-html"
-      ],
+      "dependsOn": [],
       "config": [
         {
           "name": "vault_path",
