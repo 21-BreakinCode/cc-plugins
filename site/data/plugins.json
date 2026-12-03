@@ -1444,7 +1444,7 @@
     },
     {
       "name": "wstack",
-      "version": "0.18.0",
+      "version": "0.19.0",
       "sourceUrl": "https://github.com/21-BreakinCode/wStack",
       "taglineHtml": "A task workflow: confirm the spec, execute, verify with evidence, deliver",
       "summaryHtml": "<p>wStack runs each task as one pipeline in its own herdr session. It keeps task notes in your Obsidian vault and posts evidence on the pull request. Handover commands pass work between sessions. Service contracts record how each service works, and a drift check finds contracts that no longer match the code.</p>",
@@ -1565,6 +1565,20 @@
         }
       ],
       "changelog": [
+        {
+          "version": "0.19.0",
+          "date": "2026-12-03",
+          "changes": [
+            {
+              "type": "feat",
+              "html": "The <code>wstack-settings</code> band shows <code>task: &lt;task_id&gt;</code>, the open wStack task of the session, or <code>task: none</code>. A session that ran <code>/wstack:start-task</code> shows its task in any folder, also with no wStack worktree. A new session inside a worktree that wStack made shows the task of that worktree. A delivered or cancelled task does not show. <code>/wstack-set</code> with no arguments prints the same line. Update with <code>claude plugin install wstack-settings@wstack</code> (0.3.0)."
+            },
+            {
+              "type": "feat",
+              "html": "<code>wstack-mode.sh status</code> prints a last line, <code>task: &lt;task_id&gt;</code> or <code>task: none</code>. It reads the session id from <code>CLAUDE_CODE_SESSION_ID</code> and the vault from <code>WSTACK_VAULT_PATH</code>, else <code>CLAUDE_PLUGIN_OPTION_VAULT_PATH</code>. With no vault, the line is <code>task: none</code>."
+            }
+          ]
+        },
         {
           "version": "0.18.0",
           "date": "2026-12-02",
