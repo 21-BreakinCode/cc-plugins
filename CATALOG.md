@@ -94,7 +94,7 @@ apple-notes creates, reads, edits, moves, and deletes Apple Notes through the no
 
 *A task workflow: confirm the spec, execute, verify with evidence, deliver*
 
-wStack runs each task as one pipeline in its own herdr session. It keeps task notes in your Obsidian vault and posts evidence on the pull request. Handover commands pass work between sessions. Service contracts record how each service works, and a drift check finds contracts that no longer match the code.
+wStack runs each task as one pipeline in the Claude session where you start it. A code task gets its own git worktree. One task page holds the spec, the evidence, the guided diff, and the review. It keeps task notes in your Obsidian vault and posts evidence on the pull request. Handover commands pass work between sessions. Service contracts record how each service works, and a drift check finds contracts that no longer match the code.
 
 **Install** · `claude plugin marketplace add 21-BreakinCode/wStack && claude plugin install wstack@wstack`
 
