@@ -1551,7 +1551,43 @@
           "changes": [
             {
               "type": "breaking",
-              "html": "wStack has 8 skills that you start, not 15. The old names are gone. Use the new ones: | Old command | New command | |---|---| | <code>/wstack:init-org</code>, <code>/wstack:init-service</code>, <code>/wstack:mode init</code> | <code>/wstack:align-contract</code> | | <code>/wstack:open-contract</code> | <code>/wstack:contract</code> | | <code>/wstack:draw-contract</code> | <code>/wstack:contract &lt;service&gt; draw</code> | | <code>/wstack:continue-work</code> | <code>/wstack:start-task --continue</code> | | <code>/wstack:audit-review &lt;task_id&gt;</code> | <code>/wstack:start-task --task &lt;task_id&gt;</code> | | <code>/wstack:build-stack</code>, <code>/wstack:run-stack</code> | <code>/wstack:stack</code> | | <code>/wstack:create-handover &lt;topic&gt;</code> | <code>/wstack:handover &lt;topic&gt;</code> | | <code>/wstack:wrap-up-handovers</code> | <code>/wstack:handover</code> | | <code>/wstack:phone-link</code> | <code>/wstack:mode phone</code> |"
+              "html": "wStack has 8 skills that you start, not 15. The old names are gone. The next bullets give the new name of each old command."
+            },
+            {
+              "type": "breaking",
+              "html": "<code>/wstack:init-org</code>, <code>/wstack:init-service</code>, and <code>/wstack:mode init</code> are now <code>/wstack:align-contract</code>."
+            },
+            {
+              "type": "breaking",
+              "html": "<code>/wstack:open-contract</code> is now <code>/wstack:contract</code>."
+            },
+            {
+              "type": "breaking",
+              "html": "<code>/wstack:draw-contract</code> is now <code>/wstack:contract &lt;service&gt; draw</code>."
+            },
+            {
+              "type": "breaking",
+              "html": "<code>/wstack:continue-work</code> is now <code>/wstack:start-task --continue</code>."
+            },
+            {
+              "type": "breaking",
+              "html": "<code>/wstack:audit-review &lt;task_id&gt;</code> is now <code>/wstack:start-task --task &lt;task_id&gt;</code>."
+            },
+            {
+              "type": "breaking",
+              "html": "<code>/wstack:build-stack</code> and <code>/wstack:run-stack</code> are now <code>/wstack:stack</code>."
+            },
+            {
+              "type": "breaking",
+              "html": "<code>/wstack:create-handover &lt;topic&gt;</code> is now <code>/wstack:handover &lt;topic&gt;</code>."
+            },
+            {
+              "type": "breaking",
+              "html": "<code>/wstack:wrap-up-handovers</code> is now <code>/wstack:handover</code>."
+            },
+            {
+              "type": "breaking",
+              "html": "<code>/wstack:phone-link</code> is now <code>/wstack:mode phone</code>."
             },
             {
               "type": "feat",
