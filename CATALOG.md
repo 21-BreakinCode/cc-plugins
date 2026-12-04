@@ -90,7 +90,7 @@ apple-notes creates, reads, edits, moves, and deletes Apple Notes through the no
 
 **Skills** · `apple-health` · `apple-notes`
 
-### [wstack](https://github.com/21-BreakinCode/wStack) · `v0.21.0`
+### [wstack](https://github.com/21-BreakinCode/wStack) · `v0.22.0`
 
 *A task workflow: confirm the spec, execute, verify with evidence, deliver*
 
@@ -98,7 +98,7 @@ wStack runs each task as one pipeline in the Claude session where you start it. 
 
 **Install** · `claude plugin marketplace add 21-BreakinCode/wStack && claude plugin install wstack@wstack`
 
-**Skills** · `audit-review` · `build-stack` · `continue-work` · `create-handover` · `draw-contract` · `init-org` · `init-service` · `mode` · `open-contract` · `pause-work` · `phone-link` · `run-retro` · `run-stack` · `start-task` · `wrap-up-handovers`
+**Skills** · `align-contract` · `contract` · `handover` · `mode` · `pause-work` · `run-retro` · `stack` · `start-task`
 
 ## Writing & Content
 
