@@ -19,6 +19,7 @@ Invoke one directly as `/obsidian-kit:<skill>`, or let it activate automatically
 - **`format-note`** — Write or check Obsidian notes by note-type (map, concept, takeaway, literature, fleeting).
 - **`migrate-notes`** — One-time vault migration to set note-type and rename map notes by plan approval.
 - **`obsidian-bases`** — Create and edit Obsidian Bases (.base files) with views, filters, formulas, and summaries.
+- **`obsidian-cli`** — Interact with Obsidian vaults using the Obsidian CLI to read, create, search, and manage notes, tasks, properties, and more.
 - **`obsidian-markdown`** — Create and edit Obsidian Flavored Markdown with wikilinks, embeds, callouts, properties, and other Obsidian-specific syntax.
 - **`session-pick-up`** — Use after wrap-up to turn chosen topic numbers into atomic Zettelkasten cards grounded in the session case and up to 3 web sources.
 - **`session-recommend`** — When several take-away topics compete, use this after wrap-up.

@@ -10,7 +10,8 @@ PREFIX_MIN_COVERAGE = 0.5
 
 
 def is_false_tag(tag: str) -> bool:
-    return tag[:1].isdigit() or bool(HEX_WITH_DIGIT.match(tag)) or bool(CJK_PUNCTUATION.search(tag))
+    starts_without_letter = tag[:1].isdigit() and not any(char.isalpha() for char in tag)
+    return starts_without_letter or bool(HEX_WITH_DIGIT.match(tag)) or bool(CJK_PUNCTUATION.search(tag))
 
 
 def is_allowed(tag: str, allowed: set[str]) -> bool:

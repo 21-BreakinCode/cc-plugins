@@ -112,7 +112,7 @@ Two skills. distill captures your voice from writing samples into a reusable ton
 
 **Skills** · `distill` · `rewrite`
 
-### [obsidian-kit](./obsidian-kit/README.md) · `v3.0.1`
+### [obsidian-kit](./obsidian-kit/README.md) · `v3.1.0`
 
 *One plugin for the vault: draw, format, tag*
 
@@ -120,4 +120,4 @@ create-excali and update-excali build Excalidraw drawings through ExcalidrawAuto
 
 **Install** · `claude plugin install obsidian-kit@21-breakincode`
 
-**Skills** · `audit-tags` · `create-excali` · `format-note` · `migrate-notes` · `obsidian-bases` · `obsidian-markdown` · `session-pick-up` · `session-recommend` · `session-wrap-up` · `simple-mandarin` · `update-excali`
+**Skills** · `audit-tags` · `create-excali` · `format-note` · `migrate-notes` · `obsidian-bases` · `obsidian-cli` · `obsidian-markdown` · `session-pick-up` · `session-recommend` · `session-wrap-up` · `simple-mandarin` · `update-excali`

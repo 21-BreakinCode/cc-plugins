@@ -1,3 +1,10 @@
+## 3.1.0 — 2026-12-05
+
+- **feat:** sync `obsidian-bases` and `obsidian-markdown` with upstream obsidianmd/obsidian-skills 1.2.3. Bases adds the kanban view, `groupOrder`, sorting rules, and inline `base` code blocks. In the top-level `properties:` block, a note property needs the `note.` prefix, or Obsidian ignores `displayName`. Markdown adds escaped alias pipes in tables and quoted wikilinks in YAML. It also adds the rule that aliases do not resolve links, the digit rule for tags, and colored highlights.
+- **feat:** vendor the upstream `obsidian-cli` skill, model-invoked only.
+- **fix:** if a tag starts with a digit but holds a letter, such as `2026-goals`, `audit-tags` no longer marks it as false. A tag of digits and punctuation only, such as `1984` or `124/126`, stays false.
+- **docs:** `NOTICE` points at obsidianmd/obsidian-skills 1.2.3.
+
 ## 3.0.1 — 2026-11-29
 
 - **fix:** `check_note.py` accepts a non-empty frontmatter `tags` property (list, inline list, or scalar) as the tag requirement. An inline tag on body line 1 stays valid. The failure text is now "no tags: need frontmatter tags or an inline tag line 1". `note-formats.md` documents both forms.

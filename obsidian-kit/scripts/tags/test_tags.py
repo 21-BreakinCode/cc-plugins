@@ -6,7 +6,7 @@ from taxonomy import add_rows, has_sections, parse_taxonomy
 # False tags from the LifeOS scan: hex color, commit hash, Jira number, list marker.
 for false_tag in ("0c8599", "4f67687", "13，我卻把", "1-", "3：IAInvLev", "124/126"):
     assert is_false_tag(false_tag), false_tag
-for real_tag in ("facade", "decade", "domain/db", "中文/閱讀", "lang/go"):
+for real_tag in ("facade", "decade", "domain/db", "中文/閱讀", "lang/go", "2026-goals", "1984book"):
     assert not is_false_tag(real_tag), real_tag
 
 assert is_allowed("lc/topic/DP", {"lc/*"})

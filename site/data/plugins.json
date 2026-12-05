@@ -1058,7 +1058,7 @@
     },
     {
       "name": "obsidian-kit",
-      "version": "3.0.1",
+      "version": "3.1.0",
       "sourceUrl": "https://github.com/21-BreakinCode/cc-plugins/tree/main/obsidian-kit",
       "taglineHtml": "One plugin for the vault: draw, format, tag",
       "summaryHtml": "<p>create-excali and update-excali build Excalidraw drawings through ExcalidrawAutomate, lint the geometry, and review the real PNG render. format-note writes and checks notes by their note-type (map, concept, takeaway, literature, fleeting) and keeps the ASCII-diagram and callout rules of the old visualize skill. migrate-notes sets note-type across a vault and renames map notes, as one approved plan. audit-tags finds false, duplicate, typo, and off-taxonomy tags and applies one approved rename plan with backups. session-wrap-up, session-pick-up, and session-recommend turn a working session into reflection take-aways and, after one approval, Zettelkasten cards in the vault. A dedicated skill writes and checks controlled Traditional Chinese inside the vault. A SessionStart hook primes Claude to treat the obsidian CLI as the source of truth. Vault opinions live in the vault file .obsidian-kit.json. No cross-plugin deps.</p>",
@@ -1093,6 +1093,10 @@
           "descriptionHtml": "Create and edit Obsidian Bases (.base files) with views, filters, formulas, and summaries."
         },
         {
+          "name": "obsidian-cli",
+          "descriptionHtml": "Interact with Obsidian vaults using the Obsidian CLI to read, create, search, and manage notes, tasks, properties, and more."
+        },
+        {
           "name": "obsidian-markdown",
           "descriptionHtml": "Create and edit Obsidian Flavored Markdown with wikilinks, embeds, callouts, properties, and other Obsidian-specific syntax."
         },
@@ -1120,6 +1124,28 @@
       "dependsOn": [],
       "config": [],
       "changelog": [
+        {
+          "version": "3.1.0",
+          "date": "2026-12-05",
+          "changes": [
+            {
+              "type": "feat",
+              "html": "sync <code>obsidian-bases</code> and <code>obsidian-markdown</code> with upstream obsidianmd/obsidian-skills 1.2.3. Bases adds the kanban view, <code>groupOrder</code>, sorting rules, and inline <code>base</code> code blocks. In the top-level <code>properties:</code> block, a note property needs the <code>note.</code> prefix, or Obsidian ignores <code>displayName</code>. Markdown adds escaped alias pipes in tables and quoted wikilinks in YAML. It also adds the rule that aliases do not resolve links, the digit rule for tags, and colored highlights."
+            },
+            {
+              "type": "feat",
+              "html": "vendor the upstream <code>obsidian-cli</code> skill, model-invoked only."
+            },
+            {
+              "type": "fix",
+              "html": "if a tag starts with a digit but holds a letter, such as <code>2026-goals</code>, <code>audit-tags</code> no longer marks it as false. A tag of digits and punctuation only, such as <code>1984</code> or <code>124/126</code>, stays false."
+            },
+            {
+              "type": "docs",
+              "html": "<code>NOTICE</code> points at obsidianmd/obsidian-skills 1.2.3."
+            }
+          ]
+        },
         {
           "version": "3.0.1",
           "date": "2026-11-29",
