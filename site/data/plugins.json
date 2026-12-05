@@ -1406,7 +1406,7 @@
     },
     {
       "name": "wstack",
-      "version": "0.25.0",
+      "version": "0.25.1",
       "sourceUrl": "https://github.com/21-BreakinCode/wStack",
       "taglineHtml": "A task workflow: confirm the spec, execute, verify with evidence, deliver",
       "summaryHtml": "<p>wStack runs each task as one pipeline in the Claude session where you start it. A code task gets its own git worktree. One task page holds the spec, the evidence, the guided diff, and the review. It keeps task notes in your Obsidian vault and posts evidence on the pull request. Handover commands pass work between sessions. Service contracts record how each service works, and a drift check finds contracts that no longer match the code. A risk map in each contract marks the files that are hard to undo, and sleep mode approves only a spec that is easy to undo.</p>",
@@ -1497,6 +1497,28 @@
         }
       ],
       "changelog": [
+        {
+          "version": "0.25.1",
+          "date": "2026-12-06",
+          "changes": [
+            {
+              "type": "feat",
+              "html": "<code>docs/why-and-how.md</code> maps each wStack part to the failure of a long-running agent that it stops, how it works, and the model weakness it bets on. It also lists the bets to test again at a model release. <code>CLAUDE.md</code> asks each change to a part to update it."
+            },
+            {
+              "type": "feat",
+              "html": "The verification plan is locked at approval. <code>review-check.sh lock &lt;task_dir&gt;</code> writes <code>plan_sha</code>, the sha256 of the lines under <code>## Verification plan</code>, into <code>spec.md</code>. Confirmation runs it at the spec approval, before any other change. <code>review-check.sh gate</code> fails when the plan changed after approval, for example with a new allowed skip. A task approved before 0.25.1 has no <code>plan_sha</code>, so the gate warns and still passes."
+            },
+            {
+              "type": "feat",
+              "html": "Execute orients before it works in a resumed session: the last run-log lines, <code>git log --oneline -20</code>, <code>git status --short</code>, and the fastest check of the verification plan as a smoke test. Execute fixes a broken baseline first and logs it as <code>baseline broken</code>."
+            },
+            {
+              "type": "docs",
+              "html": "<code>docs/roadmap.md</code> lists five ranked gaps from the research: a light path by task size, revert to a known good commit, a check list that the gate can match, reviewer calibration, and a stress test of one part at a time."
+            }
+          ]
+        },
         {
           "version": "0.25.0",
           "date": "2026-12-06",
