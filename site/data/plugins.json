@@ -1479,7 +1479,7 @@
     },
     {
       "name": "wstack",
-      "version": "0.24.3",
+      "version": "0.24.4",
       "sourceUrl": "https://github.com/21-BreakinCode/wStack",
       "taglineHtml": "A task workflow: confirm the spec, execute, verify with evidence, deliver",
       "summaryHtml": "<p>wStack runs each task as one pipeline in the Claude session where you start it. A code task gets its own git worktree. One task page holds the spec, the evidence, the guided diff, and the review. It keeps task notes in your Obsidian vault and posts evidence on the pull request. Handover commands pass work between sessions. Service contracts record how each service works, and a drift check finds contracts that no longer match the code. A risk map in each contract marks the files that are hard to undo, and sleep mode approves only a spec that is easy to undo.</p>",
@@ -1570,6 +1570,48 @@
         }
       ],
       "changelog": [
+        {
+          "version": "0.24.4",
+          "date": "2026-12-05",
+          "changes": [
+            {
+              "type": "change",
+              "html": "<code>tests/run-all.sh</code> runs 8 test files at a time, and the full suite takes about 5 minutes instead of about 13. <code>WSTACK_TEST_JOBS</code> sets the count. The slowest files of the last run start first. The times are in the git-ignored <code>tests/.last-times</code>."
+            },
+            {
+              "type": "change",
+              "html": "A file with the line <code># test-lane: serial</code> runs in one shared lane, one file after another. Four files that bind a port they chose first carry it."
+            },
+            {
+              "type": "change",
+              "html": "The runner prints each file's output as one block, then the 10 slowest files and the names of the failed files."
+            },
+            {
+              "type": "fix",
+              "html": "If a job of the runner is killed, the run still prints every other log and names each file that did not run."
+            },
+            {
+              "type": "fix",
+              "html": "A pipe into <code>grep -q</code> could make a check fail on a match: <code>grep -q</code> exits early, the writer gets SIGPIPE, and <code>pipefail</code> reports the pipe as failed. All 245 such checks now use <code>grep_all</code> from <code>tests/_assert.sh</code>, which reads all input."
+            },
+            {
+              "type": "fix",
+              "html": "The 8 wall-clock limits in the guard tests use <code>time_limit_ms</code>. The runner makes each limit three times longer when files share the CPU."
+            },
+            {
+              "type": "change",
+              "html": "<code>test_guard.sh</code> is split into <code>test_guard.sh</code>, <code>test_guard_quiet.sh</code>, and <code>test_guard_away.sh</code>, which share <code>tests/lib/guard_fixture.sh</code>. The 620 checks stay the same."
+            },
+            {
+              "type": "change",
+              "html": "The new <code>tests/test_run_all.sh</code> covers the runner: the exit code, the output blocks, the serial lane, the order, and a bad <code>WSTACK_TEST_JOBS</code>."
+            },
+            {
+              "type": "docs",
+              "html": "The README drops the Layout section and its diagram."
+            }
+          ]
+        },
         {
           "version": "0.24.3",
           "date": "2026-12-05",
