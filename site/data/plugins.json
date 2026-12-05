@@ -1479,7 +1479,7 @@
     },
     {
       "name": "wstack",
-      "version": "0.23.1",
+      "version": "0.24.0",
       "sourceUrl": "https://github.com/21-BreakinCode/wStack",
       "taglineHtml": "A task workflow: confirm the spec, execute, verify with evidence, deliver",
       "summaryHtml": "<p>wStack runs each task as one pipeline in the Claude session where you start it. A code task gets its own git worktree. One task page holds the spec, the evidence, the guided diff, and the review. It keeps task notes in your Obsidian vault and posts evidence on the pull request. Handover commands pass work between sessions. Service contracts record how each service works, and a drift check finds contracts that no longer match the code.</p>",
@@ -1570,6 +1570,36 @@
         }
       ],
       "changelog": [
+        {
+          "version": "0.24.0",
+          "date": "2026-12-05",
+          "changes": [
+            {
+              "type": "feat",
+              "html": "A service contract can hold a risk map: the optional section <code>sections.risk</code>. Each item names the paths where a change is hard to undo, with <code>paths</code>, <code>level</code>, and <code>undo</code>. The contract note and page show it as &quot;Risk map&quot;."
+            },
+            {
+              "type": "feat",
+              "html": "The contract reader proposes risk items in the gate patch for migrations, auth, payment, infrastructure, and public API paths. You approve them with the spec."
+            },
+            {
+              "type": "feat",
+              "html": "Confirmation rates each task with the new <code>scripts/risk_rate.py</code> and writes <code>undo_rating</code> in <code>spec.md</code> and an <code>Undo rating:</code> line under <code>## Scope</code>."
+            },
+            {
+              "type": "feat",
+              "html": "After the work, wStack rates the files that really changed. If the rating rose, the task stops for you."
+            },
+            {
+              "type": "feat",
+              "html": "Four facts let wStack approve a spec itself under <code>decision: sleep</code>: the undo rating is <code>low</code>, no step is non-undoable, the contract does not change, and no deliver target pushes or opens a pull request. Every other spec still waits for you."
+            },
+            {
+              "type": "fix",
+              "html": "The contract gate can add the <code>risk</code> section to a contract made before 0.24.0, and its undo removes the section again."
+            }
+          ]
+        },
         {
           "version": "0.23.1",
           "date": "2026-12-05",
