@@ -59,6 +59,8 @@ them by hand.
 - Regenerate with `./scripts/cicd.sh GEN`; the pre-commit hook runs it too.
 - `marketplace.json` and `content/plugins.content.json` MUST stay in lockstep —
   every marketplace plugin needs a matching content entry, or GEN throws.
+- Set `"excludeFromInstallAll": true` in a plugin's content entry to leave it
+  out of the "Install everything" and "Update everything" commands.
 - Commands and skills are harvested automatically from each plugin folder — do
   NOT list them in `content/plugins.content.json`. Commands whose description is
   marked `[DEPRECATED]` are excluded from the catalog automatically.

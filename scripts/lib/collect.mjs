@@ -53,6 +53,7 @@ export function buildModel({ marketplace, content, readPlugin }) {
       commands: harvested.commands ?? [],
       skills: harvested.skills ?? [],
       changelog: harvested.changelog ?? '',
+      excludeFromInstallAll: c.excludeFromInstallAll === true,
       external: null,
     };
   });

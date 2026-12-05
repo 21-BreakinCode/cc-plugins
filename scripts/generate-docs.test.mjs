@@ -356,6 +356,15 @@ test('install-all and update-all leave out external plugins', () => {
   assert.ok(update.includes('claude plugin update alpha@cc-plugins'));
 });
 
+test('install-all, update-all, and settings leave out a plugin marked excludeFromInstallAll', () => {
+  const optInContent = { ...content, plugins: { ...content.plugins, hh: { ...content.plugins.hh, excludeFromInstallAll: true } } };
+  const { cli, update, settings } = buildModel({ marketplace, content: optInContent, readPlugin: fakeRead }).installAll;
+  assert.ok(!cli.includes('hh@'));
+  assert.ok(!update.includes('hh@'));
+  assert.equal(settings.enabledPlugins['hh@cc-plugins'], undefined);
+  assert.ok(update.includes('claude plugin update alpha@cc-plugins'));
+});
+
 test('settings snippet leaves out external plugins', () => {
   const { extraKnownMarketplaces, enabledPlugins } = modelWithBeta().installAll.settings;
   assert.equal(extraKnownMarketplaces['beta-mkt'], undefined);

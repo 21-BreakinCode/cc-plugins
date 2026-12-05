@@ -17,12 +17,14 @@ export function updateOne(pluginName, marketplaceName) {
 
 // "Everything" means this marketplace only. An external plugin (wStack) ships
 // from its own marketplace and keeps its own install and update commands.
-const localPlugins = (model) => model.plugins.filter((p) => !p.external);
+// A plugin with `excludeFromInstallAll` in its content entry is opt-in only, so
+// the chained update does not fail on a machine that never installed it.
+const bundledPlugins = (model) => model.plugins.filter((p) => !p.external && !p.excludeFromInstallAll);
 
 export function cliOneLiner(model) {
   const { name, repo } = model.marketplace;
   const lines = [`claude plugin marketplace add ${repo}`];
-  for (const p of localPlugins(model)) lines.push(installOne(p.name, name));
+  for (const p of bundledPlugins(model)) lines.push(installOne(p.name, name));
   return lines.join(' && \\\n  ');
 }
 
@@ -31,14 +33,14 @@ export function cliOneLiner(model) {
 export function updateAllCli(model) {
   const { name } = model.marketplace;
   const lines = [`claude plugin marketplace update ${name}`];
-  for (const p of localPlugins(model)) lines.push(`claude plugin update ${p.name}@${name}`);
+  for (const p of bundledPlugins(model)) lines.push(`claude plugin update ${p.name}@${name}`);
   return lines.join(' && \\\n  ');
 }
 
 export function settingsSnippet(model) {
   const { name, repo } = model.marketplace;
   const enabledPlugins = {};
-  for (const p of localPlugins(model)) enabledPlugins[`${p.name}@${name}`] = true;
+  for (const p of bundledPlugins(model)) enabledPlugins[`${p.name}@${name}`] = true;
   return {
     extraKnownMarketplaces: { [name]: { source: { source: 'github', repo } } },
     enabledPlugins,

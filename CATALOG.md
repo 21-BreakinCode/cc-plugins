@@ -14,8 +14,7 @@ claude plugin marketplace add 21-BreakinCode/cc-plugins && \
   claude plugin install humanize@21-breakincode && \
   claude plugin install adhd-review@21-breakincode && \
   claude plugin install receipts@21-breakincode && \
-  claude plugin install obsidian-kit@21-breakincode && \
-  claude plugin install apple-kit@21-breakincode
+  claude plugin install obsidian-kit@21-breakincode
 ```
 
 ## Update everything
@@ -30,8 +29,7 @@ claude plugin marketplace update 21-breakincode && \
   claude plugin update humanize@21-breakincode && \
   claude plugin update adhd-review@21-breakincode && \
   claude plugin update receipts@21-breakincode && \
-  claude plugin update obsidian-kit@21-breakincode && \
-  claude plugin update apple-kit@21-breakincode
+  claude plugin update obsidian-kit@21-breakincode
 ```
 
 ## Measure & Improve
