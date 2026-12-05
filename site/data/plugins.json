@@ -1406,7 +1406,7 @@
     },
     {
       "name": "wstack",
-      "version": "0.24.5",
+      "version": "0.24.6",
       "sourceUrl": "https://github.com/21-BreakinCode/wStack",
       "taglineHtml": "A task workflow: confirm the spec, execute, verify with evidence, deliver",
       "summaryHtml": "<p>wStack runs each task as one pipeline in the Claude session where you start it. A code task gets its own git worktree. One task page holds the spec, the evidence, the guided diff, and the review. It keeps task notes in your Obsidian vault and posts evidence on the pull request. Handover commands pass work between sessions. Service contracts record how each service works, and a drift check finds contracts that no longer match the code. A risk map in each contract marks the files that are hard to undo, and sleep mode approves only a spec that is easy to undo.</p>",
@@ -1497,6 +1497,48 @@
         }
       ],
       "changelog": [
+        {
+          "version": "0.24.6",
+          "date": "2026-12-06",
+          "changes": [
+            {
+              "type": "change",
+              "html": "A diagram renders in about 2 seconds instead of up to 60. The 20 MB @excalidraw/utils bundle downloads once into <code>~/.wstack/cache</code> (or <code>$WSTACK_CACHE_DIR</code>), pinned by its sha256 and checked on each render, and the browser reads it from that file. Before, each render downloaded it, and parallel renders could time out. A damaged cache file downloads again. Without a usable cache (no shasum, a folder it cannot write, a failed download), a warning names why and the browser downloads the bundle from the CDN, as before."
+            },
+            {
+              "type": "change",
+              "html": "<code>wstack-mode.sh status</code>, which the band runs after each turn, takes about 75 ms instead of about 380 ms. It finds wStack.yaml once, reads its values in bash, and lists the open tasks with one awk for all task folders. The sleep check of an AskUserQuestion call takes about 80 ms instead of about 180 ms."
+            },
+            {
+              "type": "change",
+              "html": "A guard call that the rules judge takes about 60 ms instead of about 100 ms. It finds wStack.yaml once per call, and on bash 4 or later it edits short command text in place instead of starting tr."
+            },
+            {
+              "type": "change",
+              "html": "<code>fm_get</code> reads front matter in bash, and <code>settings_raw_value</code> reads wStack.yaml in bash, with the same results as the awk versions."
+            },
+            {
+              "type": "change",
+              "html": "<code>risk_contract.py</code> loads argparse, subprocess, and tempfile only when it needs them, so <code>held-count</code> and <code>lookup</code> start faster. <code>contract-validate.sh</code> checks the yq version only when yq cannot read the file. <code>evidence-delete.sh</code> starts one jq per listing instead of two."
+            },
+            {
+              "type": "change",
+              "html": "146 scripts and tests find their folder without starting <code>dirname</code>."
+            },
+            {
+              "type": "fix",
+              "html": "<code>check-page-width.sh</code> lets the local server pick its own port (<code>scripts/lib/static_server.sh</code>), so two checks at the same time never race for one port."
+            },
+            {
+              "type": "change",
+              "html": "The slow test files do less work: <code>test_contract_blocks.sh</code> runs its zsh half as <code>test_contract_blocks_zsh.sh</code>. <code>test_build_task_page.sh</code> leaves the serial lane and opens one browser per width. The guard test fixture builds the hook input in bash. The fake tools start with <code>/bin/bash</code>."
+            },
+            {
+              "type": "fix",
+              "html": "The render tests print the renderer's error when a render fails."
+            }
+          ]
+        },
         {
           "version": "0.24.5",
           "date": "2026-12-05",
