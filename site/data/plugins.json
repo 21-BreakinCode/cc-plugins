@@ -1479,7 +1479,7 @@
     },
     {
       "name": "wstack",
-      "version": "0.24.4",
+      "version": "0.24.5",
       "sourceUrl": "https://github.com/21-BreakinCode/wStack",
       "taglineHtml": "A task workflow: confirm the spec, execute, verify with evidence, deliver",
       "summaryHtml": "<p>wStack runs each task as one pipeline in the Claude session where you start it. A code task gets its own git worktree. One task page holds the spec, the evidence, the guided diff, and the review. It keeps task notes in your Obsidian vault and posts evidence on the pull request. Handover commands pass work between sessions. Service contracts record how each service works, and a drift check finds contracts that no longer match the code. A risk map in each contract marks the files that are hard to undo, and sleep mode approves only a spec that is easy to undo.</p>",
@@ -1570,6 +1570,24 @@
         }
       ],
       "changelog": [
+        {
+          "version": "0.24.5",
+          "date": "2026-12-05",
+          "changes": [
+            {
+              "type": "change",
+              "html": "The guard hook runs in about 30 ms instead of about 90 ms for a read-only command, and in about 95 ms instead of about 160 ms for other commands. It reads the hook input with one jq start instead of seven."
+            },
+            {
+              "type": "change",
+              "html": "For a read-only command without a quote or a backslash, or with a new line, the guard starts no python3 and no git. The plain split gives the same segments as quiet_check.py for such a command. The default branch lookup runs only for a command that the rules judge."
+            },
+            {
+              "type": "change",
+              "html": "<code>guard.sh</code> and <code>lib/modes.sh</code> find their folder without <code>dirname</code>."
+            }
+          ]
+        },
         {
           "version": "0.24.4",
           "date": "2026-12-05",
