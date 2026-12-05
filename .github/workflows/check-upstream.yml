@@ -1,0 +1,22 @@
+name: Check vendored upstreams
+
+# Plugins vendor skills from other repos and record the version in <plugin>/NOTICE.
+# Once a week, open an issue for each upstream release newer than that version.
+on:
+  schedule:
+    - cron: "0 1 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Open an issue for each newer upstream release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: ./scripts/check-upstream.sh --open-issues

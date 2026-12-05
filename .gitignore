@@ -14,6 +14,7 @@ __pycache__/
 
 # Tooling installed via `npx skills add` (not marketplace content)
 .agents/
-.claude/skills/
+.claude/skills/*
+!.claude/skills/sync-upstream/
 skills-lock.json
 .vscode/
