@@ -1479,7 +1479,7 @@
     },
     {
       "name": "wstack",
-      "version": "0.24.0",
+      "version": "0.24.1",
       "sourceUrl": "https://github.com/21-BreakinCode/wStack",
       "taglineHtml": "A task workflow: confirm the spec, execute, verify with evidence, deliver",
       "summaryHtml": "<p>wStack runs each task as one pipeline in the Claude session where you start it. A code task gets its own git worktree. One task page holds the spec, the evidence, the guided diff, and the review. It keeps task notes in your Obsidian vault and posts evidence on the pull request. Handover commands pass work between sessions. Service contracts record how each service works, and a drift check finds contracts that no longer match the code.</p>",
@@ -1570,6 +1570,40 @@
         }
       ],
       "changelog": [
+        {
+          "version": "0.24.1",
+          "date": "2026-12-05",
+          "changes": [
+            {
+              "type": "fix",
+              "html": "<code>contract-validate.sh</code> names a badly shaped contract instead of a jq crash. Each of these is now an error that names the section: a section that is not a map, an <code>items</code> that is not a list, and an item that is not a map. This holds for every section, not only <code>risk</code>."
+            },
+            {
+              "type": "fix",
+              "html": "<code>contract-refs.sh</code>, <code>contract-ref-shift.sh</code>, the contract renderer, and <code>risk_rate.py</code> stop on a badly shaped contract. Each error names the broken part and points to <code>contract-validate.sh</code>. Before, they crashed with a traceback, printed a jq error and exited 0, or skipped the part in silence. The new <code>scripts/contract_shape.py</code> holds the shape rules that they share."
+            },
+            {
+              "type": "fix",
+              "html": "<code>contract-validate.sh</code> names three more shapes: a <code>sources</code> element that is not a string, a plan item that is not a map, and <code>refs</code> that is not a list. Every shape error of the readers is now a validator error too."
+            },
+            {
+              "type": "fix",
+              "html": "If <code>risk_rate.py</code>, <code>contract-ref-shift.sh</code>, or <code>contract-render.sh</code> exits non-zero, the skill shows you the error text and writes it in <code>run-log.md</code>. A failed re-rate or ref shift stops the task. Its check did not run."
+            },
+            {
+              "type": "feat",
+              "html": "A hook that must not block the session logs its error in <code>~/.wstack/errors.log</code>. <code>status</code> prints <code>errors: &lt;n&gt;</code>, and the band shows the count in red."
+            },
+            {
+              "type": "docs",
+              "html": "<code>docs/runbook-errors.md</code> turns an error into a GitHub issue. <code>scripts/error-issue-draft.sh</code> drafts the issue, and <code>.github/ISSUE_TEMPLATE/harness-error.md</code> is the form. The draft is scrubbed and needs your yes before it is posted."
+            },
+            {
+              "type": "docs",
+              "html": "<code>CLAUDE.md</code> opens with the top rule: errors speak out loud."
+            }
+          ]
+        },
         {
           "version": "0.24.0",
           "date": "2026-12-05",
