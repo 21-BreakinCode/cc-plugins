@@ -1479,7 +1479,7 @@
     },
     {
       "name": "wstack",
-      "version": "0.23.0",
+      "version": "0.23.1",
       "sourceUrl": "https://github.com/21-BreakinCode/wStack",
       "taglineHtml": "A task workflow: confirm the spec, execute, verify with evidence, deliver",
       "summaryHtml": "<p>wStack runs each task as one pipeline in the Claude session where you start it. A code task gets its own git worktree. One task page holds the spec, the evidence, the guided diff, and the review. It keeps task notes in your Obsidian vault and posts evidence on the pull request. Handover commands pass work between sessions. Service contracts record how each service works, and a drift check finds contracts that no longer match the code.</p>",
@@ -1570,6 +1570,20 @@
         }
       ],
       "changelog": [
+        {
+          "version": "0.23.1",
+          "date": "2026-12-05",
+          "changes": [
+            {
+              "type": "fix",
+              "html": "The sleep Stop hook reads only the last line of a reply. It no longer treats a heading, a quoted &quot;let me know&quot; above the last line, <code>主要我</code>, or <code>需要我們</code> as a question. It now finds a question inside full-width brackets, such as <code>（要繼續嗎？）</code>."
+            },
+            {
+              "type": "fix",
+              "html": "The sleep deny of <code>AskUserQuestion</code> names the way to lift it: <code>/wstack-set decision interact</code>."
+            }
+          ]
+        },
         {
           "version": "0.23.0",
           "date": "2026-12-05",
