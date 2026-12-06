@@ -1406,7 +1406,7 @@
     },
     {
       "name": "wstack",
-      "version": "0.30.0",
+      "version": "0.31.0",
       "sourceUrl": "https://github.com/21-BreakinCode/wStack",
       "taglineHtml": "A task workflow: confirm the spec, execute, verify with evidence, deliver",
       "summaryHtml": "<p>wStack runs each task as one pipeline in the Claude session where you start it. A code task gets its own git worktree. One task page holds the spec, the evidence, the guided diff, and the review. It keeps task notes in your Obsidian vault and posts evidence on the pull request. Handover commands pass work between sessions. Service contracts record how each service works, and a drift check finds contracts that no longer match the code. A risk map in each contract marks the files that are hard to undo, and sleep mode approves only a spec that is easy to undo.</p>",
@@ -1482,6 +1482,24 @@
         }
       ],
       "changelog": [
+        {
+          "version": "0.31.0",
+          "date": "2026-12-06",
+          "changes": [
+            {
+              "type": "feat",
+              "html": "Inside a repository, the retro also reads the Claude sessions that ran outside wStack tasks. <code>collect-sessions.py</code> finds them by working folder: the repository, a live worktree, or the shared worktree root. It reads them since the last retro of that repository, and it drops the sessions that a task spec lists. The analyst reads one short card per session. No embedding model runs."
+            },
+            {
+              "type": "feat",
+              "html": "<code>retro-check.py</code> checks the analyst reply before the retro saves it. A proposal fails without <code>Delete first: yes|no, &lt;why&gt;</code>, a known task or session id with a number, or a valid target. The skill sends the errors back to the analyst once. If the reply still fails, the retro file records the errors."
+            },
+            {
+              "type": "feat",
+              "html": "<code>retro-coverage.py</code> writes the <code>Not checked:</code> line of the retro file with a count for each gap. The model no longer writes it by hand."
+            }
+          ]
+        },
         {
           "version": "0.30.0",
           "date": "2026-12-06",
