@@ -1,5 +1,5 @@
 ---
 name: mode
-description: Show or change the night and day mode of wStack, set the audience and the allowed risky steps, or list the queued steps.
+description: Show or change the work_mode (away or here) of wStack, set the scope and the allowed risky steps, or list the queued steps.
 disable-model-invocation: true
 ---
