@@ -1406,7 +1406,7 @@
     },
     {
       "name": "wstack",
-      "version": "0.26.3",
+      "version": "0.27.0",
       "sourceUrl": "https://github.com/21-BreakinCode/wStack",
       "taglineHtml": "A task workflow: confirm the spec, execute, verify with evidence, deliver",
       "summaryHtml": "<p>wStack runs each task as one pipeline in the Claude session where you start it. A code task gets its own git worktree. One task page holds the spec, the evidence, the guided diff, and the review. It keeps task notes in your Obsidian vault and posts evidence on the pull request. Handover commands pass work between sessions. Service contracts record how each service works, and a drift check finds contracts that no longer match the code. A risk map in each contract marks the files that are hard to undo, and sleep mode approves only a spec that is easy to undo.</p>",
@@ -1434,7 +1434,7 @@
         },
         {
           "name": "mode",
-          "descriptionHtml": "Show or change the away and quiet modes of wStack, list the held steps, or add a personal repository."
+          "descriptionHtml": "Show or change the night and day mode of wStack, set the audience and the allowed risky steps, or list the queued steps."
         },
         {
           "name": "pause-work",
@@ -1482,6 +1482,76 @@
         }
       ],
       "changelog": [
+        {
+          "version": "0.27.0",
+          "date": "2026-12-06",
+          "changes": [
+            {
+              "type": "breaking",
+              "html": "The <code>decision</code> setting is gone. Night mode replaces <code>decision: sleep</code>. <code>status</code> prints an <code>error:</code> line for it, and <code>set decision ...</code> is refused with the fix."
+            },
+            {
+              "type": "breaking",
+              "html": "The <code>dev_mode</code> setting is gone. The audience and the night queue replace <code>local_only</code> and <code>to_remote</code>. <code>status</code> prints an <code>error:</code> line for it."
+            },
+            {
+              "type": "breaking",
+              "html": "The away and quiet flag files are gone, and so is <code>personal-repos.txt</code>. Each repository now holds its own mode and audience in <code>wStack.yaml</code>."
+            },
+            {
+              "type": "breaking",
+              "html": "<code>/wstack:mode away</code>, <code>/wstack:mode quiet</code>, and <code>/wstack:mode personal</code> are gone. Use <code>/wstack:mode night</code>, <code>/wstack:mode day</code>, <code>/wstack:mode auto</code>, and <code>/wstack:mode set audience me</code>."
+            },
+            {
+              "type": "breaking",
+              "html": "<code>sleep-decisions.md</code> is now <code>night-decisions.md</code>. The task page reads the new name."
+            },
+            {
+              "type": "feat",
+              "html": "Night and day mode for each repository. The <code>night:</code> window (default <code>22:00-08:00</code>) sets the mode. <code>/wstack:mode night|day|auto</code> flips it until the next window edge."
+            },
+            {
+              "type": "feat",
+              "html": "<code>audience: me|team</code>. With <code>me</code>, risky steps run and wStack records them. With <code>team</code>, every step that others see waits in the morning queue at night, and by day a step that cannot be undone, a push to the default branch, and a merge ask the user."
+            },
+            {
+              "type": "feat",
+              "html": "<code>allow_risk_move:</code> entries in <code>wStack.yaml</code> let one day-time team step run without the ask. Manage them with <code>/wstack:mode allow add|remove</code>."
+            },
+            {
+              "type": "feat",
+              "html": "The guard runs its rules first. A grant, from <code>audience: me</code> or from an entry, applies only to a plain command that provably runs in the session repository. A command with <code>cd</code>, <code>git -C</code>, another folder, or a push to anything but a named remote of the repository never gets it."
+            },
+            {
+              "type": "feat",
+              "html": "The risk judge rates only a night step that no rule places. The judge records its judgment from a command file (<code>--command-file</code>) that it writes with the Write tool, so the record holds the exact command, and the guard looks the judgment up. By day the guard asks the user for such a step."
+            },
+            {
+              "type": "feat",
+              "html": "The band shows <code>night · until 08:00 · audience me · queue N</code>. The queue counts the steps of every worktree of the repository. Steps that the user shipped drop out while the task is open. Known limit: a task that ships with no pull request becomes delivered, and its steps count again until the next night starts."
+            },
+            {
+              "type": "feat",
+              "html": "<code>status</code> prints an <code>error:</code> line for a bad <code>night:</code> window, a bad <code>audience:</code> value, a bad <code>flip:</code> line, and each invalid <code>allow_risk_move</code> entry, and the band shows each one in red. Each falls back to its default."
+            },
+            {
+              "type": "feat",
+              "html": "A command that can run in more than 16 folders (a long chain of <code>cd</code> steps) is one the guard cannot read: it is denied at night and asks by day."
+            },
+            {
+              "type": "feat",
+              "html": "The task page has a Timeline section (the run log) and a Queue section (held steps). A held target that shipped drops out of the queue."
+            },
+            {
+              "type": "feat",
+              "html": "Deliver queues each target that others see in a team repository at night. It posts one Inbox ask &quot;Ship the queued steps?&quot;, and the targets ship only on the user's Ship answer."
+            },
+            {
+              "type": "docs",
+              "html": "Migration: <code>status</code> prints a line for each gone key. For a repository that was on the old personal list, paste <code>audience: me</code> into its <code>wStack.yaml</code>. Known limit: MCP tool posts are outside the guard, so the night queue does not hold them. <code>docs/roadmap.md</code> lists it."
+            }
+          ]
+        },
         {
           "version": "0.26.3",
           "date": "2026-12-06",

@@ -1,5 +1,5 @@
 ---
 name: mode
-description: Show or change the away and quiet modes of wStack, list the held steps, or add a personal repository.
+description: Show or change the night and day mode of wStack, set the audience and the allowed risky steps, or list the queued steps.
 disable-model-invocation: true
 ---
