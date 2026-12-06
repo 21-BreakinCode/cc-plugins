@@ -78,7 +78,7 @@ One ruleset, three layers. Layer 1 shapes every reply — lead with the action, 
 
 **Skills** · `adhd-review-mode`
 
-### [wstack](https://github.com/21-BreakinCode/wStack) · `v0.27.3`
+### [wstack](https://github.com/21-BreakinCode/wStack) · `v0.28.0`
 
 *A task workflow: confirm the spec, execute, verify with evidence, deliver*
 
