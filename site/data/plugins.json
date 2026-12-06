@@ -1406,7 +1406,7 @@
     },
     {
       "name": "wstack",
-      "version": "0.27.1",
+      "version": "0.27.2",
       "sourceUrl": "https://github.com/21-BreakinCode/wStack",
       "taglineHtml": "A task workflow: confirm the spec, execute, verify with evidence, deliver",
       "summaryHtml": "<p>wStack runs each task as one pipeline in the Claude session where you start it. A code task gets its own git worktree. One task page holds the spec, the evidence, the guided diff, and the review. It keeps task notes in your Obsidian vault and posts evidence on the pull request. Handover commands pass work between sessions. Service contracts record how each service works, and a drift check finds contracts that no longer match the code. A risk map in each contract marks the files that are hard to undo, and sleep mode approves only a spec that is easy to undo.</p>",
@@ -1482,6 +1482,24 @@
         }
       ],
       "changelog": [
+        {
+          "version": "0.27.2",
+          "date": "2026-12-06",
+          "changes": [
+            {
+              "type": "fix",
+              "html": "A new UserPromptSubmit hook, <code>scripts/ticket-nudge.sh</code>, runs in a repository with a service contract and no open task. A prompt with a ticket key or a work word (implement, deploy, pull request) gets one line: the mode, the audience, and that the user starts a task with <code>/wstack:start-task</code>. At night in a team repository, the line also says that the guard queues each step that others see. Other repositories and other prompts get nothing."
+            },
+            {
+              "type": "fix",
+              "html": "The guard's refusal of a compound <code>wstack-mode.sh</code> call now says to run <code>status</code> or <code>report</code> alone."
+            },
+            {
+              "type": "docs",
+              "html": "The README says that the night queue works in every session, and that only the no-ask rule needs a task."
+            }
+          ]
+        },
         {
           "version": "0.27.1",
           "date": "2026-12-06",
