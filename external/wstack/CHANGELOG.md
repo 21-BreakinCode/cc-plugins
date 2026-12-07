@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.35.0 - 2026-12-08
+
+- **feat:** Orient finds an unended session. `unended-session.sh` compares the last transcript time of each task session with `handoff.updated_at`. When a session went on after its last handoff and then died (a quota cutoff, a crash, a killed pane), orient prints its last 20 tool calls and results before the smoke check. The idea comes from ai-memory (github.com/akitaonrails/ai-memory).
+
 ## 0.34.0 - 2026-12-08
 
 - **feat:** Context relay. `context_budget.py` reads the context fill from the transcript after each tool call, with no model call. At `context_budget_pct` of the window (default 40%), a task session finishes its step, writes the handoff into the task folder, and hands off to a fresh herdr pane that runs `/wstack:start-task --task <id>`. With `context_relay: compact` or without herdr, it goes on, and a SessionStart hook points it back to `state.json` after a compaction. `context_window_tokens: auto` reads `CLAUDE_CODE_MAX_CONTEXT_TOKENS` or `CLAUDE_CODE_AUTO_COMPACT_WINDOW`, so a custom or local model works too.
