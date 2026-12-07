@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.33.0 - 2026-12-07
+
+- **feat:** The plan review is a goldfish review, from google/elephant-goldfish-model: a reviewer in a fresh context reads the whole spec and the code, never the chat. It writes back a summary of the spec, then counts the weak checks, the unverified facts, and the unlisted callers. All three counts must be 0 for the away approval, and the task page shows them. In Verify, a caller that the diff changes and the spec does not name is a blocking `correctness` finding.
+
 ## 0.32.0 - 2026-12-07
 
 The retro 2026-W49 fixes, one change for each proposal.
