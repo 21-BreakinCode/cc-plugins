@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.34.0 - 2026-12-08
+
+- **feat:** Context relay. `context_budget.py` reads the context fill from the transcript after each tool call, with no model call. At `context_budget_pct` of the window (default 40%), a task session finishes its step, writes the handoff into the task folder, and hands off to a fresh herdr pane that runs `/wstack:start-task --task <id>`. With `context_relay: compact` or without herdr, it goes on, and a SessionStart hook points it back to `state.json` after a compaction. `context_window_tokens: auto` reads `CLAUDE_CODE_MAX_CONTEXT_TOKENS` or `CLAUDE_CODE_AUTO_COMPACT_WINDOW`, so a custom or local model works too.
+- **feat:** A spec has a `## Task to do` section, and Execute ticks each item. `## Goal`, `## Scope`, and `## Verification plan` open with an ASCII tree or flow.
+
 ## 0.33.0 - 2026-12-07
 
 - **feat:** The plan review is a goldfish review, from google/elephant-goldfish-model: a reviewer in a fresh context reads the whole spec and the code, never the chat. It writes back a summary of the spec, then counts the weak checks, the unverified facts, and the unlisted callers. All three counts must be 0 for the away approval, and the task page shows them. In Verify, a caller that the diff changes and the spec does not name is a blocking `correctness` finding.

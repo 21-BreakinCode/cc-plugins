@@ -1483,6 +1483,20 @@
       ],
       "changelog": [
         {
+          "version": "0.34.0",
+          "date": "2026-12-08",
+          "changes": [
+            {
+              "type": "feat",
+              "html": "Context relay. <code>context_budget.py</code> reads the context fill from the transcript after each tool call, with no model call. At <code>context_budget_pct</code> of the window (default 40%), a task session finishes its step, writes the handoff into the task folder, and hands off to a fresh herdr pane that runs <code>/wstack:start-task --task &lt;id&gt;</code>. With <code>context_relay: compact</code> or without herdr, it goes on, and a SessionStart hook points it back to <code>state.json</code> after a compaction. <code>context_window_tokens: auto</code> reads <code>CLAUDE_CODE_MAX_CONTEXT_TOKENS</code> or <code>CLAUDE_CODE_AUTO_COMPACT_WINDOW</code>, so a custom or local model works too."
+            },
+            {
+              "type": "feat",
+              "html": "A spec has a <code>## Task to do</code> section, and Execute ticks each item. <code>## Goal</code>, <code>## Scope</code>, and <code>## Verification plan</code> open with an ASCII tree or flow."
+            }
+          ]
+        },
+        {
           "version": "0.33.0",
           "date": "2026-12-07",
           "changes": [
