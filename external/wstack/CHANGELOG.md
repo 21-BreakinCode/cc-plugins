@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.36.0 - 2026-12-08
+
+- **change:** `/wstack:contract` is now `/wstack:open-contract [html | md | yaml] [<service>]`. `html` (the default) opens the page, `md` the vault note, and `yaml` the contract file. `draw` stays on this command.
+- **change:** `/wstack:align-contract` is now `/wstack:contract [init | update]`. With no word, it runs `init` when the contract file is missing and `update` when it exists.
+- **feat:** `/wstack:open-spec [<task_id>]` opens the task page. With no id, it opens the open task of the current folder.
+- **feat:** `/wstack:stack build` builds the stack and runs no scenario. `run` is the default. `/wstack:mode` and `/wstack:handover` show their words in the argument hint.
+- **fix:** The page head skips a fenced block at the top of `## Goal`, so the goal sentence is the first line of text.
+
 ## 0.35.0 - 2026-12-08
 
 - **feat:** Orient finds an unended session. `unended-session.sh` compares the last transcript time of each task session with `handoff.updated_at`. When a session went on after its last handoff and then died (a quota cutoff, a crash, a killed pane), orient prints its last 20 tool calls and results before the smoke check. The idea comes from ai-memory (github.com/akitaonrails/ai-memory).
