@@ -1,8 +1,8 @@
 __META_TITLE__: 'obsidian-kit: keep an Obsidian vault in shape while Claude works in it'
-__META_DESC__: 'A Claude Code plugin for an Obsidian vault: Excalidraw drawings in one house style, a fixed note format per note-type, a tag audit with one approved plan, and session notes turned into Zettelkasten cards.'
+__META_DESC__: 'A Claude Code plugin for an Obsidian vault. It keeps Excalidraw drawings in one house style and gives each note-type a fixed format. It audits tags with one approved plan and turns session notes into Zettelkasten cards.'
 __EYEBROW__: '$ claude, in your Obsidian vault'
 __HOOK__: 'Your vault grows. Its order does not.'
-__HOOK_BODY__: 'obsidian-kit keeps an Obsidian vault in shape while Claude works in it: drawings in one house style, notes in a fixed format per type, and tags that match your taxonomy.'
+__HOOK_BODY__: 'obsidian-kit keeps an Obsidian vault in shape while Claude works in it. Drawings keep one house style, notes keep a fixed format per type, and tags match your taxonomy.'
 
 __FAILURES_TITLE__: 'Five ways a vault falls apart'
 __FAILURES_INTRO__: 'Each failure has one part of obsidian-kit built against it.'

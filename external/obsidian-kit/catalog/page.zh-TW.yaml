@@ -1,8 +1,8 @@
 __META_TITLE__: 'obsidian-kit：Claude 在 Obsidian 筆記庫工作時，筆記庫保持整齊'
-__META_DESC__: 'Claude Code 外掛，用於 Obsidian 筆記庫：同一種風格的 Excalidraw 圖、每種筆記類型一種固定格式、一份核准過的標籤計畫，以及把工作階段整理成 Zettelkasten 卡片。'
+__META_DESC__: 'Claude Code 外掛，用於 Obsidian 筆記庫。它讓 Excalidraw 圖維持同一種風格，並給每種筆記類型一種固定格式。它用一份核准過的計畫稽核標籤，並把工作階段筆記整理成 Zettelkasten 卡片。'
 __EYEBROW__: '$ claude，在你的 Obsidian 筆記庫中'
 __HOOK__: '筆記庫越長越大，秩序沒有跟上。'
-__HOOK_BODY__: 'Claude 在 Obsidian 筆記庫工作時，obsidian-kit 讓筆記庫保持整齊：圖用同一種風格，筆記依類型有固定格式，標籤符合你的分類表。'
+__HOOK_BODY__: 'Claude 在 Obsidian 筆記庫工作時，obsidian-kit 讓筆記庫保持整齊。圖用同一種風格，筆記依類型有固定格式，標籤符合你的分類表。'
 
 __FAILURES_TITLE__: '筆記庫變亂的五種方式'
 __FAILURES_INTRO__: '每一種失敗，obsidian-kit 都有一個部分專門擋住它。'
