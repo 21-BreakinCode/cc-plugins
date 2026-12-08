@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.43.0 - 2026-12-09
+
+- **feat:** The Ship stop of Verify writes `work/outbound.md` before the ship ask. It holds the exact pull request title, body, and comments, each in one fenced block, and the task page shows it as the Outbound section (#29).
+- **feat:** Deliver posts only from `outbound.md`, word for word: the title and body of `gh pr create`, and each comment with `gh pr comment --body-file`. The new `scripts/outbound-part.sh` reads one part and fails out loud on a missing part or an open fence.
+- **feat:** The Ship stop sets `held` in `report.md` to the targets that wait for the Ship answer, so the Queue section shows them. Each held row links to Outbound. Deliver removes a name when its target ships.
+
 ## 0.42.1 - 2026-12-09
 
 - **fix:** The context relay nudges a Claude 5 session again. It took a 1M window for every Claude 5 model, but Claude Code compacted a `claude-opus-5-5` session at 367,457 tokens, which is 36% of 1M. So the 40% nudge never came. A Claude 5 model now counts as a 400K window, and 1M only after the fill passes 400K. A number in the Claude Code setting `autoCompactWindow` wins over the model.
