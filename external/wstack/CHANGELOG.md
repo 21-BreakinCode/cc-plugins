@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.41.0 - 2026-12-08
+
+- **change:** The band names each setting: `[answer: me] [remote_update: allow]`, not `[ me ] · [ allow ]`. `/wstack-set` with no words prints the same `answer:` and `remote_update:` lines.
+- **change:** `status` prints an `error:` line for each old `away_window:`, `flip:`, or `night:` line in `wStack.yaml`, and the band shows it in red. These lines set nothing since 0.40.0, and with no line they looked like live settings. Delete the line, or press `me` or `llm`, which deletes it.
+
 ## 0.40.1 - 2026-12-08
 
 - **fix:** With no `answer_since:` line, `status` prints `queue: 0`. Before, it counted every hold ever recorded, so a repository that last ran with 0.39.0 showed old holds on the band. The first press of `llm` starts the count.
