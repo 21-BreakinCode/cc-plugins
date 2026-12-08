@@ -103,3 +103,40 @@ test('sync warns about a skill with no front matter', () => {
   }
   assert.ok(warnings.some((message) => message.includes('no front matter')));
 });
+
+test('sync keeps only the front matter of each command', () => {
+  const { repoRoot, plugin } = setup();
+  mkdirSync(join(plugin, 'commands'));
+  writeFileSync(join(plugin, 'commands/run.md'), '---\ndescription: Run it\n---\n\nCOMMAND BODY\n');
+  syncExternal(plugin, repoRoot);
+  const copied = readFileSync(join(repoRoot, 'external/demo/commands/run.md'), 'utf8');
+  assert.equal(copied, '---\ndescription: Run it\n---\n');
+});
+
+test('sync copies the catalog files that exist', () => {
+  const { repoRoot, plugin } = setup();
+  mkdirSync(join(plugin, 'catalog'));
+  writeFileSync(join(plugin, 'catalog/content.json'), '{"tagline":"t"}\n');
+  writeFileSync(join(plugin, 'catalog/page.en.yaml'), '__HOOK__: h\n');
+  syncExternal(plugin, repoRoot);
+  assert.equal(readFileSync(join(repoRoot, 'external/demo/catalog/content.json'), 'utf8'), '{"tagline":"t"}\n');
+  assert.equal(readFileSync(join(repoRoot, 'external/demo/catalog/page.en.yaml'), 'utf8'), '__HOOK__: h\n');
+  assert.ok(!existsSync(join(repoRoot, 'external/demo/catalog/page.zh-TW.yaml')));
+  assert.ok(!existsSync(join(repoRoot, 'external/demo/catalog/content.zh-TW.json')));
+});
+
+test('sync skips a command with no front matter and warns', () => {
+  const { repoRoot, plugin } = setup();
+  mkdirSync(join(plugin, 'commands'));
+  writeFileSync(join(plugin, 'commands/bare.md'), 'no front matter\n');
+  const original = console.error;
+  const warnings = [];
+  console.error = (message) => warnings.push(message);
+  try {
+    syncExternal(plugin, repoRoot);
+  } finally {
+    console.error = original;
+  }
+  assert.ok(!existsSync(join(repoRoot, 'external/demo/commands/bare.md')));
+  assert.ok(warnings.some((message) => message.includes('bare.md') && message.includes('no front matter')));
+});

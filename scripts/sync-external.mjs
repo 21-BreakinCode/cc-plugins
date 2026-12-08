@@ -7,6 +7,22 @@ import { parseFrontmatter } from './lib/frontmatter.mjs';
 
 const CLOSING_FENCE = '\n---';
 const PLUGIN_SLUG = /^[a-z0-9]+(-[a-z0-9]+)*$/;
+const CATALOG_FILES = ['content.json', 'content.zh-TW.json', 'page.en.yaml', 'page.zh-TW.yaml'];
+
+// The front matter of a Markdown file with its closing fence, or null (with a warning) when it has none.
+function readFrontMatter(path) {
+  const text = readFileSync(path, 'utf8');
+  if (!text.startsWith('---')) {
+    console.error(`warning: skipped ${path}: no front matter`);
+    return null;
+  }
+  const frontMatterEnd = text.indexOf(CLOSING_FENCE, 3);
+  if (frontMatterEnd === -1) {
+    console.error(`warning: skipped ${path}: front matter has no closing ---`);
+    return null;
+  }
+  return `${text.slice(0, frontMatterEnd + CLOSING_FENCE.length)}\n`;
+}
 
 export function syncExternal(pluginFolder, repoRoot) {
   const manifestPath = join(pluginFolder, '.claude-plugin/plugin.json');
@@ -33,19 +49,26 @@ export function syncExternal(pluginFolder, repoRoot) {
     for (const { name: dir } of skillDirs) {
       const skillPath = join(skillsFolder, dir, 'SKILL.md');
       if (!existsSync(skillPath)) continue;
-      const text = readFileSync(skillPath, 'utf8');
-      if (!text.startsWith('---')) {
-        console.error(`warning: skipped ${skillPath}: no front matter`);
-        continue;
-      }
-      if (parseFrontmatter(text)['user-invocable'] === 'false') continue;
-      const frontMatterEnd = text.indexOf(CLOSING_FENCE, 3);
-      if (frontMatterEnd === -1) {
-        console.error(`warning: skipped ${skillPath}: front matter has no closing ---`);
-        continue;
-      }
+      const frontMatter = readFrontMatter(skillPath);
+      if (frontMatter === null || parseFrontmatter(frontMatter)['user-invocable'] === 'false') continue;
       mkdirSync(join(target, 'skills', dir), { recursive: true });
-      writeFileSync(join(target, 'skills', dir, 'SKILL.md'), `${text.slice(0, frontMatterEnd + CLOSING_FENCE.length)}\n`);
+      writeFileSync(join(target, 'skills', dir, 'SKILL.md'), frontMatter);
+    }
+
+    const commandsFolder = join(pluginFolder, 'commands');
+    const commandFiles = existsSync(commandsFolder) ? readdirSync(commandsFolder).filter((file) => file.endsWith('.md')) : [];
+    for (const file of commandFiles) {
+      const frontMatter = readFrontMatter(join(commandsFolder, file));
+      if (frontMatter === null) continue;
+      mkdirSync(join(target, 'commands'), { recursive: true });
+      writeFileSync(join(target, 'commands', file), frontMatter);
+    }
+
+    for (const file of CATALOG_FILES) {
+      const catalogPath = join(pluginFolder, 'catalog', file);
+      if (!existsSync(catalogPath)) continue;
+      mkdirSync(join(target, 'catalog'), { recursive: true });
+      cpSync(catalogPath, join(target, 'catalog', file));
     }
     rmSync(finalTarget, { recursive: true, force: true });
     renameSync(target, finalTarget);
