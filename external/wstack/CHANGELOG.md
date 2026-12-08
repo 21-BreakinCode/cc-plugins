@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.37.0 - 2026-12-08
+
+- **change:** Commands come in groups. `/wstack:task start | continue | open | pause | retro` replaces `/wstack:start-task`, `/wstack:open-spec`, `/wstack:pause-work`, and `/wstack:run-retro`. `start <idea>` was `start-task <idea>`. `continue <task_id>` was `start-task --task <task_id>`, and `continue <job path>` was `start-task --continue <job path>`.
+- **change:** `/wstack:contract check | open | draw` replaces `/wstack:contract --check` and `/wstack:open-contract`. `--check` still works. Claude can still open and draw a contract when you ask in words.
+- **feat:** `/wstack:task` and `/wstack:contract` with no verb ask which verb to run.
+- **feat:** `/wstack:task continue` with no argument inside a task worktree continues that task, and asks nothing.
+
 ## 0.36.0 - 2026-12-08
 
 - **change:** `/wstack:contract` is now `/wstack:open-contract [html | md | yaml] [<service>]`. `html` (the default) opens the page, `md` the vault note, and `yaml` the contract file. `draw` stays on this command.

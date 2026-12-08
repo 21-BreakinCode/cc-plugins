@@ -78,7 +78,7 @@ One ruleset, three layers. Layer 1 shapes every reply — lead with the action, 
 
 **Skills** · `adhd-review-mode`
 
-### [wstack](https://github.com/21-BreakinCode/wStack) · `v0.36.0`
+### [wstack](https://github.com/21-BreakinCode/wStack) · `v0.37.0`
 
 *A task workflow: confirm the spec, execute, verify with evidence, deliver*
 
@@ -86,7 +86,7 @@ wStack runs each task as one pipeline in the Claude session where you start it. 
 
 **Install** · `claude plugin marketplace add 21-BreakinCode/wStack && claude plugin install wstack@wstack`
 
-**Skills** · `contract` · `handover` · `mode` · `open-contract` · `open-spec` · `pause-work` · `run-retro` · `stack` · `start-task`
+**Skills** · `contract` · `handover` · `mode` · `stack` · `task`
 
 ## Writing & Content
 
