@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.42.0 - 2026-12-09
+
+- **feat:** The task page header shows a stage bar from Confirm to Merged. Done stages link to their section, the current stage says "Waiting for you" or "Paused", and later stages are gray and are not links (#29).
+- **feat:** The task page shows one section at a time: the section of the current stage, or the section of the tab you click. It uses CSS only, so it works under the page CSP.
+- **feat:** `outbound.md` in the task folder shows as the Outbound section, so you can read the text that Deliver will post before the push.
+- **feat:** The section tabs have icons and panel counts. The flat Contents outline is gone.
+- **feat:** The page toolbar has a light/dark switch with sun and moon icons. On the task page it replaces the Mode list, and the toolbar never overlaps the tabs: below 1240 px it sits under the header.
+
 ## 0.41.0 - 2026-12-08
 
 - **change:** The band names each setting: `[answer: me] [remote_update: allow]`, not `[ me ] · [ allow ]`. `/wstack-set` with no words prints the same `answer:` and `remote_update:` lines.
