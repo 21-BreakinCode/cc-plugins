@@ -66,18 +66,18 @@
   "plugins": [
     {
       "name": "autoresearch",
-      "version": "2.3.1",
+      "version": "2.4.0",
       "sourceUrl": "https://github.com/21-BreakinCode/cc-plugins/tree/main/autoresearch",
       "taglineHtml": "Eval-driven improvement, plus the harness to drive it",
-      "summaryHtml": "<p>Two parts form one loop. An edit → eval → keep/discard engine improves code, prompts, or docs. It scores each change with a shell command, an LLM judge, or both. It shows progress in a live Artifact dashboard. A harness builder measures project health in six categories. It creates feedback loops, evals, sensors, and context management advisories. It then fixes the top-ranked issue through the same loop.</p>",
+      "summaryHtml": "<p>Two parts form one loop. An edit → eval → keep/discard engine improves code, prompts, or docs. It scores each change with a shell command, an LLM judge, or both. It shows progress in a local HTML dashboard that opens in the browser. A harness builder measures project health in six categories. It creates feedback loops, evals, sensors, and context management advisories. It then fixes the top-ranked issue through the same loop.</p>",
       "zhTW": {
         "taglineHtml": "以評測驅動改進，並提供驅動它的 harness",
-        "summaryHtml": "<p>外掛由兩個部分組成一個循環。核心是「編輯 → 評測 → 保留或捨棄」引擎。引擎可以改進程式碼、提示詞或文件。引擎用 shell 指令、LLM 評審或兩者，為每次修改評分。進度顯示在即時的 Artifact 儀表板上。Harness 建構器從六個類別衡量專案健康度。建構器會建立回饋循環、評測、感測器，以及管理脈絡的建議。然後，建構器用同一個循環修正排名最高的問題。</p>"
+        "summaryHtml": "<p>外掛由兩個部分組成一個循環。核心是「編輯 → 評測 → 保留或捨棄」引擎。引擎可以改進程式碼、提示詞或文件。引擎用 shell 指令、LLM 評審或兩者，為每次修改評分。進度顯示在本機 HTML 儀表板上，會在瀏覽器中開啟。Harness 建構器從六個類別衡量專案健康度。建構器會建立回饋循環、評測、感測器，以及管理脈絡的建議。然後，建構器用同一個循環修正排名最高的問題。</p>"
       },
       "category": "improve",
       "install": "claude plugin install autoresearch@21-breakincode",
       "update": "claude plugin marketplace update 21-breakincode && claude plugin update autoresearch@21-breakincode",
-      "oneLiner": "Eval-driven improvement loop (keep/discard with a live Artifact dashboard) plus a dev-lifecycle harness builder that measures project health and creates feedback loops, evals, and sensors. Inspired by karpathy/autoresearch.",
+      "oneLiner": "Eval-driven improvement loop (keep/discard with a local HTML dashboard) plus a dev-lifecycle harness builder that measures project health and creates feedback loops, evals, and sensors. Inspired by karpathy/autoresearch.",
       "commands": [
         {
           "name": "/autoresearch:harness-build",
@@ -109,6 +109,24 @@
       "dependsOn": [],
       "config": [],
       "changelog": [
+        {
+          "version": "2.4.0",
+          "date": "2026-12-08",
+          "changes": [
+            {
+              "type": "feat",
+              "html": "The dashboard is a local HTML file that opens in the browser and reloads while the loop runs. The Artifact publish steps are removed."
+            },
+            {
+              "type": "feat",
+              "html": "<code>/autoresearch:harness-check</code> writes and opens <code>.autoresearch/harness.html</code>."
+            },
+            {
+              "type": "docs",
+              "html": "The experimenter writes its reasoning in simple English with FACT and ASSUME tags. The final summary uses Done, Broken, Needs you, and Next."
+            }
+          ]
+        },
         {
           "version": "2.3.1",
           "date": "2026-10-03",

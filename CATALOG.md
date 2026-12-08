@@ -28,11 +28,11 @@ claude plugin marketplace update 21-breakincode && \
 
 ## Measure & Improve
 
-### [autoresearch](./autoresearch/README.md) · `v2.3.1`
+### [autoresearch](./autoresearch/README.md) · `v2.4.0`
 
 *Eval-driven improvement, plus the harness to drive it*
 
-Two parts form one loop. An edit → eval → keep/discard engine improves code, prompts, or docs. It scores each change with a shell command, an LLM judge, or both. It shows progress in a live Artifact dashboard. A harness builder measures project health in six categories. It creates feedback loops, evals, sensors, and context management advisories. It then fixes the top-ranked issue through the same loop.
+Two parts form one loop. An edit → eval → keep/discard engine improves code, prompts, or docs. It scores each change with a shell command, an LLM judge, or both. It shows progress in a local HTML dashboard that opens in the browser. A harness builder measures project health in six categories. It creates feedback loops, evals, sensors, and context management advisories. It then fixes the top-ranked issue through the same loop.
 
 **Install** · `claude plugin install autoresearch@21-breakincode`
 
