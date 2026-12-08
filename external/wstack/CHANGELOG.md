@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.44.0 - 2026-12-09
+
+- **feat:** Each plugin version gets an annotated Git tag `v<version>` on the first main commit that holds it in `.claude-plugin/plugin.json`. The new workflow `.github/workflows/tag-version.yml` runs `scripts/tag-versions.sh` on each push to main and pushes only the new tags. Its first run tags every past version, 0.1.0 to 0.44.0.
+
 ## 0.43.0 - 2026-12-09
 
 - **feat:** The Ship stop of Verify writes `work/outbound.md` before the ship ask. It holds the exact pull request title, body, and comments, each in one fenced block, and the task page shows it as the Outbound section (#29).
