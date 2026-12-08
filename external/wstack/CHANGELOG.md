@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.39.0 - 2026-12-08
+
+- **fix:** `/wstack:mode` works mid-task in both modes, with no `! bash` and no prompt. The skill runs `wstack-mode.sh` by skill preprocessing, so the guard hook does not see the call. Claude still cannot start the skill, and guard rule 7 still asks for or denies each mode change that Claude runs through Bash.
+- **change:** `work_mode: here|away` is now `answer: me|llm`, and `scope: solo|team` is now `remote_update: allow|guarded`. The mode words are `me`, `llm`, and `auto`, and `set remote_update allow|guarded` writes the key. What each value does stays the same. The `status` lines are `answer:` and `remote_update:`. The band and `/wstack-set` use the new words.
+- **change:** Each guard deny or ask text for a mode or settings change names `/wstack:mode` and `/wstack-set`.
+- **fix:** The audit run follows `remote_update`. With `answer: llm` and `remote_update: allow`, it pushes, posts the replies, and merges with no ask, and it logs each step. With `remote_update: guarded`, these steps wait in the morning queue. After its own push, the audit collects the pull request again, so a repository with no checks merges in the same run.
+- **change:** The old names (`scope`, `audience`, `solo`, `team`, `me` as a scope value, the flip words `here|away|day|night`, and the verbs `here|away`) still work for one release. `status` prints a `note:` line that names the new key and its value. See D-AXES in `docs/decisions.md`.
+
 ## 0.38.1 - 2026-12-08
 
 - **docs:** The spec style rule in `confirmation.md` stands on its own. It no longer names the adhd-review plugin, which was retired.
