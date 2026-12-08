@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.42.1 - 2026-12-09
+
+- **fix:** The context relay nudges a Claude 5 session again. It took a 1M window for every Claude 5 model, but Claude Code compacted a `claude-opus-5-5` session at 367,457 tokens, which is 36% of 1M. So the 40% nudge never came. A Claude 5 model now counts as a 400K window, and 1M only after the fill passes 400K. A number in the Claude Code setting `autoCompactWindow` wins over the model.
+- **change:** `context_budget_pct` is the part of the window that is left, not used. With the default 40, a task session hands off when 40% of the window is left (60% used), as the status line shows it. The relay hands off before Claude Code compacts, so the next session starts from the handoff block, not from a summary.
+
 ## 0.42.0 - 2026-12-09
 
 - **feat:** The task page header shows a stage bar from Confirm to Merged. Done stages link to their section, the current stage says "Waiting for you" or "Paused", and later stages are gray and are not links (#29).
