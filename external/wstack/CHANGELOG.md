@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.38.0 - 2026-12-08
+
+- **feat:** The task page links each pull request review comment. The Audit stage writes one `### <n> <kind>` block per comment under `## Comments` of `audit.md`: the comment in a callout by severity, the plan, the draft reply, and the question. `build-task-page.sh` gives each block the id `c-<slug>` and a link in a second navbar row. On a phone the navbar stays one row that swipes. Two headings that give the same id fail the build.
+
 ## 0.37.0 - 2026-12-08
 
 - **change:** Commands come in groups. `/wstack:task start | continue | open | pause | retro` replaces `/wstack:start-task`, `/wstack:open-spec`, `/wstack:pause-work`, and `/wstack:run-retro`. `start <idea>` was `start-task <idea>`. `continue <task_id>` was `start-task --task <task_id>`, and `continue <job path>` was `start-task --continue <job path>`.
