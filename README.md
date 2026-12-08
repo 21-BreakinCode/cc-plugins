@@ -58,7 +58,6 @@ cc-plugins/
 ├── site/                             # GitHub Pages site (generated data in site/data/)
 ├── CATALOG.md                        # Generated plugin catalog
 ├── obsidian-kit/     autoresearch/   code-reviewer/
-├── receipts/         humanize/       adhd-review/
 └── docs/                             # Design specs and plans
 ```
 

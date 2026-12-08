@@ -3,7 +3,7 @@
 > Auto-generated from `.claude-plugin/marketplace.json` + `content/plugins.content.json`.
 > Do not edit by hand — run `./scripts/cicd.sh GEN`.
 >
-> **21-breakincode** v2.2.0 · 7 plugins · [`21-BreakinCode/cc-plugins`](https://github.com/21-BreakinCode/cc-plugins)
+> **21-breakincode** v2.2.0 · 4 plugins · [`21-BreakinCode/cc-plugins`](https://github.com/21-BreakinCode/cc-plugins)
 
 ## Install everything
 
@@ -11,9 +11,6 @@
 claude plugin marketplace add 21-BreakinCode/cc-plugins && \
   claude plugin install autoresearch@21-breakincode && \
   claude plugin install code-reviewer@21-breakincode && \
-  claude plugin install humanize@21-breakincode && \
-  claude plugin install adhd-review@21-breakincode && \
-  claude plugin install receipts@21-breakincode && \
   claude plugin install obsidian-kit@21-breakincode
 ```
 
@@ -26,9 +23,6 @@ update each installed plugin:
 claude plugin marketplace update 21-breakincode && \
   claude plugin update autoresearch@21-breakincode && \
   claude plugin update code-reviewer@21-breakincode && \
-  claude plugin update humanize@21-breakincode && \
-  claude plugin update adhd-review@21-breakincode && \
-  claude plugin update receipts@21-breakincode && \
   claude plugin update obsidian-kit@21-breakincode
 ```
 
@@ -56,27 +50,7 @@ Runs five reviewers in parallel on a PR: correctness, tests, security, ops, and 
 
 **Commands** · `/code-reviewer:clean` · `/code-reviewer:re-review` · `/code-reviewer:review-pr`
 
-### [receipts](./receipts/README.md) · `v0.6.0`
-
-*No claim without a receipt*
-
-A Stop hook that enforces provable claims. When the finished turn asserts a **FACT:** or a completion ('verified', 'tests pass', 'fixed', 'done'), a free deterministic prefilter checks it against that turn's real tool calls; only genuinely ambiguous claims escalate to a fresh-context Haiku judge. Unbacked claims are flagged with a ⚠ note (default `warn` mode) — or hard-gate the turn in `block` mode, where Claude must prove each with a real tool call or downgrade it to **ASSUME:** — bounded to one challenge per claim per session (ledger + stop_hook_active backstop). Enforces the fact-assume discipline (FACT = provable if challenged) that RLHF's confident 'done' quietly erodes. On by default and fail-open; set CLAUDE_RECEIPTS=0 to disable. /receipts prints the session's audit ledger and sets the mode.
-
-**Install** · `claude plugin install receipts@21-breakincode`
-
-**Commands** · `/receipts:receipts`
-
 ## Workflow & Handover
-
-### [adhd-review](./adhd-review/README.md) · `v0.8.0`
-
-*Action-first replies, blockers before FYI*
-
-One ruleset, three layers. Layer 1 shapes every reply — lead with the action, number multi-step work with time estimates, cut preamble/recap/closers, state errors matter-of-factly. Layer 2 governs the final turn of substantial multi-step work with Review-Ready buckets — ✅ Done / ⚠️ Broken / 🙋 What I need from you / 🤖 What I'll do, blockers before FYI, each ask naming why it's yours and asked through the AskUserQuestion picker; a Stop hook asks Claude once to re-ask a plain-text question as a picker. A Visual Layer draws non-linear flow-shaped concepts — branches, loops, state changes, hierarchies — as fenced ASCII diagrams instead of prose, while linear steps stay numbered lists. Applies to the human-facing thread only: a default-on SessionStart hook injects the rules into the main session, so subagent returns stay full-detail. On by default — installing the plugin shapes the main thread out of the box; set CLAUDE_ADHD_REVIEW=0 to silence a session. Toggle per session with /adhd-review-mode.
-
-**Install** · `claude plugin install adhd-review@21-breakincode`
-
-**Skills** · `adhd-review-mode`
 
 ### [wstack](https://github.com/21-BreakinCode/wStack) · `v0.38.0`
 
@@ -89,16 +63,6 @@ wStack runs each task as one pipeline in the Claude session where you start it. 
 **Skills** · `contract` · `handover` · `mode` · `stack` · `task`
 
 ## Writing & Content
-
-### [humanize](./humanize/README.md) · `v0.1.1`
-
-*Sound like a person, in zh-TW or English*
-
-Two skills. distill captures your voice from writing samples into a reusable tone preset; rewrite strips AI-tells from existing text (PR comments, posts, emails) and matches a tone, preserving meaning and never inventing facts. Separate Traditional-Chinese and English rulesets, auto-detected, plus a flag-only audit mode.
-
-**Install** · `claude plugin install humanize@21-breakincode`
-
-**Skills** · `distill` · `rewrite`
 
 ### [obsidian-kit](./obsidian-kit/README.md) · `v3.1.0`
 

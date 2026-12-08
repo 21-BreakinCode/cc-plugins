@@ -47,56 +47,6 @@
         }
       ]
     },
-    "humanize": {
-      "tagline": "Sound like a person, in zh-TW or English",
-      "summary": "Two skills. distill captures your voice from writing samples into a reusable tone preset; rewrite strips AI-tells from existing text (PR comments, posts, emails) and matches a tone, preserving meaning and never inventing facts. Separate Traditional-Chinese and English rulesets, auto-detected, plus a flag-only audit mode.",
-      "category": "content",
-      "dependsOn": [],
-      "config": [
-        {
-          "name": "HUMANIZE_TONE_DIR",
-          "default": "—",
-          "description": "Folder of your own tone preset .md files. Overrides the built-in presets by name, and is where `distill` writes new presets."
-        }
-      ]
-    },
-    "adhd-review": {
-      "tagline": "Action-first replies, blockers before FYI",
-      "summary": "One ruleset, three layers. Layer 1 shapes every reply — lead with the action, number multi-step work with time estimates, cut preamble/recap/closers, state errors matter-of-factly. Layer 2 governs the final turn of substantial multi-step work with Review-Ready buckets — ✅ Done / ⚠️ Broken / 🙋 What I need from you / 🤖 What I'll do, blockers before FYI, each ask naming why it's yours and asked through the AskUserQuestion picker; a Stop hook asks Claude once to re-ask a plain-text question as a picker. A Visual Layer draws non-linear flow-shaped concepts — branches, loops, state changes, hierarchies — as fenced ASCII diagrams instead of prose, while linear steps stay numbered lists. Applies to the human-facing thread only: a default-on SessionStart hook injects the rules into the main session, so subagent returns stay full-detail. On by default — installing the plugin shapes the main thread out of the box; set CLAUDE_ADHD_REVIEW=0 to silence a session. Toggle per session with /adhd-review-mode.",
-      "category": "workflow",
-      "dependsOn": [],
-      "config": [
-        {
-          "name": "CLAUDE_ADHD_REVIEW",
-          "default": "unset → on",
-          "description": "Per-session kill switch for both hooks (rule injection and the picker check). On by default. Set to `0` to disable both for that session; unset (or `1`) re-enables. The style targets the main thread only; subagents never inherit it."
-        }
-      ]
-    },
-    "receipts": {
-      "tagline": "No claim without a receipt",
-      "summary": "A Stop hook that enforces provable claims. When the finished turn asserts a **FACT:** or a completion ('verified', 'tests pass', 'fixed', 'done'), a free deterministic prefilter checks it against that turn's real tool calls; only genuinely ambiguous claims escalate to a fresh-context Haiku judge. Unbacked claims are flagged with a ⚠ note (default `warn` mode) — or hard-gate the turn in `block` mode, where Claude must prove each with a real tool call or downgrade it to **ASSUME:** — bounded to one challenge per claim per session (ledger + stop_hook_active backstop). Enforces the fact-assume discipline (FACT = provable if challenged) that RLHF's confident 'done' quietly erodes. On by default and fail-open; set CLAUDE_RECEIPTS=0 to disable. /receipts prints the session's audit ledger and sets the mode.",
-      "architecture": "Stop hook fires\n      |\n      v\nreceipts-check.sh\n      |  guards: CLAUDE_RECEIPTS=0? nested? --> exit\n      v\nextract.py -- parse transcript JSONL\n      |  find last real user prompt\n      |  collect assistant text + tool calls\n      |  --> (turn_text, tools[{name, input, output}])\n      v\ncheck.py -- extract_claims()\n      |  regex-scan for **FACT:** tags + completion verbs\n      |  no claims? --> approve\n      v\nclassify.py -- per-claim, deterministic (no LLM)\n      |\n      |  no tools this turn?\n      |    yes + observable signal --> CHEATING\n      |    yes + analytical        --> ESCALATE\n      |\n      |  has tools:\n      |    1. extract anchors (backticked, file refs, keywords)\n      |    2. flatten all tool I/O into one blob\n      |    3. \"tests pass\" but blob shows failure? --> CHEATING\n      |    4. any anchor found in blob?            --> BACKED\n      |    5. no match                             --> CHEATING\n      |    6. no anchors extractable               --> ESCALATE\n      |\n      +-- backed/cheating --> straight to verdict\n      |\n      +-- escalate\n            |\n            v\n      judge.sh -- fresh Haiku call\n            |  send claims + tool summaries\n            |  ask: backed or cheating?\n            |  fail-open: any error --> backed\n            v\ncheck.py -- verdict aggregation\n      |  all backed --> approve\n      |  any cheating:\n      |    dedupe via ledger (challenge each claim ONCE)\n      |    mode=report --> approve (silent log)\n      |    mode=warn   --> approve + warning note\n      |    mode=block  --> block (forces Claude to keep going)",
-      "category": "review",
-      "dependsOn": [],
-      "config": [
-        {
-          "name": "CLAUDE_RECEIPTS",
-          "default": "unset → on",
-          "description": "Master switch. On by default — installing the plugin activates the auditor. Set to `0` to disable it for a session (`1` also works, redundantly)."
-        },
-        {
-          "name": "CLAUDE_RECEIPTS_MODE",
-          "default": "warn",
-          "description": "`warn` (default) = allow the turn but inject a ⚠ note listing unbacked claims; `block` = hard-gate them until proven/downgraded; `report` = silent audit log only. Change per session with `/receipts block|warn|report` (persists until `/receipts default`); the /receipts override file takes precedence over this env var."
-        },
-        {
-          "name": "CLAUDE_RECEIPTS_MODEL",
-          "default": "claude-haiku-4-5",
-          "description": "Model for the fresh-context judge that resolves the ambiguous claims the deterministic prefilter can't settle."
-        }
-      ]
-    },
     "obsidian-kit": {
       "tagline": "One plugin for the vault: draw, format, tag",
       "summary": "create-excali and update-excali build Excalidraw drawings through ExcalidrawAutomate, lint the geometry, and review the real PNG render. format-note writes and checks notes by their note-type (map, concept, takeaway, literature, fleeting) and keeps the ASCII-diagram and callout rules of the old visualize skill. migrate-notes sets note-type across a vault and renames map notes, as one approved plan. audit-tags finds false, duplicate, typo, and off-taxonomy tags and applies one approved rename plan with backups. session-wrap-up, session-pick-up, and session-recommend turn a working session into reflection take-aways and, after one approval, Zettelkasten cards in the vault. A dedicated skill writes and checks controlled Traditional Chinese inside the vault. A SessionStart hook primes Claude to treat the obsidian CLI as the source of truth. Vault opinions live in the vault file .obsidian-kit.json. No cross-plugin deps.",
