@@ -2,7 +2,9 @@
 
 Knowledge management and workflow automation plugins for Claude Code. This repository is the hub of the `21-cc-plugins` marketplace. Each plugin lives in its own repository.
 
-**[Browse plugins & one-shot install →](https://21-breakinc## Install
+**[Browse plugins & one-shot install →](https://21-breakincode.com/en/plugins/)** · **[CATALOG.md](./CATALOG.md)**
+
+## Install
 
 Add the marketplace:
 
@@ -46,8 +48,6 @@ each plugin you've installed:
 
 There's no bulk "update all" command. Update each plugin individually, or turn on
 auto-update for the marketplace in the `/plugin` → **Marketplaces** tab.
-
-he marketplace in the `/plugin` → **Marketplaces** tab.
 
 ## Plugins
 

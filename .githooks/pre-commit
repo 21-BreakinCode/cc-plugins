@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Regenerate CATALOG.md and site data, then stage them so a
-# commit can never drift from marketplace.json + content/plugins.content.json.
+# commit can never drift from marketplace.json and the snapshots in external/.
 # Enable with: ./scripts/cicd.sh HOOKS
 set -euo pipefail
 

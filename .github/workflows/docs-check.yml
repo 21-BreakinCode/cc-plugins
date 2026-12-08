@@ -1,7 +1,7 @@
 name: Docs check
 
-# Verifies the generator's unit tests pass and that CATALOG.md, the per-plugin
-# READMEs, and site/data/plugins.json are in sync with the source of truth.
+# Verifies the generator's unit tests pass and that CATALOG.md and
+# site/data/plugins.json are in sync with the source of truth.
 on:
   push:
     branches: [main]

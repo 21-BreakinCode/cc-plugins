@@ -1,7 +1,7 @@
 // Picks the hand-written zh-TW taglines and summaries that still match their English
 // source. Each translation keeps a copy of the English it came from (`translatedFrom`),
 // so an English edit without a Chinese edit shows up as a warning instead of shipping
-// a stale translation. Input: content/plugins.content.zh-TW.json.
+// a stale translation. Input: each plugin's catalog/content.zh-TW.json.
 
 export const TRANSLATED_FIELDS = ['tagline', 'summary'];
 

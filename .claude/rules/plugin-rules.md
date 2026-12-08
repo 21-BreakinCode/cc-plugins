@@ -1,8 +1,9 @@
 # Plugin Development Rules
 
-Conventions for every plugin in this marketplace repo (`21-BreakinCode/cc-plugins`).
-Each plugin lives under its own top-level `<plugin>/` directory. Follow these for
-any plugin change.
+Conventions for every plugin of the `21-cc-plugins` marketplace. Each plugin lives
+in its own repository under 21-BreakinCode and keeps a copy of these rules at
+`.claude/rules/plugin-rules.md`. This hub repository holds no plugin code: §3 is
+the rule that applies here, and §1, §2, §4, and §5 apply in each plugin repository.
 
 ## 1. Reference bundled files via `${CLAUDE_PLUGIN_ROOT}` (CRITICAL)
 
@@ -51,8 +52,9 @@ small piece intentionally. Never bridge plugins with a `find` lookup.
 
 ## 3. Generated docs have a single source of truth
 
-`CATALOG.md`, every `<plugin>/README.md`, and `site/*` are GENERATED. Never edit
-them by hand.
+`CATALOG.md` and `site/data/plugins.json` are GENERATED. Never edit them by hand.
+`site/*.html` are hand-authored redirect shells. Each plugin repository keeps a
+hand-maintained `README.md`.
 
 - Edit the source of truth: `.claude-plugin/marketplace.json` (the plugin list),
   `content/plugins.content.json` (categories only), and each plugin's own
