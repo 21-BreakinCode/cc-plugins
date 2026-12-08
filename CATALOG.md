@@ -56,7 +56,7 @@ Runs five reviewers in parallel on a PR: correctness, tests, security, ops, and 
 
 *A task workflow: confirm the spec, execute, verify with evidence, deliver*
 
-wStack runs each task as one pipeline in the Claude session where you start it. A code task gets its own git worktree. One task page holds the spec, the evidence, the guided diff, and the review. It keeps task notes in your Obsidian vault and posts evidence on the pull request. Handover commands pass work between sessions. Service contracts record how each service works, and a drift check finds contracts that no longer match the code. A risk map in each contract marks the files that are hard to undo. In work_mode away, wStack approves only a spec that is easy to undo, and in a team repository each step that others see waits in the morning queue.
+wStack runs each task as one pipeline in the Claude session where you start it. A code task gets its own git worktree. One task page holds the spec, the evidence, the guided diff, and the review. It keeps task notes in your Obsidian vault and posts evidence on the pull request. Handover commands pass work between sessions. Service contracts record how each service works, and a drift check finds contracts that no longer match the code. A risk map in each contract marks the files that are hard to undo. With the answer set to llm, wStack approves only a spec that is easy to undo. If remote_update is also guarded, each step that others see waits in the morning queue.
 
 **Install** · `claude plugin install wstack@21-cc-plugins`
 
