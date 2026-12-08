@@ -4,7 +4,6 @@ import assert from 'node:assert/strict';
 import { parseFrontmatter } from './lib/frontmatter.mjs';
 import { buildModel, commandName, isDeprecated, firstSentence, pluginFolder } from './lib/collect.mjs';
 import { cliOneLiner, settingsSnippet, installOne, updateAllCli } from './lib/install.mjs';
-import { renderReadme } from './lib/render-readme.mjs';
 import { renderCatalog } from './lib/render-catalog.mjs';
 import { buildSiteData } from './lib/site-data.mjs';
 import { pickFreshTranslations } from './lib/zh-tw.mjs';
@@ -131,42 +130,6 @@ test('updateAllCli refreshes the catalog by name then updates every plugin', () 
   assert.match(out, /claude plugin update alpha@cc-plugins/);
   assert.match(out, /claude plugin update hh@cc-plugins/);
   assert.doesNotMatch(out, /marketplace add/);
-});
-
-// --- render-readme ---
-test('renderReadme shows Commands for a command plugin', () => {
-  const alpha = model().plugins.find((p) => p.name === 'alpha');
-  const md = renderReadme(alpha, model());
-  assert.match(md, /^# alpha/m);
-  assert.match(md, /## Commands/);
-  assert.match(md, /\/alpha:run/);
-  assert.match(md, /claude plugin install alpha@cc-plugins/);
-  assert.doesNotMatch(md, /## Skills/);
-});
-
-test('renderReadme shows Skills for a skill-only plugin', () => {
-  const skillPlugin = {
-    name: 'designer', version: '1.0.0', tagline: 't', summary: 's',
-    category: 'cat', icon: '🎨', install: 'claude plugin install designer@cc-plugins',
-    commands: [], skills: [{ name: 'designer', description: 'Design advisor' }],
-    dependsOn: [], config: [],
-  };
-  const md = renderReadme(skillPlugin, model());
-  assert.match(md, /## Skills/);
-  assert.doesNotMatch(md, /## Commands/);
-});
-
-test('renderReadme renders config table and depends-on when present', () => {
-  const p = {
-    name: 'cfg', version: '1.0.0', tagline: 't', summary: 's', category: 'cat', icon: '⚙️',
-    install: 'claude plugin install cfg@cc-plugins', commands: [{ name: '/cfg:go', description: 'Go' }],
-    skills: [], dependsOn: ['alpha'], config: [{ name: 'CFG_X', default: '1', description: 'desc x' }],
-  };
-  const md = renderReadme(p, model());
-  assert.match(md, /## Configuration/);
-  assert.match(md, /CFG_X/);
-  assert.match(md, /## Depends on/);
-  assert.match(md, /alpha/);
 });
 
 // --- render-catalog ---
@@ -429,4 +392,10 @@ test('marketplace.json is named 21-cc-plugins and keeps every version in plugin.
   assert.equal(manifest.name, '21-cc-plugins');
   assert.equal(manifest.metadata.repo, '21-BreakinCode/cc-plugins');
   assert.deepEqual(manifest.plugins.filter((p) => 'version' in p).map((p) => p.name), []);
+});
+
+test('every plugin in marketplace.json comes from its own GitHub repository', async () => {
+  const { readFileSync } = await import('node:fs');
+  const manifest = JSON.parse(readFileSync(new URL('../.claude-plugin/marketplace.json', import.meta.url), 'utf8'));
+  assert.deepEqual(manifest.plugins.filter((p) => p.source?.source !== 'github').map((p) => p.name), []);
 });

@@ -1,8 +1,9 @@
 # cc-plugins — Claude Code plugin marketplace
 
-Monorepo of Claude Code plugins published via `.claude-plugin/marketplace.json`
-(marketplace `21-breakincode`). Each plugin lives in its own top-level directory
-with its own `CLAUDE.md`.
+The hub of the `21-cc-plugins` marketplace (`.claude-plugin/marketplace.json`).
+Each plugin lives in its own repository under 21-BreakinCode. The hub keeps a
+snapshot of each plugin in `external/<name>/`, written by
+`.github/workflows/sync-plugin.yml` when the plugin repository releases.
 
 ## Standards
 
@@ -16,7 +17,7 @@ with its own `CLAUDE.md`.
 
 ## Docs are generated
 
-Edit/Write on `CATALOG.md`, `*/README.md`, and `site/data/plugins.json` is
+Edit/Write on `CATALOG.md` and `site/data/plugins.json` is
 mechanically denied (`.claude/settings.json`). `site/*.html` are hand-authored
 redirect shells to 21-breakincode.com/{lang}/plugins/. Repo harness notes:
 `.claude/docs/diagnosis-plugins-2026-07-05.md`.

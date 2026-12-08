@@ -67,7 +67,7 @@
     {
       "name": "autoresearch",
       "version": "2.4.0",
-      "sourceUrl": "https://github.com/21-BreakinCode/cc-plugins/tree/main/autoresearch",
+      "sourceUrl": "https://github.com/21-BreakinCode/autoresearch",
       "taglineHtml": "Eval-driven improvement, plus the harness to drive it",
       "summaryHtml": "<p>Two parts form one loop. An edit → eval → keep/discard engine improves code, prompts, or docs. It scores each change with a shell command, an LLM judge, or both. It shows progress in a local HTML dashboard that opens in the browser. A harness builder measures project health in six categories. It creates feedback loops, evals, sensors, and context management advisories. It then fixes the top-ranked issue through the same loop.</p>",
       "zhTW": {
@@ -294,7 +294,7 @@
     {
       "name": "code-reviewer",
       "version": "3.1.0",
-      "sourceUrl": "https://github.com/21-BreakinCode/cc-plugins/tree/main/code-reviewer",
+      "sourceUrl": "https://github.com/21-BreakinCode/code-reviewer",
       "taglineHtml": "Multi-agent PR review with a per-repo policy layer",
       "summaryHtml": "<p>Runs five reviewers in parallel on a PR: correctness, tests, security, ops, and simplicity (ponytail and /simplify rules). If the repo has a local review policy, a sixth reviewer cites the repo's own red-flags, pitfalls, and hotspots. Includes <code>refresh-policy</code>, which learns that policy from merged git and PR history. After the report, it builds a local review page in the Night Shift theme: architecture diagrams before and after the PR, then each finding with the real code and inline diffs as evidence. You answer on the page and paste the reply into the chat. Each reply makes a new page version that shows what changed and answers your questions. Claude posts the GitHub review after your approval. <code>/code-reviewer:re-review</code> checks the earlier findings against new commits, and <code>/code-reviewer:clean</code> deletes the reviews of merged PRs. The review page is inspired by and built with answer-me-with-html (MIT) by QingYunA.</p>",
       "zhTW": {
@@ -615,7 +615,7 @@
     {
       "name": "obsidian-kit",
       "version": "3.1.0",
-      "sourceUrl": "https://github.com/21-BreakinCode/cc-plugins/tree/main/obsidian-kit",
+      "sourceUrl": "https://github.com/21-BreakinCode/obsidian-kit",
       "taglineHtml": "One plugin for the vault: draw, format, tag",
       "summaryHtml": "<p>create-excali and update-excali build Excalidraw drawings through ExcalidrawAutomate, lint the geometry, and review the real PNG render. format-note writes and checks notes by their note-type (map, concept, takeaway, literature, fleeting) and keeps the ASCII-diagram and callout rules of the old visualize skill. migrate-notes sets note-type across a vault and renames map notes, as one approved plan. audit-tags finds false, duplicate, typo, and off-taxonomy tags and applies one approved rename plan with backups. session-wrap-up, session-pick-up, and session-recommend turn a working session into reflection take-aways and, after one approval, Zettelkasten cards in the vault. A dedicated skill writes and checks controlled Traditional Chinese inside the vault. A SessionStart hook primes Claude to treat the obsidian CLI as the source of truth. Vault opinions live in the vault file .obsidian-kit.json. No cross-plugin deps.</p>",
       "zhTW": {
@@ -643,18 +643,6 @@
         {
           "name": "migrate-notes",
           "descriptionHtml": "One-time vault migration to set note-type and rename map notes by plan approval."
-        },
-        {
-          "name": "obsidian-bases",
-          "descriptionHtml": "Create and edit Obsidian Bases (.base files) with views, filters, formulas, and summaries."
-        },
-        {
-          "name": "obsidian-cli",
-          "descriptionHtml": "Interact with Obsidian vaults using the Obsidian CLI to read, create, search, and manage notes, tasks, properties, and more."
-        },
-        {
-          "name": "obsidian-markdown",
-          "descriptionHtml": "Create and edit Obsidian Flavored Markdown with wikilinks, embeds, callouts, properties, and other Obsidian-specific syntax."
         },
         {
           "name": "session-pick-up",

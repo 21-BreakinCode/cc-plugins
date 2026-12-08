@@ -28,7 +28,7 @@ claude plugin marketplace update 21-cc-plugins && \
 
 ## Measure & Improve
 
-### [autoresearch](./autoresearch/README.md) · `v2.4.0`
+### [autoresearch](https://github.com/21-BreakinCode/autoresearch) · `v2.4.0`
 
 *Eval-driven improvement, plus the harness to drive it*
 
@@ -40,7 +40,7 @@ Two parts form one loop. An edit → eval → keep/discard engine improves code,
 
 ## Review & Design
 
-### [code-reviewer](./code-reviewer/README.md) · `v3.1.0`
+### [code-reviewer](https://github.com/21-BreakinCode/code-reviewer) · `v3.1.0`
 
 *Multi-agent PR review with a per-repo policy layer*
 
@@ -64,7 +64,7 @@ wStack runs each task as one pipeline in the Claude session where you start it. 
 
 ## Writing & Content
 
-### [obsidian-kit](./obsidian-kit/README.md) · `v3.1.0`
+### [obsidian-kit](https://github.com/21-BreakinCode/obsidian-kit) · `v3.1.0`
 
 *One plugin for the vault: draw, format, tag*
 
@@ -72,4 +72,4 @@ create-excali and update-excali build Excalidraw drawings through ExcalidrawAuto
 
 **Install** · `claude plugin install obsidian-kit@21-cc-plugins`
 
-**Skills** · `audit-tags` · `create-excali` · `format-note` · `migrate-notes` · `obsidian-bases` · `obsidian-cli` · `obsidian-markdown` · `session-pick-up` · `session-recommend` · `session-wrap-up` · `simple-mandarin` · `update-excali`
+**Skills** · `audit-tags` · `create-excali` · `format-note` · `migrate-notes` · `session-pick-up` · `session-recommend` · `session-wrap-up` · `simple-mandarin` · `update-excali`

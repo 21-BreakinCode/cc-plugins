@@ -2,7 +2,6 @@
   "permissions": {
     "deny": [
       "Edit(CATALOG.md)",
-      "Edit(*/README.md)",
       "Edit(site/data/plugins.json)"
     ]
   },

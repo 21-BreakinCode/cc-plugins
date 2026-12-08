@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Generates CATALOG.md, per-plugin README.md, and site/data/plugins.json from
+// Generates CATALOG.md and site/data/plugins.json from
 // the single source of truth (marketplace.json, each plugin's catalog/ folder,
 // command/skill frontmatter, and the categories in content/plugins.content.json). Run via ./scripts/cicd.sh GEN|CHECK.
 //
@@ -13,7 +13,6 @@ import { fileURLToPath } from 'node:url';
 import { parseFrontmatter } from './lib/frontmatter.mjs';
 import { buildModel, commandName, isDeprecated, firstSentence } from './lib/collect.mjs';
 import { renderCatalog } from './lib/render-catalog.mjs';
-import { renderReadme } from './lib/render-readme.mjs';
 import { buildSiteData } from './lib/site-data.mjs';
 import { pickFreshTranslations } from './lib/zh-tw.mjs';
 
@@ -92,9 +91,6 @@ function buildOutputs() {
     { path: 'CATALOG.md', body: renderCatalog(model) },
     { path: 'site/data/plugins.json', body: `${JSON.stringify(buildSiteData(model, zhTW.byPlugin), null, 2)}\n` },
   ];
-  for (const plugin of model.plugins.filter((p) => p.local)) {
-    outputs.push({ path: join(plugin.source, 'README.md'), body: renderReadme(plugin, model) });
-  }
   return { outputs, translationWarnings: zhTW.warnings };
 }
 
@@ -129,7 +125,7 @@ function main() {
   }
 
   outputs.forEach(writeOutput);
-  console.log(`✓ wrote ${outputs.length} files (CATALOG.md, per-plugin READMEs, site data)`);
+  console.log(`✓ wrote ${outputs.length} files (CATALOG.md, site data)`);
 }
 
 main();

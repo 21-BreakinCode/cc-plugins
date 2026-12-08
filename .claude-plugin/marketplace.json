@@ -5,26 +5,35 @@
     "email": ""
   },
   "metadata": {
-    "description": "Knowledge management and workflow automation plugins for Claude Code",
+    "description": "Knowledge management and workflow automation plugins for Claude Code. Each plugin lives in its own repository.",
     "version": "2.2.0",
     "repo": "21-BreakinCode/cc-plugins"
   },
   "plugins": [
     {
       "name": "autoresearch",
-      "source": "./autoresearch",
+      "source": {
+        "source": "github",
+        "repo": "21-BreakinCode/autoresearch"
+      },
       "description": "Eval-driven improvement loop (keep/discard with a local HTML dashboard) plus a dev-lifecycle harness builder that measures project health and creates feedback loops, evals, and sensors. Inspired by karpathy/autoresearch.",
       "strict": true
     },
     {
       "name": "code-reviewer",
-      "source": "./code-reviewer",
+      "source": {
+        "source": "github",
+        "repo": "21-BreakinCode/code-reviewer"
+      },
       "description": "Multi-agent PR review: five common reviewers (correctness, tests, security, ops, simplicity) plus an optional repo-specific policy reviewer that reads a local .review-policy/ dir, then a step-by-step local review page with before/after architecture diagrams that posts your chosen GitHub review.",
       "strict": true
     },
     {
       "name": "obsidian-kit",
-      "source": "./obsidian-kit",
+      "source": {
+        "source": "github",
+        "repo": "21-BreakinCode/obsidian-kit"
+      },
       "description": "Work in an Obsidian vault with Claude Code: Excalidraw drawings in a house style, fixed note formats by note-type, a tag audit with one approved plan, and an obsidian CLI primer.",
       "strict": true
     },

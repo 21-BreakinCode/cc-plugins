@@ -39,7 +39,7 @@ case "$cmd" in
     cat <<'EOF'
 usage: ./scripts/cicd.sh <COMMAND>
 
-  GEN | CATALOG   Regenerate CATALOG.md, per-plugin READMEs, and site/data/plugins.json
+  GEN | CATALOG   Regenerate CATALOG.md and site/data/plugins.json
   CHECK           Fail if any generated file is out of sync (used by CI + pre-commit)
   TEST            Run the generator unit tests
   VERIFY          TEST + CHECK — the full CI gate
