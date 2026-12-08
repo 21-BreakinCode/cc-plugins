@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Generates CATALOG.md, per-plugin README.md, and site/data/plugins.json from
-// the single source of truth (marketplace.json + content/plugins.content.json +
-// command/skill frontmatter). Run via ./scripts/cicd.sh GEN|CHECK.
+// the single source of truth (marketplace.json, each plugin's catalog/ folder,
+// command/skill frontmatter, and the categories in content/plugins.content.json). Run via ./scripts/cicd.sh GEN|CHECK.
 //
 //   node scripts/generate-docs.mjs            # write outputs
 //   node scripts/generate-docs.mjs --check    # exit 1 if any output is stale
@@ -23,10 +23,12 @@ function readJSON(rel) {
   return JSON.parse(readFileSync(join(REPO_ROOT, rel), 'utf8'));
 }
 
-const ZH_TW_CONTENT = 'content/plugins.content.zh-TW.json';
+function readOptionalJSON(rel) {
+  return existsSync(join(REPO_ROOT, rel)) ? readJSON(rel) : undefined;
+}
 
-function readOptionalJSON(rel, fallback) {
-  return existsSync(join(REPO_ROOT, rel)) ? readJSON(rel) : fallback;
+function readOptionalText(rel) {
+  return existsSync(join(REPO_ROOT, rel)) ? readFileSync(join(REPO_ROOT, rel), 'utf8') : undefined;
 }
 
 function listMarkdown(dir) {
@@ -37,10 +39,10 @@ function listMarkdown(dir) {
 }
 
 function makeReadPlugin() {
-  return (pluginName, source) => {
-    const dir = join(REPO_ROOT, source);
+  return (pluginName, folder) => {
+    const dir = join(REPO_ROOT, folder);
     if (!existsSync(dir) || !statSync(dir).isDirectory()) {
-      throw new Error(`Plugin source folder not found: ${source} (for "${pluginName}")`);
+      throw new Error(`Plugin folder not found: ${folder} (for "${pluginName}")`);
     }
 
     const commands = listMarkdown(join(dir, 'commands'))
@@ -67,21 +69,30 @@ function makeReadPlugin() {
     const manifestPath = join(dir, '.claude-plugin', 'plugin.json');
     const manifest = existsSync(manifestPath) ? JSON.parse(readFileSync(manifestPath, 'utf8')) : null;
 
-    return { commands, skills, changelog, manifest };
+    const content = readOptionalJSON(join(folder, 'catalog/content.json'));
+    const zhTW = readOptionalJSON(join(folder, 'catalog/content.zh-TW.json'));
+    const page = Object.fromEntries(
+      [['en', 'page.en.yaml'], ['zh-TW', 'page.zh-TW.yaml']]
+        .map(([lang, file]) => [lang, readOptionalText(join(folder, 'catalog', file))])
+        .filter(([, text]) => text !== undefined),
+    );
+
+    return { commands, skills, changelog, manifest, content, zhTW, page };
   };
 }
 
 function buildOutputs() {
   const marketplace = readJSON('.claude-plugin/marketplace.json');
-  const content = readJSON('content/plugins.content.json');
-  const model = buildModel({ marketplace, content, readPlugin: makeReadPlugin() });
-  const zhTW = pickFreshTranslations(model.plugins, readOptionalJSON(ZH_TW_CONTENT, { plugins: {} }));
+  const { categories } = readJSON('content/plugins.content.json');
+  const model = buildModel({ marketplace, categories, readPlugin: makeReadPlugin() });
+  const zhTWByPlugin = Object.fromEntries(model.plugins.map((p) => [p.name, p.zhTW]));
+  const zhTW = pickFreshTranslations(model.plugins, { plugins: zhTWByPlugin });
 
   const outputs = [
     { path: 'CATALOG.md', body: renderCatalog(model) },
     { path: 'site/data/plugins.json', body: `${JSON.stringify(buildSiteData(model, zhTW.byPlugin), null, 2)}\n` },
   ];
-  for (const plugin of model.plugins.filter((p) => !p.external)) {
+  for (const plugin of model.plugins.filter((p) => p.local)) {
     outputs.push({ path: join(plugin.source, 'README.md'), body: renderReadme(plugin, model) });
   }
   return { outputs, translationWarnings: zhTW.warnings };
@@ -110,7 +121,7 @@ function main() {
       for (const p of stale) console.error(`  - ${p}`);
     }
     if (translationWarnings.length) {
-      console.error(`✖ zh-TW translations out of date — update text + translatedFrom in ${ZH_TW_CONTENT}`);
+      console.error('✖ zh-TW translations out of date — update text + translatedFrom in <plugin>/catalog/content.zh-TW.json');
     }
     if (stale.length || translationWarnings.length) process.exit(1);
     console.log(`✓ ${outputs.length} generated files in sync`);

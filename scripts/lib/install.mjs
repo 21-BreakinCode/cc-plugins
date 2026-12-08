@@ -5,21 +5,14 @@ export function installOne(pluginName, marketplaceName) {
   return `claude plugin install ${pluginName}@${marketplaceName}`;
 }
 
-// A plugin from another marketplace needs that marketplace added first.
-export function installExternal(pluginName, marketplaceName, repo) {
-  return `claude plugin marketplace add ${repo} && ${installOne(pluginName, marketplaceName)}`;
-}
-
 // Refresh the marketplace catalog first, or `plugin update` finds no newer version.
 export function updateOne(pluginName, marketplaceName) {
   return `claude plugin marketplace update ${marketplaceName} && claude plugin update ${pluginName}@${marketplaceName}`;
 }
 
-// "Everything" means this marketplace only. An external plugin (wStack) ships
-// from its own marketplace and keeps its own install and update commands.
-// A plugin with `excludeFromInstallAll` in its content entry is opt-in only, so
-// the chained update does not fail on a machine that never installed it.
-const bundledPlugins = (model) => model.plugins.filter((p) => !p.external && !p.excludeFromInstallAll);
+// A plugin with `excludeFromInstallAll` in its catalog content is opt-in only (wStack
+// is a private repository), so the chained install and update do not fail without it.
+const bundledPlugins = (model) => model.plugins.filter((p) => !p.excludeFromInstallAll);
 
 export function cliOneLiner(model) {
   const { name, repo } = model.marketplace;

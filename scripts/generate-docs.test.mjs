@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
 import { parseFrontmatter } from './lib/frontmatter.mjs';
-import { buildModel, commandName, isDeprecated, firstSentence } from './lib/collect.mjs';
+import { buildModel, commandName, isDeprecated, firstSentence, pluginFolder } from './lib/collect.mjs';
 import { cliOneLiner, settingsSnippet, installOne, updateAllCli } from './lib/install.mjs';
 import { renderReadme } from './lib/render-readme.mjs';
 import { renderCatalog } from './lib/render-catalog.mjs';
@@ -15,25 +15,24 @@ const marketplace = {
   owner: { name: '21-BreakinCode' },
   metadata: { version: '1.7.4' },
   plugins: [
-    { name: 'alpha', source: './alpha', description: 'Alpha one-liner', version: '1.0.0' },
-    { name: 'hh', source: './handover-handler', description: 'HH one-liner', version: '0.1.5' },
+    { name: 'alpha', source: './alpha', description: 'Alpha one-liner' },
+    { name: 'hh', source: './handover-handler', description: 'HH one-liner' },
   ],
 };
 
-const content = {
-  categories: [{ id: 'cat', label: 'Cat' }],
-  plugins: {
-    alpha: { tagline: 'A tag', summary: 'A summary', category: 'cat', icon: '🅰️', dependsOn: [], config: [] },
-    hh: { tagline: 'H tag', summary: 'H summary', category: 'cat', icon: '🤝', dependsOn: [], config: [] },
-  },
+const categories = [{ id: 'cat', label: 'Cat' }];
+
+const catalogContent = {
+  alpha: { tagline: 'A tag', summary: 'A summary', category: 'cat', dependsOn: [], config: [] },
+  hh: { tagline: 'H tag', summary: 'H summary', category: 'cat', dependsOn: [], config: [] },
 };
 
 const fakeRead = (name) => ({
-  alpha: { commands: [{ name: '/alpha:run', description: 'Run it' }], skills: [] },
-  hh: { commands: [{ name: '/hh:new', description: 'New doc' }], skills: [] },
+  alpha: { commands: [{ name: '/alpha:run', description: 'Run it' }], skills: [], manifest: { version: '1.0.0' }, content: catalogContent.alpha },
+  hh: { commands: [{ name: '/hh:new', description: 'New doc' }], skills: [], manifest: { version: '0.1.5' }, content: catalogContent.hh },
 }[name]);
 
-const model = () => buildModel({ marketplace, content, readPlugin: fakeRead });
+const model = () => buildModel({ marketplace, categories, readPlugin: fakeRead });
 
 // --- frontmatter ---
 test('parseFrontmatter extracts quoted and bare scalars', () => {
@@ -73,7 +72,7 @@ test('buildModel honors an explicit metadata.repo, decoupled from the @name', ()
     name: '21-breakincode',
     metadata: { version: '1.7.4', repo: '21-BreakinCode/cc-plugins' },
   };
-  const m = buildModel({ marketplace: mp, content, readPlugin: fakeRead });
+  const m = buildModel({ marketplace: mp, categories, readPlugin: fakeRead });
   assert.equal(m.marketplace.repo, '21-BreakinCode/cc-plugins');
   assert.equal(m.plugins.find((p) => p.name === 'alpha').install, 'claude plugin install alpha@21-breakincode');
 });
@@ -86,9 +85,19 @@ test('buildModel produces per-plugin install commands using published name', () 
   assert.equal(hh.install, 'claude plugin install hh@cc-plugins');
 });
 
-test('buildModel throws when a marketplace plugin has no content entry', () => {
-  const broken = { ...content, plugins: { alpha: content.plugins.alpha } };
-  assert.throws(() => buildModel({ marketplace, content: broken, readPlugin: fakeRead }), /hh/);
+test('buildModel throws when a plugin has no catalog/content.json', () => {
+  const read = (name) => (name === 'hh' ? { ...fakeRead(name), content: undefined } : fakeRead(name));
+  assert.throws(() => buildModel({ marketplace, categories, readPlugin: read }), /"hh" has no \.\/handover-handler\/catalog\/content\.json/);
+});
+
+test('buildModel reads text from each plugin\'s catalog content', () => {
+  const alpha = model().plugins.find((p) => p.name === 'alpha');
+  assert.equal(alpha.tagline, 'A tag');
+  assert.equal(alpha.summary, 'A summary');
+});
+
+test('buildModel takes the version from plugin.json', () => {
+  assert.equal(model().plugins.find((p) => p.name === 'alpha').version, '1.0.0');
 });
 
 test('buildModel groups plugins under categories', () => {
@@ -320,82 +329,60 @@ test('buildSiteData leaves a stale field out of zhTW', () => {
   assert.deepEqual(siteData.plugins[0].zhTW, { taglineHtml: '標語' });
 });
 
-// --- external plugins ---
-const betaExternal = { marketplace: 'beta-mkt', repo: 'Org/beta', source: './ext/beta' };
-const contentWithBeta = {
-  ...content,
-  plugins: {
-    ...content.plugins,
-    beta: { tagline: 'B tag', summary: 'B summary', category: 'cat', external: betaExternal },
-  },
-};
+// --- plugins in their own GitHub repository ---
+const betaEntry = { name: 'beta', source: { source: 'github', repo: 'Org/beta' } };
+const marketplaceWithBeta = { ...marketplace, plugins: [...marketplace.plugins, betaEntry] };
 const betaManifest = { name: 'beta', version: '2.0.0', description: 'Beta one-liner' };
-const readWithBeta = (manifest) => (name, source) =>
-  name === 'beta' ? { commands: [], skills: [], manifest } : fakeRead(name, source);
-const modelWithBeta = (manifest = betaManifest) =>
-  buildModel({ marketplace, content: contentWithBeta, readPlugin: readWithBeta(manifest) });
+const betaContent = { tagline: 'B tag', summary: 'B summary', category: 'cat' };
+const readWithBeta = (manifest, content = betaContent, extra = {}) => (name, folder) =>
+  name === 'beta' ? { commands: [], skills: [], manifest, content, ...extra } : fakeRead(name, folder);
+const modelWithBeta = (manifest = betaManifest, content = betaContent, extra = {}) =>
+  buildModel({ marketplace: marketplaceWithBeta, categories, readPlugin: readWithBeta(manifest, content, extra) });
 const betaOf = (m) => m.plugins.find((p) => p.name === 'beta');
 
-test('external plugin takes version and one-liner from its manifest', () => {
+test('pluginFolder reads a github source from its snapshot in external/', () => {
+  assert.equal(pluginFolder(betaEntry), 'external/beta');
+  assert.equal(pluginFolder({ name: 'alpha', source: './alpha' }), './alpha');
+  assert.throws(() => pluginFolder({ name: 'x', source: { source: 'npm' } }), /"x" has an unsupported source/);
+});
+
+test('github plugin takes version and one-liner from its manifest', () => {
   assert.equal(betaOf(modelWithBeta()).version, '2.0.0');
   assert.equal(betaOf(modelWithBeta()).oneLiner, 'Beta one-liner');
 });
 
-test('external plugin install adds its own marketplace', () => {
-  assert.equal(
-    betaOf(modelWithBeta()).install,
-    'claude plugin marketplace add Org/beta && claude plugin install beta@beta-mkt',
-  );
-});
-
-test('install-all and update-all leave out external plugins', () => {
+test('every plugin installs from the hub marketplace', () => {
+  assert.equal(betaOf(modelWithBeta()).install, 'claude plugin install beta@cc-plugins');
   const { cli, update } = modelWithBeta().installAll;
-  assert.ok(!cli.includes('beta'));
-  assert.ok(!update.includes('beta'));
-  assert.ok(cli.includes('claude plugin install alpha@cc-plugins'));
-  assert.ok(update.includes('claude plugin update alpha@cc-plugins'));
+  assert.ok(cli.includes('claude plugin install beta@cc-plugins'));
+  assert.ok(update.includes('claude plugin update beta@cc-plugins'));
 });
 
 test('install-all, update-all, and settings leave out a plugin marked excludeFromInstallAll', () => {
-  const optInContent = { ...content, plugins: { ...content.plugins, hh: { ...content.plugins.hh, excludeFromInstallAll: true } } };
-  const { cli, update, settings } = buildModel({ marketplace, content: optInContent, readPlugin: fakeRead }).installAll;
-  assert.ok(!cli.includes('hh@'));
-  assert.ok(!update.includes('hh@'));
-  assert.equal(settings.enabledPlugins['hh@cc-plugins'], undefined);
+  const { cli, update, settings } = modelWithBeta(betaManifest, { ...betaContent, excludeFromInstallAll: true }).installAll;
+  assert.ok(!cli.includes('beta@'));
+  assert.ok(!update.includes('beta@'));
+  assert.equal(settings.enabledPlugins['beta@cc-plugins'], undefined);
   assert.ok(update.includes('claude plugin update alpha@cc-plugins'));
 });
 
-test('settings snippet leaves out external plugins', () => {
-  const { extraKnownMarketplaces, enabledPlugins } = modelWithBeta().installAll.settings;
-  assert.equal(extraKnownMarketplaces['beta-mkt'], undefined);
-  assert.equal(enabledPlugins['beta@beta-mkt'], undefined);
-  assert.equal(enabledPlugins['alpha@cc-plugins'], true);
+test('plugin without a manifest version throws', () => {
+  assert.throws(() => modelWithBeta(null), /"beta" has no version in external\/beta/);
 });
 
-test('external plugin without a manifest version throws', () => {
-  assert.throws(() => modelWithBeta(null), /beta/);
-});
-
-test('local plugins keep their marketplace install', () => {
-  const alpha = modelWithBeta().plugins.find((p) => p.name === 'alpha');
-  assert.equal(alpha.install, 'claude plugin install alpha@cc-plugins');
-  assert.equal(alpha.external, null);
-});
-
-test('sourceUrl points a local plugin at its folder and an external plugin at its repo', () => {
+test('sourceUrl is the plugin folder in the hub, or the plugin\'s own GitHub repo for a github source', () => {
   const plugins = modelWithBeta().plugins;
   assert.equal(plugins.find((p) => p.name === 'hh').sourceUrl, 'https://github.com/21-BreakinCode/cc-plugins/tree/main/handover-handler');
   assert.equal(betaOf(modelWithBeta()).sourceUrl, 'https://github.com/Org/beta');
   assert.equal(buildSiteData(modelWithBeta()).plugins.find((p) => p.name === 'beta').sourceUrl, 'https://github.com/Org/beta');
 });
 
-test('update refreshes the plugin marketplace, then updates the plugin', () => {
+test('update refreshes the hub marketplace, then updates the plugin', () => {
   const plugins = buildSiteData(modelWithBeta()).plugins;
-  assert.equal(plugins.find((p) => p.name === 'alpha').update, 'claude plugin marketplace update cc-plugins && claude plugin update alpha@cc-plugins');
-  assert.equal(plugins.find((p) => p.name === 'beta').update, 'claude plugin marketplace update beta-mkt && claude plugin update beta@beta-mkt');
+  assert.equal(plugins.find((p) => p.name === 'beta').update, 'claude plugin marketplace update cc-plugins && claude plugin update beta@cc-plugins');
 });
 
-test('external plugin with no content config lists the userConfig of its manifest', () => {
+test('plugin with no content config lists the userConfig of its manifest', () => {
   const manifest = {
     ...betaManifest,
     userConfig: {
@@ -409,18 +396,23 @@ test('external plugin with no content config lists the userConfig of its manifes
   ]);
 });
 
-test('content config wins over the manifest userConfig for an external plugin', () => {
+test('content config wins over the manifest userConfig', () => {
   const contentConfig = [{ name: 'BETA_DIR', default: '—', description: 'Hand-written.' }];
-  const withConfig = { ...contentWithBeta, plugins: { ...contentWithBeta.plugins, beta: { ...contentWithBeta.plugins.beta, config: contentConfig } } };
   const manifest = { ...betaManifest, userConfig: { other: { description: 'Ignored.' } } };
-  const beta = buildModel({ marketplace, content: withConfig, readPlugin: readWithBeta(manifest) }).plugins.find((p) => p.name === 'beta');
-  assert.deepEqual(beta.config, contentConfig);
+  assert.deepEqual(betaOf(modelWithBeta(manifest, { ...betaContent, config: contentConfig })).config, contentConfig);
 });
 
-test('catalog links an external plugin to its repo, not a README', () => {
+test('catalog links a github plugin to its repo, not a README', () => {
   const md = renderCatalog(modelWithBeta());
   assert.ok(md.includes('[beta](https://github.com/Org/beta)'));
   assert.ok(!md.includes('/beta/README.md'));
+});
+
+test('buildSiteData adds page only for a plugin with page YAML', () => {
+  const page = { en: '__HOOK__: h\n', 'zh-TW': '__HOOK__: 鉤\n' };
+  const plugins = buildSiteData(modelWithBeta(betaManifest, betaContent, { page })).plugins;
+  assert.deepEqual(plugins.find((p) => p.name === 'beta').page, page);
+  assert.equal('page' in plugins.find((p) => p.name === 'alpha'), false);
 });
 
 test('parseFrontmatter reads literal and folded block scalars', () => {

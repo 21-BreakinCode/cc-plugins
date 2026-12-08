@@ -17,7 +17,7 @@ function surfaceLine(plugin) {
 
 function pluginBlock(plugin) {
   return [
-    `### [${plugin.name}](${plugin.external ? `https://github.com/${plugin.external.repo}` : `./${sourceBasename(plugin.source)}/README.md`}) · \`v${plugin.version}\``,
+    `### [${plugin.name}](${plugin.local ? `./${sourceBasename(plugin.source)}/README.md` : plugin.sourceUrl}) · \`v${plugin.version}\``,
     '',
     `*${plugin.tagline}*`,
     '',
@@ -34,7 +34,7 @@ export function renderCatalog(model) {
   const out = [
     '# Plugin Catalog',
     '',
-    '> Auto-generated from `.claude-plugin/marketplace.json` + `content/plugins.content.json`.',
+    '> Auto-generated from `.claude-plugin/marketplace.json` + each plugin\'s `catalog/content.json`.',
     '> Do not edit by hand — run `./scripts/cicd.sh GEN`.',
     '>',
     `> **${name}** v${version} · ${model.plugins.length} plugins · [\`${repo}\`](https://github.com/${repo})`,

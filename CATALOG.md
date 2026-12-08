@@ -1,6 +1,6 @@
 # Plugin Catalog
 
-> Auto-generated from `.claude-plugin/marketplace.json` + `content/plugins.content.json`.
+> Auto-generated from `.claude-plugin/marketplace.json` + each plugin's `catalog/content.json`.
 > Do not edit by hand — run `./scripts/cicd.sh GEN`.
 >
 > **21-breakincode** v2.2.0 · 4 plugins · [`21-BreakinCode/cc-plugins`](https://github.com/21-BreakinCode/cc-plugins)
@@ -58,7 +58,7 @@ Runs five reviewers in parallel on a PR: correctness, tests, security, ops, and 
 
 wStack runs each task as one pipeline in the Claude session where you start it. A code task gets its own git worktree. One task page holds the spec, the evidence, the guided diff, and the review. It keeps task notes in your Obsidian vault and posts evidence on the pull request. Handover commands pass work between sessions. Service contracts record how each service works, and a drift check finds contracts that no longer match the code. A risk map in each contract marks the files that are hard to undo. In work_mode away, wStack approves only a spec that is easy to undo, and in a team repository each step that others see waits in the morning queue.
 
-**Install** · `claude plugin marketplace add 21-BreakinCode/wStack && claude plugin install wstack@wstack`
+**Install** · `claude plugin install wstack@21-breakincode`
 
 **Skills** · `contract` · `handover` · `mode` · `stack` · `task`
 

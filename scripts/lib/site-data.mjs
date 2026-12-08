@@ -62,6 +62,8 @@ export function buildSiteData(model, zhTranslations = {}) {
       dependsOn: p.dependsOn,
       config: p.config.map(withDescriptionHtml),
       changelog: parseChangelog(p.changelog),
+      // Raw landing-page YAML per language; the portfolio parses and checks it.
+      ...(Object.keys(p.page ?? {}).length && { page: p.page }),
     })),
   };
 }

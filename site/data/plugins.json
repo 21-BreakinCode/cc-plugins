@@ -973,8 +973,8 @@
         "summaryHtml": "<p>wStack 在你啟動任務的 Claude session 裡，把每個任務跑成一條流程。程式任務會有自己的 git worktree。每個任務有一個任務頁，放規格、證據、導覽 diff 與審查結果。任務筆記存放在你的 Obsidian vault，證據則貼在 pull request 上。交接指令讓工作可以在不同 session 之間傳遞。服務合約記錄每個服務的運作方式，漂移檢查會找出與程式碼不再相符的合約。每份合約的風險地圖標出難以復原的檔案。work_mode 設為 away 時，wStack 只自動核准容易復原的規格；在團隊儲存庫裡，別人看得到的步驟都排進早上的佇列。</p>"
       },
       "category": "workflow",
-      "install": "claude plugin marketplace add 21-BreakinCode/wStack && claude plugin install wstack@wstack",
-      "update": "claude plugin marketplace update wstack && claude plugin update wstack@wstack",
+      "install": "claude plugin install wstack@21-breakincode",
+      "update": "claude plugin marketplace update 21-breakincode && claude plugin update wstack@21-breakincode",
       "oneLiner": "A task workflow for Claude Code: confirm the spec, execute, verify with evidence, and deliver.",
       "commands": [],
       "skills": [

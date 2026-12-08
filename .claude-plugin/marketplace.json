@@ -30,6 +30,15 @@
       "description": "Work in an Obsidian vault with Claude Code: Excalidraw drawings in a house style, fixed note formats by note-type, a tag audit with one approved plan, and an obsidian CLI primer.",
       "version": "3.1.0",
       "strict": true
+    },
+    {
+      "name": "wstack",
+      "source": {
+        "source": "github",
+        "repo": "21-BreakinCode/wStack"
+      },
+      "description": "A task workflow for Claude Code: confirm the spec, execute, verify with evidence, and deliver.",
+      "strict": true
     }
   ]
 }
