@@ -421,3 +421,12 @@ test('parseFrontmatter reads literal and folded block scalars', () => {
   assert.equal(fm.other, 'folded text');
   assert.equal(fm.last, 'y');
 });
+
+// --- the real marketplace manifest ---
+test('marketplace.json is named 21-cc-plugins and keeps every version in plugin.json', async () => {
+  const { readFileSync } = await import('node:fs');
+  const manifest = JSON.parse(readFileSync(new URL('../.claude-plugin/marketplace.json', import.meta.url), 'utf8'));
+  assert.equal(manifest.name, '21-cc-plugins');
+  assert.equal(manifest.metadata.repo, '21-BreakinCode/cc-plugins');
+  assert.deepEqual(manifest.plugins.filter((p) => 'version' in p).map((p) => p.name), []);
+});

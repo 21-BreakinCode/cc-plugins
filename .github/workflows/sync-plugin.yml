@@ -1,0 +1,61 @@
+name: Sync a plugin into the catalog
+
+# A plugin repository calls this workflow on a release. It snapshots the plugin into
+# external/<name>/, regenerates the catalog and site/data/plugins.json, and pushes to
+# main. A plugin repository only needs a short caller workflow and the secret.
+on:
+  workflow_call:
+    secrets:
+      CC_PLUGINS_TOKEN:
+        description: Token with contents write access to 21-BreakinCode/cc-plugins.
+        required: true
+
+concurrency:
+  group: catalog-sync-${{ github.repository }}
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require the cc-plugins token
+        env:
+          CC_PLUGINS_TOKEN: ${{ secrets.CC_PLUGINS_TOKEN }}
+        run: '[ -n "$CC_PLUGINS_TOKEN" ] || { echo "::error::Secret CC_PLUGINS_TOKEN is not set in ${{ github.repository }}"; exit 1; }'
+      - uses: actions/checkout@v4
+        with:
+          path: plugin
+      - uses: actions/checkout@v4
+        with:
+          repository: 21-BreakinCode/cc-plugins
+          token: ${{ secrets.CC_PLUGINS_TOKEN }}
+          path: cc-plugins
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Sync, generate, verify, and push
+        working-directory: cc-plugins
+        run: |
+          name="$(jq -r .name "$GITHUB_WORKSPACE/plugin/.claude-plugin/plugin.json")"
+          version="$(jq -r .version "$GITHUB_WORKSPACE/plugin/.claude-plugin/plugin.json")"
+          git config user.name "cc-plugins catalog sync"
+          git config user.email "cc-plugins-catalog-sync@users.noreply.github.com"
+          # Another plugin can push between our fetch and our push. Each try starts from
+          # the newest main and regenerates, so generated files never need a merge.
+          for try in 1 2 3; do
+            git fetch --quiet origin main
+            git reset --quiet --hard origin/main
+            ./scripts/cicd.sh SYNC "$GITHUB_WORKSPACE/plugin"
+            ./scripts/cicd.sh GEN
+            ./scripts/cicd.sh VERIFY
+            git add -A
+            if git diff --cached --quiet; then
+              echo "The catalog already has $name $version."
+              exit 0
+            fi
+            git commit --quiet -m "chore: sync $name $version"
+            if git push origin HEAD:main; then exit 0; fi
+            echo "main moved during try $try, trying again."
+          done
+          echo "::error::Could not push the catalog after 3 tries."
+          exit 1

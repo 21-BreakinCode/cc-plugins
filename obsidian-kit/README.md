@@ -7,7 +7,7 @@ create-excali and update-excali build Excalidraw drawings through ExcalidrawAuto
 ## Install
 
 ```bash
-claude plugin install obsidian-kit@21-breakincode
+claude plugin install obsidian-kit@21-cc-plugins
 ```
 
 ## Skills
@@ -29,4 +29,4 @@ Invoke one directly as `/obsidian-kit:<skill>`, or let it activate automatically
 
 ---
 
-Part of the [21-breakincode](../README.md) marketplace. Generated from `content/plugins.content.json` + command frontmatter — do not edit by hand.
+Part of the [21-cc-plugins](../README.md) marketplace. Generated from `content/plugins.content.json` + command frontmatter — do not edit by hand.

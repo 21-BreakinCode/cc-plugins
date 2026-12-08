@@ -54,26 +54,30 @@ small piece intentionally. Never bridge plugins with a `find` lookup.
 `CATALOG.md`, every `<plugin>/README.md`, and `site/*` are GENERATED. Never edit
 them by hand.
 
-- Edit the source of truth: `.claude-plugin/marketplace.json` (manifest) and
-  `content/plugins.content.json` (prose: tagline, summary, category, config).
+- Edit the source of truth: `.claude-plugin/marketplace.json` (the plugin list),
+  `content/plugins.content.json` (categories only), and each plugin's own
+  `catalog/content.json` (tagline, summary, category, config) and
+  `catalog/content.zh-TW.json`.
 - Regenerate with `./scripts/cicd.sh GEN`; the pre-commit hook runs it too.
-- `marketplace.json` and `content/plugins.content.json` MUST stay in lockstep —
-  every marketplace plugin needs a matching content entry, or GEN throws.
-- Set `"excludeFromInstallAll": true` in a plugin's content entry to leave it
+- Every plugin in `marketplace.json` needs a `catalog/content.json`, or GEN throws.
+  For a plugin in its own repository, GEN reads the snapshot in `external/<name>/`.
+- Set `"excludeFromInstallAll": true` in a plugin's catalog content to leave it
   out of the "Install everything" and "Update everything" commands.
 - Commands and skills are harvested automatically from each plugin folder — do
-  NOT list them in `content/plugins.content.json`. Commands whose description is
+  NOT list them in the catalog content. Commands whose description is
   marked `[DEPRECATED]` are excluded from the catalog automatically.
-- If you change a `tagline` or `summary` in `content/plugins.content.json`, update
-  its `text` and `translatedFrom` in `content/plugins.content.zh-TW.json` (keep each
-  `text` on one line). Otherwise `./scripts/cicd.sh CHECK` fails and the site shows
-  English for that field.
+- If you change a `tagline` or `summary` in `catalog/content.json`, update its
+  `text` and `translatedFrom` in `catalog/content.zh-TW.json` (keep each `text` on
+  one line). Otherwise `./scripts/cicd.sh CHECK` fails and the site shows English
+  for that field.
 
 ## 4. Version every shipped change
 
-When a plugin's behavior changes, bump its version in BOTH
-`.claude-plugin/marketplace.json` and `<plugin>/.claude-plugin/plugin.json`
-(keep the two equal). Marketplaces compare versions to offer `plugin update`, so
+When a plugin's behavior changes, bump its version in
+`<plugin>/.claude-plugin/plugin.json`. That is the only place for the version: an
+entry in `.claude-plugin/marketplace.json` has no `version`. Claude Code reads
+`plugin.json` first, and `claude plugin validate` reports a second, different
+version as an error. Marketplaces compare versions to offer `plugin update`, so
 an un-bumped change never reaches installed users.
 
 ## 5. Update the changelog on every version bump
@@ -100,6 +104,6 @@ Rules:
 - [ ] No `find ~/.claude/plugins` in any command/agent/skill/lib
 - [ ] No reference to another plugin's files, agents, or skills
 - [ ] `${CLAUDE_PLUGIN_ROOT}` for bundled files; `$(dirname "${BASH_SOURCE[0]:-$0}")` for lib→sibling
-- [ ] Version bumped in `marketplace.json` + the plugin's `plugin.json` (if behavior changed)
+- [ ] Version bumped in the plugin's `plugin.json` only (if behavior changed)
 - [ ] `CHANGELOG.md` updated with new version entry (if version bumped)
 - [ ] `./scripts/cicd.sh VERIFY` passes (tests + generated docs in sync)

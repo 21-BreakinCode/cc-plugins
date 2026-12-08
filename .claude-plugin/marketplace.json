@@ -1,5 +1,5 @@
 {
-  "name": "21-breakincode",
+  "name": "21-cc-plugins",
   "owner": {
     "name": "21-BreakinCode",
     "email": ""
@@ -14,21 +14,18 @@
       "name": "autoresearch",
       "source": "./autoresearch",
       "description": "Eval-driven improvement loop (keep/discard with a local HTML dashboard) plus a dev-lifecycle harness builder that measures project health and creates feedback loops, evals, and sensors. Inspired by karpathy/autoresearch.",
-      "version": "2.4.0",
       "strict": true
     },
     {
       "name": "code-reviewer",
       "source": "./code-reviewer",
       "description": "Multi-agent PR review: five common reviewers (correctness, tests, security, ops, simplicity) plus an optional repo-specific policy reviewer that reads a local .review-policy/ dir, then a step-by-step local review page with before/after architecture diagrams that posts your chosen GitHub review.",
-      "version": "3.1.0",
       "strict": true
     },
     {
       "name": "obsidian-kit",
       "source": "./obsidian-kit",
       "description": "Work in an Obsidian vault with Claude Code: Excalidraw drawings in a house style, fixed note formats by note-type, a tag audit with one approved plan, and an obsidian CLI primer.",
-      "version": "3.1.0",
       "strict": true
     },
     {
