@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.40.0 - 2026-12-08
+
+- **change:** Only you set the answer. `wstack-mode.sh me|llm`, `/wstack:mode me|llm`, and a press on the band write `answer: me|llm` in `wStack.yaml`, and the answer stays until you set it again. No clock changes it. Without the key, the answer is `me`.
+- **change:** `away_window`, the `flip:` line, `auto`, and `/wstack-set away-window` are gone. `set away_window` and `auto` exit 2 with a message that names `/wstack:mode me|llm`. An old `flip:`, `away_window:`, or `night:` line is ignored with no note, and the next press of `me` or `llm` deletes it. `status` prints `answer: llm (set)`, `answer: me (set)`, or `answer: me (default)`.
+- **feat:** The band has a second button for `remote_update`. A press switches it between `allow` and `guarded`. The answer button shows only `llm` or `me`, with no `(flipped)` and no `until HH:MM`.
+- **change:** The morning queue counts the held steps since the answer turned `llm` (the new `answer_since:` line), not since the start of the away window.
+- **fix:** The context relay knows that the Claude 5 models (`claude-opus-5*`, `claude-sonnet-5*`, `claude-fable-5*`) have a 1M window. Before, it measured them against 200K and sent a false relay note at 80K tokens.
+- **fix:** The context hook logs no error when the transcript tail holds no reply with token usage yet, for example right after a compaction.
+
 ## 0.39.0 - 2026-12-08
 
 - **fix:** `/wstack:mode` works mid-task in both modes, with no `! bash` and no prompt. The skill runs `wstack-mode.sh` by skill preprocessing, so the guard hook does not see the call. Claude still cannot start the skill, and guard rule 7 still asks for or denies each mode change that Claude runs through Bash.
