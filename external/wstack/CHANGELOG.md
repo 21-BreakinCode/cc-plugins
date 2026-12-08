@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.40.1 - 2026-12-08
+
+- **fix:** With no `answer_since:` line, `status` prints `queue: 0`. Before, it counted every hold ever recorded, so a repository that last ran with 0.39.0 showed old holds on the band. The first press of `llm` starts the count.
+
 ## 0.40.0 - 2026-12-08
 
 - **change:** Only you set the answer. `wstack-mode.sh me|llm`, `/wstack:mode me|llm`, and a press on the band write `answer: me|llm` in `wStack.yaml`, and the answer stays until you set it again. No clock changes it. Without the key, the answer is `me`.
