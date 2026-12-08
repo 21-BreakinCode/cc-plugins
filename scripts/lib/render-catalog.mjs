@@ -1,10 +1,6 @@
 // Renders the human-readable CATALOG.md: a high-level summary of every plugin,
 // grouped by category, plus the one-shot install block.
 
-function sourceBasename(source) {
-  return String(source).replace(/^\.\//, '');
-}
-
 function surfaceLine(plugin) {
   if (plugin.commands.length) {
     return `**Commands** · ${plugin.commands.map((c) => `\`${c.name}\``).join(' · ')}`;
@@ -17,7 +13,7 @@ function surfaceLine(plugin) {
 
 function pluginBlock(plugin) {
   return [
-    `### [${plugin.name}](${plugin.local ? `./${sourceBasename(plugin.source)}/README.md` : plugin.sourceUrl}) · \`v${plugin.version}\``,
+    `### [${plugin.name}](${plugin.sourceUrl}) · \`v${plugin.version}\``,
     '',
     `*${plugin.tagline}*`,
     '',

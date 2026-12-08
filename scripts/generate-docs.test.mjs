@@ -2,7 +2,12 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
 import { parseFrontmatter } from './lib/frontmatter.mjs';
+import { mkdtempSync, mkdirSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+
 import { buildModel, commandName, isDeprecated, firstSentence, pluginFolder } from './lib/collect.mjs';
+import { makeReadPlugin } from './generate-docs.mjs';
 import { cliOneLiner, settingsSnippet, installOne, updateAllCli } from './lib/install.mjs';
 import { renderCatalog } from './lib/render-catalog.mjs';
 import { buildSiteData } from './lib/site-data.mjs';
@@ -14,8 +19,8 @@ const marketplace = {
   owner: { name: '21-BreakinCode' },
   metadata: { version: '1.7.4' },
   plugins: [
-    { name: 'alpha', source: './alpha', description: 'Alpha one-liner' },
-    { name: 'hh', source: './handover-handler', description: 'HH one-liner' },
+    { name: 'alpha', source: { source: 'github', repo: 'Org/alpha' }, description: 'Alpha one-liner' },
+    { name: 'hh', source: { source: 'github', repo: 'Org/handover-handler' }, description: 'HH one-liner' },
   ],
 };
 
@@ -86,7 +91,7 @@ test('buildModel produces per-plugin install commands using published name', () 
 
 test('buildModel throws when a plugin has no catalog/content.json', () => {
   const read = (name) => (name === 'hh' ? { ...fakeRead(name), content: undefined } : fakeRead(name));
-  assert.throws(() => buildModel({ marketplace, categories, readPlugin: read }), /"hh" has no \.\/handover-handler\/catalog\/content\.json/);
+  assert.throws(() => buildModel({ marketplace, categories, readPlugin: read }), /"hh" has no external\/hh\/catalog\/content\.json/);
 });
 
 test('buildModel reads text from each plugin\'s catalog content', () => {
@@ -305,7 +310,7 @@ const betaOf = (m) => m.plugins.find((p) => p.name === 'beta');
 
 test('pluginFolder reads a github source from its snapshot in external/', () => {
   assert.equal(pluginFolder(betaEntry), 'external/beta');
-  assert.equal(pluginFolder({ name: 'alpha', source: './alpha' }), './alpha');
+  assert.throws(() => pluginFolder({ name: 'alpha', source: './alpha' }), /"alpha" has an unsupported source/);
   assert.throws(() => pluginFolder({ name: 'x', source: { source: 'npm' } }), /"x" has an unsupported source/);
 });
 
@@ -333,9 +338,9 @@ test('plugin without a manifest version throws', () => {
   assert.throws(() => modelWithBeta(null), /"beta" has no version in external\/beta/);
 });
 
-test('sourceUrl is the plugin folder in the hub, or the plugin\'s own GitHub repo for a github source', () => {
+test('sourceUrl is the plugin\'s own GitHub repo', () => {
   const plugins = modelWithBeta().plugins;
-  assert.equal(plugins.find((p) => p.name === 'hh').sourceUrl, 'https://github.com/21-BreakinCode/cc-plugins/tree/main/handover-handler');
+  assert.equal(plugins.find((p) => p.name === 'hh').sourceUrl, 'https://github.com/Org/handover-handler');
   assert.equal(betaOf(modelWithBeta()).sourceUrl, 'https://github.com/Org/beta');
   assert.equal(buildSiteData(modelWithBeta()).plugins.find((p) => p.name === 'beta').sourceUrl, 'https://github.com/Org/beta');
 });
@@ -376,6 +381,51 @@ test('buildSiteData adds page only for a plugin with page YAML', () => {
   const plugins = buildSiteData(modelWithBeta(betaManifest, betaContent, { page })).plugins;
   assert.deepEqual(plugins.find((p) => p.name === 'beta').page, page);
   assert.equal('page' in plugins.find((p) => p.name === 'alpha'), false);
+});
+
+test('buildModel throws on an empty page YAML, so an empty page never reaches plugins.json', () => {
+  for (const text of ['', '  \n']) {
+    assert.throws(() => modelWithBeta(betaManifest, betaContent, { page: { en: '__HOOK__: h\n', 'zh-TW': text } }), /"beta" has an empty external\/beta\/catalog\/page\.zh-TW\.yaml/);
+  }
+});
+
+// --- makeReadPlugin reads a plugin snapshot from disk ---
+function writeSnapshot() {
+  const root = mkdtempSync(join(tmpdir(), 'read-plugin-'));
+  const dir = join(root, 'external/demo');
+  const write = (rel, text) => {
+    mkdirSync(join(dir, rel, '..'), { recursive: true });
+    writeFileSync(join(dir, rel), text);
+  };
+  write('.claude-plugin/plugin.json', '{"name":"demo","version":"1.2.3"}');
+  write('CHANGELOG.md', '## 1.2.3 - 2026-01-01\n');
+  write('commands/run.md', '---\ndescription: Run it\n---\n');
+  write('commands/add.md', '---\ndescription: Add it\n---\n');
+  write('commands/old.md', '---\ndescription: "[DEPRECATED] Old"\n---\n');
+  write('commands/blank.md', '---\nname: blank\n---\n');
+  write('skills/go/SKILL.md', '---\nname: go\ndescription: Go now. Then more.\n---\n');
+  write('skills/empty/notes.md', 'no SKILL.md here');
+  write('catalog/content.json', '{"tagline":"t"}');
+  write('catalog/page.en.yaml', '__HOOK__: h\n');
+  return root;
+}
+
+test('makeReadPlugin reads commands, skills, changelog, manifest, and catalog files', () => {
+  const plugin = makeReadPlugin(writeSnapshot())('demo', 'external/demo');
+  assert.deepEqual(plugin.commands, [
+    { name: '/demo:add', description: 'Add it' },
+    { name: '/demo:run', description: 'Run it' },
+  ]);
+  assert.deepEqual(plugin.skills, [{ name: 'go', description: 'Go now.' }]);
+  assert.equal(plugin.changelog, '## 1.2.3 - 2026-01-01\n');
+  assert.equal(plugin.manifest.version, '1.2.3');
+  assert.deepEqual(plugin.content, { tagline: 't' });
+  assert.equal(plugin.zhTW, undefined);
+  assert.deepEqual(plugin.page, { en: '__HOOK__: h\n' });
+});
+
+test('makeReadPlugin throws when the plugin folder does not exist', () => {
+  assert.throws(() => makeReadPlugin(writeSnapshot())('ghost', 'external/ghost'), /Plugin folder not found: external\/ghost \(for "ghost"\)/);
 });
 
 test('parseFrontmatter reads literal and folded block scalars', () => {

@@ -7,7 +7,7 @@
 //   node scripts/generate-docs.mjs --check    # exit 1 if any output is stale
 
 import { readFileSync, writeFileSync, readdirSync, existsSync, mkdirSync, statSync } from 'node:fs';
-import { join, dirname, basename } from 'node:path';
+import { join, dirname, basename, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { parseFrontmatter } from './lib/frontmatter.mjs';
@@ -18,16 +18,16 @@ import { pickFreshTranslations } from './lib/zh-tw.mjs';
 
 const REPO_ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 
-function readJSON(rel) {
-  return JSON.parse(readFileSync(join(REPO_ROOT, rel), 'utf8'));
+function readJSON(rel, root = REPO_ROOT) {
+  return JSON.parse(readFileSync(join(root, rel), 'utf8'));
 }
 
-function readOptionalJSON(rel) {
-  return existsSync(join(REPO_ROOT, rel)) ? readJSON(rel) : undefined;
+function readOptionalJSON(rel, root) {
+  return existsSync(join(root, rel)) ? readJSON(rel, root) : undefined;
 }
 
-function readOptionalText(rel) {
-  return existsSync(join(REPO_ROOT, rel)) ? readFileSync(join(REPO_ROOT, rel), 'utf8') : undefined;
+function readOptionalText(rel, root) {
+  return existsSync(join(root, rel)) ? readFileSync(join(root, rel), 'utf8') : undefined;
 }
 
 function listMarkdown(dir) {
@@ -37,9 +37,9 @@ function listMarkdown(dir) {
     .map((f) => join(dir, f));
 }
 
-function makeReadPlugin() {
+export function makeReadPlugin(root = REPO_ROOT) {
   return (pluginName, folder) => {
-    const dir = join(REPO_ROOT, folder);
+    const dir = join(root, folder);
     if (!existsSync(dir) || !statSync(dir).isDirectory()) {
       throw new Error(`Plugin folder not found: ${folder} (for "${pluginName}")`);
     }
@@ -68,11 +68,11 @@ function makeReadPlugin() {
     const manifestPath = join(dir, '.claude-plugin', 'plugin.json');
     const manifest = existsSync(manifestPath) ? JSON.parse(readFileSync(manifestPath, 'utf8')) : null;
 
-    const content = readOptionalJSON(join(folder, 'catalog/content.json'));
-    const zhTW = readOptionalJSON(join(folder, 'catalog/content.zh-TW.json'));
+    const content = readOptionalJSON(join(folder, 'catalog/content.json'), root);
+    const zhTW = readOptionalJSON(join(folder, 'catalog/content.zh-TW.json'), root);
     const page = Object.fromEntries(
       [['en', 'page.en.yaml'], ['zh-TW', 'page.zh-TW.yaml']]
-        .map(([lang, file]) => [lang, readOptionalText(join(folder, 'catalog', file))])
+        .map(([lang, file]) => [lang, readOptionalText(join(folder, 'catalog', file), root)])
         .filter(([, text]) => text !== undefined),
     );
 
@@ -128,4 +128,5 @@ function main() {
   console.log(`✓ wrote ${outputs.length} files (CATALOG.md, site data)`);
 }
 
-main();
+// Run only as a script, so the tests can import makeReadPlugin.
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main();

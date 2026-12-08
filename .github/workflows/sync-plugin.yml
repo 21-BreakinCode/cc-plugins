@@ -45,7 +45,7 @@ jobs:
           for try in 1 2 3; do
             git fetch --quiet origin main
             git reset --quiet --hard origin/main
-            ./scripts/cicd.sh SYNC "$GITHUB_WORKSPACE/plugin"
+            ./scripts/cicd.sh SYNC "$GITHUB_WORKSPACE/plugin" "$GITHUB_REPOSITORY"
             ./scripts/cicd.sh GEN
             ./scripts/cicd.sh VERIFY
             git add -A

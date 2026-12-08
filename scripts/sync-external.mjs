@@ -24,7 +24,20 @@ function readFrontMatter(path) {
   return `${text.slice(0, frontMatterEnd + CLOSING_FENCE.length)}\n`;
 }
 
-export function syncExternal(pluginFolder, repoRoot) {
+// marketplace.json is the allowlist: a plugin syncs only if the hub lists it, and only
+// from the GitHub repository its entry names. GitHub repository names ignore case.
+function requireListedPlugin(pluginName, repoRoot, callerRepo) {
+  const marketplace = JSON.parse(readFileSync(join(repoRoot, '.claude-plugin/marketplace.json'), 'utf8'));
+  const entry = marketplace.plugins.find((plugin) => plugin.name === pluginName);
+  if (entry?.source?.source !== 'github') {
+    throw new Error(`plugin "${pluginName}" is not in .claude-plugin/marketplace.json as a github source; add it there first`);
+  }
+  if (String(callerRepo).toLowerCase() !== entry.source.repo.toLowerCase()) {
+    throw new Error(`plugin "${pluginName}" syncs only from ${entry.source.repo}, not ${callerRepo}`);
+  }
+}
+
+export function syncExternal(pluginFolder, repoRoot, callerRepo) {
   const manifestPath = join(pluginFolder, '.claude-plugin/plugin.json');
   if (!existsSync(manifestPath)) throw new Error(`missing plugin manifest: ${manifestPath}`);
   const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'));
@@ -32,6 +45,7 @@ export function syncExternal(pluginFolder, repoRoot) {
   if (typeof manifest.name !== 'string' || !PLUGIN_SLUG.test(manifest.name)) {
     throw new Error(`invalid plugin name in ${manifestPath}: ${JSON.stringify(manifest.name)}`);
   }
+  requireListedPlugin(manifest.name, repoRoot, callerRepo);
 
   const externalRoot = join(repoRoot, 'external');
   const finalTarget = join(externalRoot, manifest.name);
@@ -79,14 +93,14 @@ export function syncExternal(pluginFolder, repoRoot) {
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const pluginFolder = process.argv[2];
-  if (!pluginFolder) {
-    console.error('usage: sync-external.mjs <plugin folder>');
+  const [pluginFolder, callerRepo] = process.argv.slice(2);
+  if (!pluginFolder || !callerRepo) {
+    console.error('usage: sync-external.mjs <plugin folder> <owner/repo>');
     process.exit(2);
   }
   const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
   try {
-    console.log(`synced ${pluginFolder} -> version ${syncExternal(resolve(pluginFolder), repoRoot)}`);
+    console.log(`synced ${pluginFolder} -> version ${syncExternal(resolve(pluginFolder), repoRoot, callerRepo)}`);
   } catch (error) {
     console.error(error.message);
     process.exit(2);

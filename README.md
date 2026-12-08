@@ -76,6 +76,10 @@ cc-plugins: sync-plugin.yml ──► external/<name>/ snapshot ──► GEN �
 Each plugin repository keeps its catalog text in `catalog/content.json` and
 `catalog/content.zh-TW.json`, and its landing page copy in `catalog/page.<lang>.yaml`.
 
+`.claude-plugin/marketplace.json` is the allowlist. A sync fails unless the plugin is
+listed there and the run comes from the GitHub repository its entry names. To add a
+plugin, add its entry to `marketplace.json` first.
+
 ## Repository structure
 
 ```
@@ -98,7 +102,7 @@ not edit them by hand. Everything routes through one script:
 ```bash
 ./scripts/cicd.sh GEN       # regenerate CATALOG.md and site data
 ./scripts/cicd.sh VERIFY    # unit tests + drift check (exactly what CI runs)
-./scripts/cicd.sh SYNC <plugin folder>   # snapshot a plugin into external/<name>/
+./scripts/cicd.sh SYNC <plugin folder> <owner/repo>   # snapshot a plugin into external/<name>/
 ./scripts/cicd.sh HOOKS     # one-time: auto-regenerate + stage on every commit
 ```
 

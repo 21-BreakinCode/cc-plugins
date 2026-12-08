@@ -16,10 +16,9 @@ export function firstSentence(text, max = 160) {
   return s;
 }
 
-// Where the generator reads a plugin: its own folder for a path source, or the
-// snapshot that sync-external.mjs writes for a plugin in its own GitHub repository.
+// Where the generator reads a plugin: the snapshot that sync-external.mjs writes
+// for a plugin in its own GitHub repository. The hub holds no plugin code.
 export function pluginFolder(entry) {
-  if (typeof entry.source === 'string') return entry.source;
   if (entry.source?.source === 'github') return `external/${entry.name}`;
   throw new Error(`Plugin "${entry.name}" has an unsupported source: ${JSON.stringify(entry.source)}`);
 }
@@ -42,14 +41,13 @@ export function buildModel({ marketplace, categories = [], readPlugin }) {
     if (!c) throw new Error(`Plugin "${entry.name}" has no ${folder}/catalog/content.json`);
     const manifest = harvested.manifest;
     if (!manifest?.version) throw new Error(`Plugin "${entry.name}" has no version in ${folder}/.claude-plugin/plugin.json`);
-    const local = typeof entry.source === 'string';
+    const page = harvested.page ?? {};
+    for (const [lang, text] of Object.entries(page)) {
+      if (text.trim() === '') throw new Error(`Plugin "${entry.name}" has an empty ${folder}/catalog/page.${lang}.yaml`);
+    }
     return {
       name: entry.name,
-      source: entry.source,
-      local,
-      sourceUrl: local
-        ? `https://github.com/${repo}/tree/main/${entry.source.replace(/^\.\//, '')}`
-        : `https://github.com/${entry.source.repo}`,
+      sourceUrl: `https://github.com/${entry.source.repo}`,
       version: manifest.version,
       oneLiner: manifest.description ?? entry.description ?? '',
       tagline: c.tagline ?? '',
@@ -69,7 +67,7 @@ export function buildModel({ marketplace, categories = [], readPlugin }) {
       skills: harvested.skills ?? [],
       changelog: harvested.changelog ?? '',
       zhTW: harvested.zhTW ?? {},
-      page: harvested.page ?? {},
+      page,
       excludeFromInstallAll: c.excludeFromInstallAll === true,
     };
   });
