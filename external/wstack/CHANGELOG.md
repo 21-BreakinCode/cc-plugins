@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.45.0 - 2026-12-09
+
+- **feat:** A service contract can list its release stages in the new optional section `sections.release_path`. Each stage has `stage`, `merge`, `verify`, `text`, and `refs`, and the section has `sources`. One stage has `merge: task PR`, and one has `done: true`, at or after it. `contract-validate.sh` and `contract_shape.py` refuse other shapes.
+- **feat:** The audit records each release stage as a row of the `## Release` table in `report.md`. With release stages, a task becomes `delivered` only when its done stage is verified, not at the merge. A failed stage up to the done stage opens a fix pull request in the same task, and `task.md` keeps every pull request in the new `prs` list. A stage after the done stage is recorded on the delivered task, also after the archive moved it.
+- **feat:** The task page shows a Release section with every contract stage in order, its newest row, and older rows as history. The new `scripts/release_section.py` joins the stages and the rows, and prints the status of each stage for the audit.
+
 ## 0.44.0 - 2026-12-09
 
 - **feat:** Each plugin version gets an annotated Git tag `v<version>` on the first main commit that holds it in `.claude-plugin/plugin.json`. The new workflow `.github/workflows/tag-version.yml` runs `scripts/tag-versions.sh` on each push to main and pushes only the new tags. Its first run tags every past version, 0.1.0 to 0.44.0.
