@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.45.1 - 2026-12-10
+
+- **fix:** The context budget hook writes its state through a temp file with the process id in the name. Before, parallel tool calls in one session shared one temp file, and a second rename logged a `FileNotFoundError` to `~/.wstack/errors.log`.
+
 ## 0.45.0 - 2026-12-09
 
 - **feat:** A service contract can list its release stages in the new optional section `sections.release_path`. Each stage has `stage`, `merge`, `verify`, `text`, and `refs`, and the section has `sources`. One stage has `merge: task PR`, and one has `done: true`, at or after it. `contract-validate.sh` and `contract_shape.py` refuse other shapes.
