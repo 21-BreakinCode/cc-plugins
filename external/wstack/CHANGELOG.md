@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.46.0 - 2026-12-10
+
+- **fix:** If a deploy, a push, or a merge name sits only in data, the guard no longer asks. Data is a double-quoted grep, rg, jq, or yq pattern, or a data heredoc that another script reads. The deploy and push rules now read the command words of `quiet_check.py`, as the merge rule did. A real call still asks, also through `bash -c`, `eval`, a pipe into a shell, or a heredoc script that the same command runs. `rg --pre` keeps its words.
+- **fix:** Two data heredocs and a later `bash <script>` no longer turn the heredoc bodies into commands. The bodies stay commands if a heredoc line names the script.
+- **fix:** If an open task is in the same repository, it can be a duplicate. A task in another repository never is. In a sweep of a team repo set, a session proposed to cancel the tasks of other repositories because the idea text matched.
+- **fix:** In a `contract` task, every plan check reads `contract.draft.yaml`. A check of the delivered page or diagrams is an `after Deliver:` line under `## Deliver targets`, and Deliver runs it after the write.
+- **fix:** The plan review stops after 3 rounds. Confirmation keeps the last result with `capped: true`. The spec ask lists what is still open. An away approval logs each open item in `away-decisions.md`.
+- **fix:** `contract-consumers.sh` skips a local clone with no commit and names it on stderr, instead of exit 128.
+
 ## 0.45.1 - 2026-12-10
 
 - **fix:** The context budget hook writes its state through a temp file with the process id in the name. Before, parallel tool calls in one session shared one temp file, and a second rename logged a `FileNotFoundError` to `~/.wstack/errors.log`.
