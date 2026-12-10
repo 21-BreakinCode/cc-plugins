@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.47.0 - 2026-12-10
+
+- **feat:** The task page stays in sync between stage builds. The new Stop hook `task-sync-hook.sh` runs at the end of each turn. If a `work/` file is newer than `task.html`, it runs `build-task-page.sh --fast`. The fast build skips the 375 px checks and reuses the diagram of the last full build, so it needs no browser. The hook refreshes only a page that a stage built.
+- **feat:** The same hook also notes ship steps done by hand in a task session. After one, it tells the agent to log the step in `run-log.md`. Then the agent goes back to the stage. The ship steps are `gh pr create`, a `jira.py` write, and a `gh pr merge` outside `in-review`.
+- **feat:** `render-page.sh` takes `--no-width-check`.
+
 ## 0.46.0 - 2026-12-10
 
 - **fix:** If a deploy, a push, or a merge name sits only in data, the guard no longer asks. Data is a double-quoted grep, rg, jq, or yq pattern, or a data heredoc that another script reads. The deploy and push rules now read the command words of `quiet_check.py`, as the merge rule did. A real call still asks, also through `bash -c`, `eval`, a pipe into a shell, or a heredoc script that the same command runs. `rg --pre` keeps its words.
