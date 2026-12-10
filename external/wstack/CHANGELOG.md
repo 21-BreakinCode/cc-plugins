@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.48.0 - 2026-12-10
+
+- **feat:** `outbound-stale.sh` finds a stale `outbound.md`. Stale means a commit on the task branch HEAD, or a top-level evidence file in `/tmp/wstack-evidence/<task_id>/`, is newer than `outbound.md`. Before, the page rebuilt on a new `work/` file but showed the old pull request text. No check compared `outbound.md` with the code.
+- **feat:** The Outbound section of the task page shows a warn banner while `outbound.md` is stale, for example "Outbound is stale: 2 commit(s) after it was written".
+- **feat:** If the stale state changes, the Stop hook `task-sync-hook.sh` also rebuilds the page. On a new stale state before `in-review`, it blocks the stop once and tells the agent to write `outbound.md` again. The second pass of a stop is never blocked.
+- **feat:** `outbound-part.sh` exits 1 and prints no part while `outbound.md` is stale, so Deliver posts no stale text. Its stderr says to write the file again and to get the Ship answer again, because the user approved the old text.
+
 ## 0.47.0 - 2026-12-10
 
 - **feat:** The task page stays in sync between stage builds. The new Stop hook `task-sync-hook.sh` runs at the end of each turn. If a `work/` file is newer than `task.html`, it runs `build-task-page.sh --fast`. The fast build skips the 375 px checks and reuses the diagram of the last full build, so it needs no browser. The hook refreshes only a page that a stage built.

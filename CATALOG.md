@@ -52,7 +52,7 @@ Runs five reviewers in parallel on a PR: correctness, tests, security, ops, and 
 
 ## Workflow & Handover
 
-### [wstack](https://github.com/21-BreakinCode/wStack) · `v0.47.0`
+### [wstack](https://github.com/21-BreakinCode/wStack) · `v0.48.0`
 
 *A task workflow: confirm the spec, execute, verify with evidence, deliver*
 
