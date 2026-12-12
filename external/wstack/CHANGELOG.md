@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.50.0 - 2026-12-12
+
+- **feat:** The contract page (`~/.wstack/pages/contracts/<app>.html`) has a new layout. A header band holds the app name, the summary, and a link to the verified commit by its short sha. A tab bar stays at the top with one tab per section, its color, and its item count. Each section folds on a click. Each item is a tinted row with a kind label, such as `GOTCHA`, and chips for the risk level, the mapped service, the plan, and the ref count. A click on a row opens its refs, plan link, service, and risk paths and undo. Before, the page was one long list with the counts in a separate card. The page still has no script, and the vault note does not change.
+- **feat:** `contract_diagrams_svg.html_section` returns the figures without the `<h2>Diagrams</h2>` heading, and each `figcaption` holds an `<h3>`. The page puts the heading in the fold of the Diagrams section, so the headings no longer skip a level.
+
 ## 0.49.0 - 2026-12-12
 
 - **feat:** The new PostToolUse hook `contract-drift-hook.sh` runs after each `git commit` in a task session. It names each contract ref whose cited lines the task branch changed since `base_commit`, with the path of the item that cites it, for example `sections.abilities.items[2]`. Before, drift between the code and the contract showed up first in Verify, as a reviewer finding after all the work was done (#39).
