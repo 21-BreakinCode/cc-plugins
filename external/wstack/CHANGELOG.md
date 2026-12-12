@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.49.0 - 2026-12-12
+
+- **feat:** The new PostToolUse hook `contract-drift-hook.sh` runs after each `git commit` in a task session. It names each contract ref whose cited lines the task branch changed since `base_commit`, with the path of the item that cites it, for example `sections.abilities.items[2]`. Before, drift between the code and the contract showed up first in Verify, as a reviewer finding after all the work was done (#39).
+- **feat:** The hook names each ref once per task, from `work/contract-drift-seen.txt`. It only nudges, and a failure goes to `~/.wstack/errors.log`. A task with no `contract-brief.md` or no `base_commit` gets no output.
+
 ## 0.48.1 - 2026-12-12
 
 - **fix:** `context_budget.py` no longer logs an error for a missing transcript in a session with no task. A `claude -p` run that saves no transcript, such as an eval run, added one `errors.log` line for each tool call. A task session with no transcript still logs the error, because its relay needs the transcript.
