@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.48.1 - 2026-12-12
+
+- **fix:** `context_budget.py` no longer logs an error for a missing transcript in a session with no task. A `claude -p` run that saves no transcript, such as an eval run, added one `errors.log` line for each tool call. A task session with no transcript still logs the error, because its relay needs the transcript.
+
 ## 0.48.0 - 2026-12-10
 
 - **feat:** `outbound-stale.sh` finds a stale `outbound.md`. Stale means a commit on the task branch HEAD, or a top-level evidence file in `/tmp/wstack-evidence/<task_id>/`, is newer than `outbound.md`. Before, the page rebuilt on a new `work/` file but showed the old pull request text. No check compared `outbound.md` with the code.
