@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.51.0 - 2026-12-13
+
+- **feat:** Past the context budget, a session with no task, or with a task that is not running (`waiting-user`, `delivered`), gets the note `wStack context pause:`. It comes at the same levels as the relay note, and it asks Claude to run the `pause-work` skill, which writes a job for a fresh session. Before, only a running task session got a note, so another session reached 9% of the context left with no warning (#44). A running task session keeps the relay note.
+- **fix:** `contract-drift-hook.sh` no longer logs `unknown commit` to `~/.wstack/errors.log` when a task session commits in another repo. A repo that does not hold the task's `base_commit` gets no drift check.
+
 ## 0.50.1 - 2026-12-12
 
 - **fix:** On the contract page, each Planned row starts open. Before, a plan link on a gotcha or another row jumped to a folded Planned row, and the reason and the refs stayed hidden until a second click. The page has no script, so it cannot open a fold when a link lands on it. New tests in `tests/test_contract_render.sh` also cover the Planned and Team docs sections with no items, a row whose plan item is gone, and open questions in the new layout.
