@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.50.1 - 2026-12-12
+
+- **fix:** On the contract page, each Planned row starts open. Before, a plan link on a gotcha or another row jumped to a folded Planned row, and the reason and the refs stayed hidden until a second click. The page has no script, so it cannot open a fold when a link lands on it. New tests in `tests/test_contract_render.sh` also cover the Planned and Team docs sections with no items, a row whose plan item is gone, and open questions in the new layout.
+
 ## 0.50.0 - 2026-12-12
 
 - **feat:** The contract page (`~/.wstack/pages/contracts/<app>.html`) has a new layout. A header band holds the app name, the summary, and a link to the verified commit by its short sha. A tab bar stays at the top with one tab per section, its color, and its item count. Each section folds on a click. Each item is a tinted row with a kind label, such as `GOTCHA`, and chips for the risk level, the mapped service, the plan, and the ref count. A click on a row opens its refs, plan link, service, and risk paths and undo. Before, the page was one long list with the counts in a separate card. The page still has no script, and the vault note does not change.
