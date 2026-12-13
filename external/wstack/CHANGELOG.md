@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.54.0 - 2026-12-13
+
+The rest of the 2026-W50 retro: contract checks, the contract spec, many-contract refresh, and guard samples.
+
+- **feat:** `contract-verify-draft.sh` runs three default checks on every contract draft: `verified-commit`, `plugin-version`, and `section-minimum`. Four W50 contract tasks built them by hand.
+- **feat:** A contract spec starts from `templates/contract-spec.md`, and `contract-spec-precheck.sh` runs before the plan review. It finds a check that reads a file only Deliver writes, an unclaimed `out/`, `dist/`, or `build/` folder, and a dependency that the spec does not name.
+- **feat:** `contract-refresh-all.sh --vault <vault> <repo dir>...` surveys many contracts in one call, dependencies first. `--recheck <repo dir>` checks again the dependents of a refreshed repo.
+- **feat:** `contract-ref-shift.sh` prints `place: <ref> -> <path>:<lines>` after a `changed:` ref when its old cited text is found exactly once.
+- **docs:** The contract skill says to save the reader's patch as it is, never retyped.
+- **fix:** The guard reads a heredoc body whose only substitutions print the date as data, so a note with `$(date)` is no longer queued as an unreadable command. A read-only `sed` of `wStack.yaml` passes, and every `sed` form that can write it still asks. `tests/test_guard.sh` holds the W50 samples in both answer modes.
+
 ## 0.53.0 - 2026-12-13
 
 Changes from the 2026-W50 retro across all projects, which read 54 tasks.
