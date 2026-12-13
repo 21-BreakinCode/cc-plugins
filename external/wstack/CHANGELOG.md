@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.52.0 - 2026-12-13
+
+Changes from the 2026-W50 retro, which read 32 tasks.
+
+- **feat:** `task-state.py evidence <task_dir> <id> pass|fail` writes the `## Evidence` lines of one check and runs `pass`. It refuses an evidence file name that the plan does not name. `reset-passes --clear-evidence` also empties `## Evidence`. Before, 13 tasks rewrote these lines by hand.
+- **feat:** When `inbox-post.sh` says the Plannotator Inbox is off, the agent runs `plannotator inbox --open` once and posts again. Before, the ask fell back to the chat.
+- **feat:** The plan review stops after 2 rounds, not 3.
+- **feat:** Verify writes a `reviewer pass <n>` line in `run-log.md` after each reviewer dispatch, because `review.md` keeps only the last pass.
+- **feat:** A conditional approval in the idea, such as "merge after the reviewer passes", becomes an `approved if:` line under its Deliver target. When the condition holds, Deliver ships the target with no risk judge.
+- **fix:** The guard asks for a Write or Edit of `wStack.yaml` only at a repository root. A `wstack.yaml` in a subfolder is a plain file.
+- **fix:** `contract-verify-draft.sh` claim-numbers reads a dotted version or IP, such as `0.6.4`, as one number, and skips numbers joined to letters, such as `MP4`.
+- **fix:** `archive-tasks.py` counts an Obsidian move that timed out once the file lands, so the rollback no longer leaves a split task.
+- **fix:** `task-state.py handoff --stage` names the status values when it gets a stage name.
+- **docs:** `capture-evidence` points UI checks at `diagram-preview.sh` and `probe-page.sh`.
+- **change:** `tests/test_manifest.sh` reads the version from the CHANGELOG head, so a version bump edits only `plugin.json` and `CHANGELOG.md`.
+
 ## 0.51.0 - 2026-12-13
 
 - **feat:** Past the context budget, a session with no task, or with a task that is not running (`waiting-user`, `delivered`), gets the note `wStack context pause:`. It comes at the same levels as the relay note, and it asks Claude to run the `pause-work` skill, which writes a job for a fresh session. Before, only a running task session got a note, so another session reached 9% of the context left with no warning (#44). A running task session keeps the relay note.
