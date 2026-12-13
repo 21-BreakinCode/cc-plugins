@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.53.0 - 2026-12-13
+
+Changes from the 2026-W50 retro across all projects, which read 54 tasks.
+
+- **fix:** The guard grant rule ignores data words. Data is `echo` and `printf` text, commit messages, comments, `grep`, `rg`, `jq`, and `yq` words, and a heredoc that writes no file. In data, `cd`, URLs, `git@`, `-C`, and `-R` no longer drop the grant. A shell, `eval`, a subshell, or a backtick still drops it.
+- **fix:** The answer llm deny of `AskUserQuestion` names the Plannotator Inbox route. The agent posts a question that the user asked for there, and the task does not stop.
+- **fix:** If the repository has no `wStack.yaml`, `new-task-folder.sh --repo-path` exits 7 before it makes a folder. Before, 8 contract tasks left a cancelled folder and came back as a `-2` twin.
+- **fix:** If the session has no herdr pane, the context relay note says `Relay: compact`. Before, it said `fresh`, and the relay then failed.
+- **feat:** `contract-verify-draft.sh` has built-in checks that a contract plan names instead of writing: `--fresh`, `--min-claims`, `--flow-peers`, `--require`, and `--forbid`.
+- **docs:** start-task names more zsh traps (`:a`, no `PIPESTATUS`) and says to use `git -C` instead of `cd`.
+
 ## 0.52.0 - 2026-12-13
 
 Changes from the 2026-W50 retro, which read 32 tasks.
