@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.55.0 - 2026-12-13
+
+The retro names every open task, and its page draws before it tells.
+
+- **feat:** The retro file and page list every open task under `## Open tasks`: id, status, age in days, PR number, and PR state from `gh pr view`. `scripts/open-tasks.sh` writes the lines. The W50 retro said only "8 open".
+- **feat:** An open task whose PR is merged is flagged `Finished, status not set.` The step 8 archive question offers it, and a pick sets `delivered`, then archives it. In W50, 4 tasks stayed `in-review` days after the merge.
+- **feat:** A `drafting` or `waiting-user` task 3 days old or older is flagged `Stale.` The archive question offers cancel and archive. Only a named pick cancels it, never `all`.
+- **feat:** `collect-week.sh` adds `pr`, read from `task.md`, to each task row.
+- **feat:** The retro page follows the page rules of the task page. Each panel shows a diagram, chart, or table first, then the text. A proposal panel draws its change with `+` and `-` markers, or an ASCII diagram when no component fits.
+
 ## 0.54.0 - 2026-12-13
 
 The rest of the 2026-W50 retro: contract checks, the contract spec, many-contract refresh, and guard samples.
