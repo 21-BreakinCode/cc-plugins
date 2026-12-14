@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.57.1 - 2026-12-14
+
+The last texts that said "spec page" now say "report", and the guard stops blocking Bash commands that name a content file called `wstack.yaml`.
+
+- **docs:** Three texts now say "report" for the HTML page of a task: the `/wstack:task` description, the light path in `confirmation.md`, and `docs/why-and-how.md`.
+- **fix:** A Bash command can name a `wstack.yaml` in a content folder. If that folder is no repository root and not the folder of the command, the guard reads the file as a plain file. `scripts/lib/settings_name.py` resolves each such word, with the plain variables of the command. A variable with no value, a substitution, or a relative path after a folder change still counts as the settings file. Before, a `sed` read of `src/content/en/wstack.yaml` under `/Users/<name>` was blocked, because the sed check read `/w` and `/e` as sed commands.
+- **fix:** A redirect into `/dev/null` is no write of the settings file. A command with a comment had its `2>/dev/null` read as `2 > /dev/null`, so a read-only `grep` that named `wstack.yaml` was blocked.
+
 ## 0.57.0 - 2026-12-14
 
 The HTML page of a task is now the report, with its own command and a band button.
