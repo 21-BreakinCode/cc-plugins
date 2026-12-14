@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.57.0 - 2026-12-14
+
+The HTML page of a task is now the report, with its own command and a band button.
+
+- **feat:** `/wstack:report [open | update] [<task_id>]` replaces the `open-spec` skill. `open` runs `scripts/report-open.sh`, which opens `~/.wstack/pages/<task_id>/task.html`. `/wstack:task open` routes to it.
+- **feat:** `/wstack:report update` rebuilds the report. For an `in-review` task, it first runs steps 1 to 5 of `audit.md`, so the Review section shows the new comments and checks. It never pushes, replies, merges, or records `audited_head`.
+- **feat:** After a Bash call that reads the review of the pull request of an `in-review` task, the task sync hook adds a note that asks for `/wstack:report update <task_id>`. The reads are `gh pr view --comments`, `gh pr view --json` with a review or comments field, and `gh api` on `pulls/<n>` or `issues/<n>` with `reviews` or `comments`. Users often ask in the chat to see the review, and that read left the report old.
+- **feat:** The `task: <task_id>` text in the band is a button. A press opens the report, and a failed open shows its error in a toast.
+- **docs:** Every shipped text says "report" for the HTML page of a task, and `tests/test_docs.sh` fails on the old term.
+- **breaking:** The `wstack:open-spec` skill is gone. Use `/wstack:report open` or `/wstack:task open`.
+
 ## 0.56.0 - 2026-12-14
 
 At the context budget, the session compacts itself through hc and goes on with no typing.
