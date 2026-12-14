@@ -964,7 +964,7 @@
     },
     {
       "name": "wstack",
-      "version": "0.57.1",
+      "version": "0.57.2",
       "sourceUrl": "https://github.com/21-BreakinCode/wStack",
       "taglineHtml": "A task workflow: confirm the spec, execute, verify with evidence, deliver",
       "summaryHtml": "<p>wStack runs each task as one pipeline in the Claude session where you start it. A code task gets its own git worktree. One report holds the spec, the evidence, the guided diff, and the review. It keeps task notes in your Obsidian vault and posts evidence on the pull request. Handover commands pass work between sessions. Service contracts record how each service works, and a drift check finds contracts that no longer match the code. A risk map in each contract marks the files that are hard to undo. With the answer set to llm, wStack approves only a spec that is easy to undo. If remote_update is also guarded, each step that others see waits in the morning queue.</p>",
@@ -1032,6 +1032,20 @@
         }
       ],
       "changelog": [
+        {
+          "version": "0.57.2",
+          "date": "2026-12-14",
+          "changes": [
+            {
+              "type": "fix",
+              "html": "The Plannotator viewer cancels a click on a <code>#</code> link and only scrolls, so <code>:target</code> never moved, and a click on a tab such as Decisions left the page as it was. The report now carries one nav script. When a click on a <code>#</code> link was cancelled, the script sets <code>location.hash</code>, so the tab shows its section. A plain browser jumps by itself, so there the script does nothing. <code>build-task-page.sh</code> pins the sha256 of the script in the Content-Security-Policy of the page with <code>pinScript</code> of <code>scripts/page/src/csp.js</code>, and the <code>--fast</code> rebuild adds it too."
+            },
+            {
+              "type": "docs",
+              "html": "The README says how the Inbox keeps one phone address. Turn on &quot;Over your tailnet&quot; in the Inbox Settings once, or set <code>&quot;inboxTailscale&quot;: true</code> in <code>~/.plannotator/config.json</code>. Each Inbox start then publishes the Inbox again, on the same port. <code>plannotator inbox --tailscale</code> publishes only the run that it starts."
+            }
+          ]
+        },
         {
           "version": "0.57.1",
           "date": "2026-12-14",

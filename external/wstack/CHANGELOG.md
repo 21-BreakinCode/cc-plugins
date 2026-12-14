@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.57.2 - 2026-12-14
+
+The report tabs open their section in the Plannotator viewer.
+
+- **fix:** The Plannotator viewer cancels a click on a `#` link and only scrolls, so `:target` never moved, and a click on a tab such as Decisions left the page as it was. The report now carries one nav script. When a click on a `#` link was cancelled, the script sets `location.hash`, so the tab shows its section. A plain browser jumps by itself, so there the script does nothing. `build-task-page.sh` pins the sha256 of the script in the Content-Security-Policy of the page with `pinScript` of `scripts/page/src/csp.js`, and the `--fast` rebuild adds it too.
+- **docs:** The README says how the Inbox keeps one phone address. Turn on "Over your tailnet" in the Inbox Settings once, or set `"inboxTailscale": true` in `~/.plannotator/config.json`. Each Inbox start then publishes the Inbox again, on the same port. `plannotator inbox --tailscale` publishes only the run that it starts.
+
 ## 0.57.1 - 2026-12-14
 
 The last texts that said "spec page" now say "report", and the guard stops blocking Bash commands that name a content file called `wstack.yaml`.
