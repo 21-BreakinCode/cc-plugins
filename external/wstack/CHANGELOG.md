@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.58.0 - 2026-12-15
+
+wStack browser steps run the Playwright headless shell, not the Google Chrome app, and a report build opens one browser in place of three.
+
+- **change:** `scripts/lib/playwright-cli.json` picks the Playwright headless shell and closes an idle session after 10 minutes. Every `playwright-cli open` of wStack passes it with `--config`: the width check, the diagram render, the page probe and diagram preview, and the evidence capture. On this Mac one session took 8 processes and about 830 MB in the Google Chrome app, and 5 processes and about 453 MB in the headless shell. A Chrome self-update can no longer crash a test launch.
+- **change:** A full `build-task-page.sh` run checks the width once, on the final page with its navbar. The check before the navbar was ignored. The build also reuses `diagram.svg` while `diagram.excalidraw` is not newer, so it draws the diagram only after a change.
+- **feat:** `preflight.sh base`, and the `web` and `diagram` needs, check the headless shell. When it is missing, they print `MISSING playwright headless shell: playwright-cli install-browser chromium-headless-shell`.
+- **fix:** `tests/_assert.sh` sets `PLAYWRIGHT_BROWSERS_PATH` from the real home folder, because Playwright finds the shell under `$HOME` and many tests use a temp `HOME`.
+- **breaking:** Run `playwright-cli install-browser chromium-headless-shell` once (about 100 MB). Without it, the width check and the diagram render exit 2 and name the command.
+
 ## 0.57.2 - 2026-12-14
 
 The report tabs open their section in the Plannotator viewer.
