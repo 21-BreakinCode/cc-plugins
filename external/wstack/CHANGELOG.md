@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.56.0 - 2026-12-14
+
+At the context budget, the session compacts itself through hc and goes on with no typing.
+
+- **feat:** `context_budget.py relay <session_id> <target>` arms the session and starts a detached run. When the turn ends, the run sends `/compact` to the hc terminal of the session, waits for the compaction, then sends `/wstack:task continue <target>`. In LifeOS, the user typed both lines by hand three times in 70 minutes.
+- **feat:** `pause-work` Step 7 runs that relay with the job folder, but only for a pause that a `wStack context pause:` note with `Relay: fresh` started. A manual `/wstack:task pause` still stops.
+- **feat:** The pause note ends with `Relay: fresh` or `Relay: compact`, as the relay note does. `fresh` needs an interactive Claude Code in an hc terminal (`HC_TERMINAL_ID`, `CLAUDE_CODE_ENTRYPOINT=cli`).
+- **fix:** The relay sends without `HC_TERMINAL_ID`. With it, hc wraps the text in an `<hc>` tag, and Claude Code reads `/compact` as chat.
+- **fix:** `relay` refuses unless the foreground pid of the terminal is `CLAUDE_PID`, so a `claude -p` run inside the terminal never compacts the session in front.
+- **breaking:** The herdr pane relay, the `relayed` command, and the `relayed_to` state key are gone. `HERDR_PANE_ID` is empty in Herdr.app, so the fresh relay never ran there.
+
 ## 0.55.0 - 2026-12-13
 
 The retro names every open task, and its page draws before it tells.
