@@ -40,7 +40,7 @@ Two parts form one loop. An edit → eval → keep/discard engine improves code,
 
 ## Review & Design
 
-### [code-reviewer](https://github.com/21-BreakinCode/code-reviewer) · `v3.2.0`
+### [code-reviewer](https://github.com/21-BreakinCode/code-reviewer) · `v3.3.0`
 
 *Multi-agent PR review with a per-repo policy layer*
 
