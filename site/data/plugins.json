@@ -297,7 +297,7 @@
     },
     {
       "name": "code-reviewer",
-      "version": "3.3.0",
+      "version": "3.4.0",
       "sourceUrl": "https://github.com/21-BreakinCode/code-reviewer",
       "taglineHtml": "Multi-agent PR review with a per-repo policy layer",
       "summaryHtml": "<p>Runs five reviewers in parallel on a PR: correctness, tests, security, ops, and simplicity (ponytail and /simplify rules). If the repo has a local review policy, a sixth reviewer cites the repo's own red-flags, pitfalls, and hotspots. Includes <code>refresh-policy</code>, which learns that policy from merged git and PR history. After the report, it builds a local review page in the Night Shift theme. The page shows architecture diagrams before and after the PR. Then it shows each finding, with the real code and inline diffs as evidence. You answer on the page and paste the reply into the chat. Each reply makes a new page version that shows what changed and answers your questions. Claude posts the GitHub review after your approval. <code>/code-reviewer:re-review</code> checks the earlier findings against new commits, and <code>/code-reviewer:clean</code> deletes the reviews of merged PRs. The review page is inspired by and built with answer-me-with-html (MIT) by QingYunA.</p>",
@@ -338,6 +338,24 @@
         }
       ],
       "changelog": [
+        {
+          "version": "3.4.0",
+          "date": "2026-12-15",
+          "changes": [
+            {
+              "type": "feat",
+              "html": "a hook checks the body of <code>gh pr review</code> and <code>gh pr comment</code> before Claude posts it. The body can have only the sections <code>## Blocker</code>, <code>## Suggestion</code>, and <code>## Nit</code>, in that order, each once, with no text before the first section and no Claude Code footer. A body that breaks a rule, or that the hook cannot read, stops the post with the reason. An empty body passes."
+            },
+            {
+              "type": "feat",
+              "html": "the review page offers a new call, Nit, for a finding to post under <code>## Nit</code>."
+            },
+            {
+              "type": "docs",
+              "html": "the reply loop drafts the review body in the new style: numbered items, each a bold claim, a short link, and the fix."
+            }
+          ]
+        },
         {
           "version": "3.3.0",
           "date": "2026-12-15",
