@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.58.1 - 2026-12-17
+
+`wt prune` can delete a task worktree after its work is merged.
+
+- **fix:** `launch-task.sh` records the start commit of a new task branch as `branch.<task branch>.wtBase` in the git configuration, as `wt new` does. The fix worktree of a release stage in `audit.md` records it too. `wt prune` counts a branch as merged only when its tip moved past `wtBase` and is in `origin/<default>`, or when a merged pull request has that tip. Before, a task branch that reached the default branch with no pull request, for example by a direct push, stayed on disk after each `wt prune`.
+
 ## 0.58.0 - 2026-12-15
 
 wStack browser steps run the Playwright headless shell, not the Google Chrome app, and a report build opens one browser in place of three.
