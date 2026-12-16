@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.58.2 - 2026-12-17
+
+wStack puts less text into each session, and the context relay follows the window that `/autocompact` saves for a model.
+
+- **fix:** `context_budget.py` reads `modelSettings.<model>.autoCompactWindow` before the top-level `autoCompactWindow`. Claude Code gives the per-model value precedence, so a session with its own window relayed long before Claude Code compacted it. A value that is not a number, such as `auto`, goes on to the next rule.
+- **change:** The Launch mode steps of `start-task` moved unchanged to `skills/start-task/references/launch.md`. `SKILL.md` is now 14,452 bytes, down from 18,363, so each copy carries about 1,550 fewer tokens. In 14 days, 28 of 75 loads and all 44 copies that Claude Code attached again after a compaction did not launch a task.
+- **change:** `/wstack:task` does not load a helper skill whose text is already in its context, and follows that text. After a compaction, Claude Code attaches each loaded skill again, so `/wstack:task continue` added a second copy of `start-task`. In 14 days the second copies cost 0.31% of main-session spend.
+
 ## 0.58.1 - 2026-12-17
 
 `wt prune` can delete a task worktree after its work is merged.
