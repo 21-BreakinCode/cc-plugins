@@ -297,7 +297,7 @@
     },
     {
       "name": "code-reviewer",
-      "version": "3.6.0",
+      "version": "3.7.0",
       "sourceUrl": "https://github.com/21-BreakinCode/code-reviewer",
       "taglineHtml": "Multi-agent PR review with a per-repo policy layer",
       "summaryHtml": "<p>Runs five reviewers in parallel on a PR: correctness, tests, security, ops, and simplicity (ponytail and /simplify rules). If the repo has a local review policy, a sixth reviewer cites the repo's own red-flags, pitfalls, and hotspots. Includes <code>refresh-policy</code>, which learns that policy from merged git and PR history. Each finding says why the change is worth making. When two reviewers suggest fixes that pull against each other, the review merges them into one order or marks the disagreement. After the report, it builds a local review page in GitHub colors, in light or dark mode. The page shows architecture diagrams before and after the PR. Then it shows each finding, with the real code and inline diffs as evidence. You answer on the page and paste the reply into the chat. Each reply makes a new page version that shows what changed and answers your questions. Claude posts the GitHub review after your approval. <code>/code-reviewer:re-review</code> checks the earlier findings against new commits, and <code>/code-reviewer:clean</code> deletes the reviews of merged PRs. The review page is inspired by and built with answer-me-with-html (MIT) by QingYunA.</p>",
@@ -338,6 +338,28 @@
         }
       ],
       "changelog": [
+        {
+          "version": "3.7.0",
+          "date": "2026-12-17",
+          "changes": [
+            {
+              "type": "feat",
+              "html": "each finding claim is a statement of what the code does and what it costs. It never asks the author to defend a choice, such as &quot;Why did you do X?&quot;. The review body hook denies a numbered item whose claim ends with <code>?</code> or <code>？</code>, and names each such item."
+            },
+            {
+              "type": "feat",
+              "html": "before a finding proposes a new pattern, abstraction, helper, or shared setup, the reviewer greps for an existing one and cites the grep. If one exists, the finding is dropped or names the existing one."
+            },
+            {
+              "type": "feat",
+              "html": "each section of the posted review starts with what it asks of the author. Blocker: &quot;Must change before merge.&quot; Suggestion: &quot;Recommended. You decide.&quot; Nit: &quot;Optional. No reply or change needed.&quot; The page labels the calls Suggest and Nit the same way."
+            },
+            {
+              "type": "feat",
+              "html": "in a re-review, a Suggest or Nit finding that the author declined with a reason is <code>moot</code>. The page suggests Skip for a repeat of a Nit or a <code>moot</code> finding, so the review does not ask the author again."
+            }
+          ]
+        },
         {
           "version": "3.6.0",
           "date": "2026-12-16",
