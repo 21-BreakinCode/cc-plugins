@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.59.1 - 2026-12-17
+
+A diagram block that the renderer rejects goes back to the model, not to the user.
+
+- **fix:** Step 4 of `build-task-page` splits exit 2. With `✗ L<line>` lines on stderr, the renderer rejected a block in a task file, such as the `## Diagram` block of 0.59.0. The model fixes that block as the `Correct example` shows and builds again, and it stops for the user after 2 failed fixes. With no such line, a tool is missing or failed, and the task stops for the user as before. Before, every exit 2 stopped the task.
+
 ## 0.59.0 - 2026-12-17
 
 The report diagram is a short text block that the page renderer draws, as answer-me-with-html does. The model no longer writes Excalidraw JSON for it.
