@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.59.0 - 2026-12-17
+
+The report diagram is a short text block that the page renderer draws, as answer-me-with-html does. The model no longer writes Excalidraw JSON for it.
+
+- **change:** `build-task-page` has the model write the diagram as one `flow`, `sequence`, `state`, or `tree` block under `## Diagram` in `review.md`. A structure change marks its lines with `+`, `-`, or `~`, and the page adds a Before and After switch. The 32 Excalidraw scenes of past tasks average 7,438 bytes of JSON with hand-placed x and y numbers. A new diagram opens no browser session and fetches nothing from cdn.jsdelivr.net, and it takes the colors of the Night Shift theme. The 375 px width check stays.
+- **change:** `templates/review.md` has no `<!-- wstack:diagram -->` line. A task from before 0.59.0 keeps its `diagram.excalidraw`, and the build still draws it.
+
 ## 0.58.2 - 2026-12-17
 
 wStack puts less text into each session, and the context relay follows the window that `/autocompact` saves for a model.
