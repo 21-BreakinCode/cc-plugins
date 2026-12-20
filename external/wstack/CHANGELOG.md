@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.60.0 - 2026-12-20
+
+Changes from the 2026-W51 all-projects retro, which read 4 finished and 5 open tasks.
+
+- **change:** A task that stops at local proof gets the deliver target `local commits`. Deliver records the branch and pushes nothing, and the away rule of the ship stop no longer holds such a task. A later request for a push or a pull request replaces the target and reopens Confirmation at step 4. Such a task skips the release stages, because nothing merged. Before, "local commits, no push, no PR" matched no target, so 2026-12-11-deploy-dev-verb held twice, and its push and PR ran by hand for 5 days.
+- **fix:** Confirmation writes an `- allowed skip:` line for each skip that the project facts name, and runs each test command of the plan once before Execute to find the others. A summary line such as `4 skipped` gets its own line. Two media-center tasks stopped for the same 4 `RUN_LIVE_SMOKE` skips.
+- **fix:** Verify keeps a hand note out of a file that a script writes. It goes to `check-<name>-notes.md`, after a try to make the script pass without it. One task added the same note by hand 4 times.
+- **fix:** `start-task` says to run plain git in the task worktree and never to point `git -C` at the main checkout, which Claude Code refuses after `EnterWorktree`. The tasks ran Claude Code 2.1.332, where its worktree isolation refused 57 calls. On 2.1.352 a probe showed that only the `git -C` case is still refused.
+- **fix:** `page-head.sh retro` reads proposal headings quoted with `> `, as run-retro step 5 writes them. The 2026-W51 retro got no proposal question in the Inbox.
+
 ## 0.59.2 - 2026-12-20
 
 The page-width check and the page probe stop their local server when a signal ends the script.
