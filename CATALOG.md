@@ -28,15 +28,15 @@ claude plugin marketplace update 21-cc-plugins && \
 
 ## Measure & Improve
 
-### [autoresearch](https://github.com/21-BreakinCode/autoresearch) · `v2.4.0`
+### [autoresearch](https://github.com/21-BreakinCode/autoresearch) · `v3.0.0`
 
-*Eval-driven improvement, plus the harness to drive it*
+*Eval-driven improvement, with an eval you test first*
 
-Two parts form one loop. An edit → eval → keep/discard engine improves code, prompts, or docs. It scores each change with a shell command, an LLM judge, or both. It shows progress in a local HTML dashboard that opens in the browser. A harness builder measures project health in six categories. It creates feedback loops, evals, sensors, and context management advisories. It then fixes the top-ranked issue through the same loop.
+Two commands share one loop. /autoresearch:improve makes one change at a time to code, prompts, or docs. It scores each change with a shell command, blind LLM judges, or both. Only a change that raises the score stays. A local HTML dashboard shows the run. If the eval changes during the run, the loop stops. /autoresearch:improve-agent first designs the eval of an agent or skill. It walks the eval decisions, writes them down, and tests the eval with known-bad versions. Then it runs the same loop.
 
 **Install** · `claude plugin install autoresearch@21-cc-plugins`
 
-**Commands** · `/autoresearch:harness-build` · `/autoresearch:harness-check` · `/autoresearch:harness-improvement` · `/autoresearch:improve`
+**Commands** · `/autoresearch:improve` · `/autoresearch:improve-agent`
 
 ## Review & Design
 
