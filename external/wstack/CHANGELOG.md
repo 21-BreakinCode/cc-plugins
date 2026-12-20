@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.61.0 - 2026-12-21
+
+Changes from the 2026-W51 retro plan, in 10 parts.
+
+- **feat:** `review-check.sh lock` reads the evidence names of a check from its whole block, also from a sub-bullet or a wrapped line, and exits 1 on a check that names none. `task-state.py evidence-all` writes the evidence line of each check whose files all exist, and an evidence path can be absolute or under the task folder.
+- **feat:** Verify keeps the pass of a check whose text did not change at an unchanged clean HEAD, so a new spec approval reruns only the changed checks. A reviewer pass with 0 blocking findings ends Verify with no rerun. One task had 12 checks cleared twice at the same HEAD.
+- **change:** The spec template asks each new test to show one failing run against the old code, shows an allowed-skip line, and lists the CHANGELOG bullet types. Execute runs `tests/test_changelog_format.sh` before any `run-all.sh` call, and the lock warns on a check that names no failing case.
+- **feat:** `deliver-version.sh` picks the plugin version at Deliver. When another pull request took the version of the task, it moves the task past the version of `origin/<base>` with the same kind of bump, in `plugin.json` and the CHANGELOG head. PRs 47 and 55 each took a version during a task.
+- **fix:** The guard reads W51 samples as data: a heredoc next to `{ sed; cat; }` and `mv`, a `python3 -I -` script that can run no command, and a mode status call with `2>&1 | head`. A `python3 -` script without `-I` stays judged, because its working folder is first on its import path. The attack samples of Execute and of the review get the same decision as on 0.60.0, and every ask case of 0.60.0 still asks.
+- **change:** In answer llm, a chat message from the user after the launch command makes Confirmation ask the approach question first, as one Inbox ask. A new ask that changes the direction renames each older open ask to `ask-<n>.replaced.md`. `inbox-post.sh --ask ask-5` finds `ask-5.md` in the task folder, and the first run-log step line names the settings file of the mode.
+- **feat:** `probe-page.sh --steps <file> --evidence-dir <dir>` runs `playwright-cli` steps on a page that it serves on `127.0.0.1`, with the browser files in the evidence folder. `capture-evidence` uses it in place of a hand-started `python3 -m http.server`, so `.playwright-cli` snapshots never enter a commit.
+- **feat:** `contract-edit.sh patch-items` builds a contract patch from the live contract for item edits and appends, so a patch keeps every item it does not name. `contract-verify-draft.sh` gets the checks `item-words` and `ref-text`, and the contract reader writes its patch to the path that the gate gives. One W51 first patch removed 45 abilities items.
+- **feat:** `guided-diff.sh <task_dir> <path>...` prints one diff block of at most 40 lines for each path, and the review gate fails a code task whose `## Guided diff` is empty.
+- **fix:** `retro-check.py` skips one `## Proposals` line at the start of an analyst reply. In the W51 retro the analyst copied that heading, and the check found no proposal.
+
 ## 0.60.0 - 2026-12-20
 
 Changes from the 2026-W51 all-projects retro, which read 4 finished and 5 open tasks.
