@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.59.2 - 2026-12-20
+
+The page-width check and the page probe stop their local server when a signal ends the script.
+
+- **fix:** `check-page-width.sh` and `lib/browser_page.sh` turn SIGPIPE into `exit 141` and SIGINT, SIGTERM, and SIGHUP into `exit 130`, so the EXIT trap stops the local `python3 -m http.server`. Before, a reader that closed the pipe early, such as `render-page.sh ... 2>&1 | head -2`, ended the script with SIGPIPE at its next echo. Bash skips the EXIT trap then, so the disowned server ran on with launchd as its parent. On one Mac, 4 such servers ran for 10 days. `probe-page.sh` and `diagram-preview.sh` use `lib/browser_page.sh`.
+
 ## 0.59.1 - 2026-12-17
 
 A diagram block that the renderer rejects goes back to the model, not to the user.
