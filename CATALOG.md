@@ -40,15 +40,15 @@ Two commands share one loop. /autoresearch:improve makes one change at a time to
 
 ## Review & Design
 
-### [code-reviewer](https://github.com/21-BreakinCode/code-reviewer) · `v3.11.0`
+### [code-reviewer](https://github.com/21-BreakinCode/code-reviewer) · `v3.12.0`
 
 *Multi-agent PR review with a per-repo policy layer*
 
-Runs five reviewers in parallel on a PR: correctness, tests, security, ops, and simplicity (ponytail and /simplify rules). If the repo has a local review policy, a sixth reviewer cites the repo's own red-flags, pitfalls, and hotspots. Includes `refresh-policy`, which learns that policy from merged git and PR history. Each finding says why the change is worth making. When two reviewers suggest fixes that pull against each other, the review merges them into one order or marks the disagreement. After the report, it builds a local review page in GitHub colors, in light or dark mode. The page shows architecture diagrams before and after the PR. Then it shows each finding, with the real code and inline diffs as evidence. You answer on the page and paste the reply into the chat. Each reply makes a new page version that shows what changed and answers your questions. Claude posts the GitHub review after your approval. `/code-reviewer:re-review` checks the earlier findings against new commits, and `/code-reviewer:clean` deletes the reviews of merged PRs. The review page is inspired by and built with answer-me-with-html (MIT) by QingYunA.
+Runs five reviewers in parallel on a PR: correctness, tests, security, ops, and simplicity (ponytail and /simplify rules). If the repo has a local review policy, a sixth reviewer cites the repo's own red-flags, pitfalls, and hotspots. Includes `refresh-policy`, which learns that policy from merged git and PR history. Each finding says why the change is worth making. When two reviewers suggest fixes that pull against each other, the review merges them into one order or marks the disagreement. After the report, it builds a local review page in GitHub colors, in light or dark mode. The page shows architecture diagrams before and after the PR. Then it shows each finding, with the real code and inline diffs as evidence. You answer on the page and paste the reply into the chat. Each reply makes a new page version that shows what changed and answers the questions of your last reply. When every finding has a call, the page shows the review draft as its first panel, and Claude posts it after your approval. `/code-reviewer:re-review` checks the earlier findings against new commits, and `/code-reviewer:clean` deletes the reviews of merged PRs. `/code-reviewer:walkthrough` walks you through a PR in the chat, one stop at a time, with diagrams and check questions, and ends with the impact of the PR. The review page is inspired by and built with answer-me-with-html (MIT) by QingYunA.
 
 **Install** · `claude plugin install code-reviewer@21-cc-plugins`
 
-**Commands** · `/code-reviewer:clean` · `/code-reviewer:re-review` · `/code-reviewer:review-pr`
+**Commands** · `/code-reviewer:clean` · `/code-reviewer:re-review` · `/code-reviewer:review-pr` · `/code-reviewer:walkthrough`
 
 ## Workflow & Handover
 
