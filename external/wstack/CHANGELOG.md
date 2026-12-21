@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.61.1 - 2026-12-21
+
+- **fix:** The task page keeps its Outbound section when the pull request text in `outbound.md` holds a `## ` heading inside its fence. Before, the builder renamed that line to the section marker, so the page had no Outbound section, and the Ship, Deliver, and PR review stage links did nothing. A planned section that the rendered page lacks now fails the build with exit 2 and names the section.
+
 ## 0.61.0 - 2026-12-21
 
 Changes from the 2026-W51 retro plan, in 10 parts.
