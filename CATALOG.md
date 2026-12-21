@@ -28,7 +28,7 @@ claude plugin marketplace update 21-cc-plugins && \
 
 ## Measure & Improve
 
-### [autoresearch](https://github.com/21-BreakinCode/autoresearch) · `v3.0.0`
+### [autoresearch](https://github.com/21-BreakinCode/autoresearch) · `v3.0.1`
 
 *Eval-driven improvement, with an eval you test first*
 

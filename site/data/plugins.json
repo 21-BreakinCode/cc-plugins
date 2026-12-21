@@ -66,7 +66,7 @@
   "plugins": [
     {
       "name": "autoresearch",
-      "version": "3.0.0",
+      "version": "3.0.1",
       "sourceUrl": "https://github.com/21-BreakinCode/autoresearch",
       "taglineHtml": "Eval-driven improvement, with an eval you test first",
       "summaryHtml": "<p>Two commands share one loop. /autoresearch:improve makes one change at a time to code, prompts, or docs. It scores each change with a shell command, blind LLM judges, or both. Only a change that raises the score stays. A local HTML dashboard shows the run. If the eval changes during the run, the loop stops. /autoresearch:improve-agent first designs the eval of an agent or skill. It walks the eval decisions, writes them down, and tests the eval with known-bad versions. Then it runs the same loop.</p>",
@@ -101,6 +101,16 @@
       "dependsOn": [],
       "config": [],
       "changelog": [
+        {
+          "version": "3.0.1",
+          "date": "2026-12-21",
+          "changes": [
+            {
+              "type": "docs",
+              "html": "The <code>eval-design</code> skill says in T7 what a request to run the eval N times means: N consecutive runs on one frozen version of the target, and each run scores full marks. Any change to the target resets the count, a fresh subagent grades each run, and the report gives the score of each run."
+            }
+          ]
+        },
         {
           "version": "3.0.0",
           "date": "2026-12-20",
