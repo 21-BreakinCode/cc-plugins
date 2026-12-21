@@ -1,3 +1,7 @@
+## 3.1.1 — 2026-12-21
+
+- **docs:** `obsidian-bases` adds a "Views and the CLI" part to Troubleshooting with three Obsidian 1.14 pitfalls. If you open a `.base` file directly, a view that filters on `this.file` shows 0 results, so a view without `this` goes first. A kanban view renders only the columns in the viewport, so DOM counts are too low. `obsidian base:query` can hang for minutes and leave a live process.
+
 ## 3.1.0 — 2026-12-05
 
 - **feat:** sync `obsidian-bases` and `obsidian-markdown` with upstream obsidianmd/obsidian-skills 1.2.3. Bases adds the kanban view, `groupOrder`, sorting rules, and inline `base` code blocks. In the top-level `properties:` block, a note property needs the `note.` prefix, or Obsidian ignores `displayName`. Markdown adds escaped alias pipes in tables and quoted wikilinks in YAML. It also adds the rule that aliases do not resolve links, the digit rule for tags, and colored highlights.

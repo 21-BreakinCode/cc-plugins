@@ -830,7 +830,7 @@
     },
     {
       "name": "obsidian-kit",
-      "version": "3.1.0",
+      "version": "3.1.1",
       "sourceUrl": "https://github.com/21-BreakinCode/obsidian-kit",
       "taglineHtml": "One plugin for the vault: draw, format, tag",
       "summaryHtml": "<p>create-excali and update-excali build Excalidraw drawings through ExcalidrawAutomate, lint the geometry, and review the real PNG render. format-note writes and checks notes by their note-type (map, concept, takeaway, literature, fleeting) and keeps the ASCII-diagram and callout rules of the old visualize skill. migrate-notes sets note-type across a vault and renames map notes, as one approved plan. audit-tags finds false, duplicate, typo, and off-taxonomy tags and applies one approved rename plan with backups. session-wrap-up, session-pick-up, and session-recommend turn a working session into reflection take-aways and, after one approval, Zettelkasten cards in the vault. A dedicated skill writes and checks controlled Traditional Chinese inside the vault. A SessionStart hook primes Claude to treat the obsidian CLI as the source of truth. Vault opinions live in the vault file .obsidian-kit.json. No cross-plugin deps.</p>",
@@ -884,6 +884,16 @@
       "dependsOn": [],
       "config": [],
       "changelog": [
+        {
+          "version": "3.1.1",
+          "date": "2026-12-21",
+          "changes": [
+            {
+              "type": "docs",
+              "html": "<code>obsidian-bases</code> adds a &quot;Views and the CLI&quot; part to Troubleshooting with three Obsidian 1.14 pitfalls. If you open a <code>.base</code> file directly, a view that filters on <code>this.file</code> shows 0 results, so a view without <code>this</code> goes first. A kanban view renders only the columns in the viewport, so DOM counts are too low. <code>obsidian base:query</code> can hang for minutes and leave a live process."
+            }
+          ]
+        },
         {
           "version": "3.1.0",
           "date": "2026-12-05",
