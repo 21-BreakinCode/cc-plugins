@@ -1,16 +1,6 @@
 ---
 name: simple-mandarin
-description: |
-  Write or rewrite technical text in controlled Traditional Chinese
-  (Taiwan) in the spirit of ASD-STE100 Simplified Technical English:
-  short sentences by character count, active voice, one term one
-  meaning, condition before command, terms defined at first use, no
-  AI slop. Use for documentation, READMEs, runbooks, procedures, error
-  messages, and release notes written in Chinese. The user's own words
-  can trigger this skill too: "繁體中文技術文件", "台灣用語", "受控中文",
-  "精簡中文", "simple mandarin", "controlled Chinese", or a request to
-  check text against these rules. Replies in Traditional Chinese follow
-  the separate reply rules in this skill.
+description: Write, rewrite, or check technical text in controlled Traditional Chinese (Taiwan) with short, active sentences. Use for Chinese docs, READMEs, runbooks, and error messages, or on "繁體中文技術文件", "台灣用語", "受控中文", "精簡中文".
 license: MIT
 compatibility: claude-code
 metadata:

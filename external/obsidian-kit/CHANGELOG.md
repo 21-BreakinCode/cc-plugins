@@ -1,3 +1,17 @@
+## 4.0.0 — 2026-12-23
+
+- **BREAKING:** `create-excali` and `update-excali` are now one skill, `excali`.
+- **BREAKING:** `obsidian-bases`, `obsidian-markdown`, and `obsidian-cli` are gone. They were copies of the official Obsidian skills. The README says how to install the official plugin and get its updates. The three Bases traps from our own use stay, in `bases-pitfalls`.
+- **BREAKING:** `migrate-notes` is gone. It was a one-time migration. `format-note` sets the note-type of a single note.
+- **BREAKING:** `session-wrap-up`, `session-recommend`, and `session-pick-up` run only when you type them.
+- **refactor:** one SessionStart hook replaces five hooks. The format reminder, the drawing lint hook, and the Chinese reply check are gone, so no hook runs after an edit or a reply. The SessionStart hook now also works in a subfolder of a vault.
+- **feat:** `draw.py` builds, lints, and renders a drawing in one command.
+- **fix:** `build.py --overwrite` moves the old drawing to the trash only after the layout script has run. Before, a script with an error left no drawing at that path.
+- **fix:** the scripts find the vault root by `.obsidian-kit.json` first. Before, a nested `.obsidian` folder hid the settings file.
+- **fix:** `check_note.py` names a file or folder that does not exist, in place of a traceback.
+- **fix:** the note and tag scripts run on Python 3.9, the version that macOS ships. CI tests it.
+- **chore:** Python cache files are no longer in git.
+
 ## 3.1.2 — 2026-12-22
 
 - **fix:** the card template of `session-pick-up` matches the note format that `check_note.py` checks. It has the `note-type` frontmatter, a bold one-sentence claim, and the `> [!example] From this session` callout. The `Target:` line shows the folder from `typeFolders`, not a fixed `Permanent/` folder.

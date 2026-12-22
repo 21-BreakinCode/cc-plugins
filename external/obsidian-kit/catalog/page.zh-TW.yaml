@@ -9,7 +9,7 @@ __FAILURES_INTRO__: '每一種失敗，obsidian-kit 都有一個部分專門擋�
 __FAILURES__:
   - __NAME__: '圖各畫各的'
     __SEE__: '每張 Excalidraw 圖的字型、顏色都不同，方塊還互相重疊。'
-    __FIX__: 'create-excali 與 update-excali 用同一種風格畫圖，檢查幾何，並審查實際輸出的 PNG。'
+    __FIX__: 'excali 用同一種風格畫圖，檢查幾何，並審查實際輸出的 PNG。'
   - __NAME__: '筆記失去形狀'
     __SEE__: '兩則概念筆記長得完全不同，兩則都不好掃讀。'
     __FIX__: 'format-note 為每種筆記類型保留一種固定格式：map、concept、takeaway、literature 與 fleeting。'
@@ -22,7 +22,7 @@ __FAILURES__:
   - __NAME__: 'Claude 用猜的'
     __SEE__: '回答憑記憶引用筆記，沒有去讀它。'
     __FIX__: 'SessionStart hook 告訴 Claude 以 obsidian CLI 為準。'
-__RESEARCH__: 'Obsidian 語法 skill 來自：'
+__RESEARCH__: '需要 Obsidian 語法 skill 時，請安裝官方外掛：'
 __RESEARCH_LINKS__:
   - __NAME__: 'obsidianmd/obsidian-skills（MIT）'
     __URL__: 'https://github.com/obsidianmd/obsidian-skills'
@@ -61,24 +61,20 @@ __STEPS__:
     __BODY__: '核准一次後，卡片依筆記類型的格式放進筆記庫。'
 
 __COMMANDS_TITLE__: 'Skill'
-__COMMANDS_INTRO__: '輸入 skill 名稱，或描述要做的事，Claude 會選對的 skill。'
+__COMMANDS_INTRO__: '輸入 skill 名稱，或描述要做的事，Claude 會選對的 skill。audit-tags 與工作階段 skill 只在你輸入名稱時執行。'
 __COMMAND_GROUPS__:
   - __ICON__: 'sparkles'
     __NAME__: '圖'
     __NOTE__: '同一種風格的 Excalidraw。'
     __VERBS__:
-      - __USAGE__: '/obsidian-kit:create-excali'
-        __BODY__: '建立新圖，檢查幾何，並審查 PNG。'
-      - __USAGE__: '/obsidian-kit:update-excali'
-        __BODY__: '重整一張圖的風格，保留每段文字、公式與連結。'
+      - __USAGE__: '/obsidian-kit:excali'
+        __BODY__: '建立新圖，或重整一張圖並保留每段文字、公式與連結。'
   - __ICON__: 'notebook-pen'
     __NAME__: '筆記與標籤'
     __NOTE__: '格式與分類表。'
     __VERBS__:
       - __USAGE__: '/obsidian-kit:format-note'
         __BODY__: '依筆記類型撰寫或檢查筆記。'
-      - __USAGE__: '/obsidian-kit:migrate-notes'
-        __BODY__: '用一份核准過的計畫，為整個筆記庫設定筆記類型。'
       - __USAGE__: '/obsidian-kit:audit-tags'
         __BODY__: '找出有問題的標籤，套用一份核准過的重新命名計畫。'
   - __ICON__: 'clock'

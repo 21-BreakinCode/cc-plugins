@@ -9,7 +9,7 @@ __FAILURES_INTRO__: 'Each failure has one part of obsidian-kit built against it.
 __FAILURES__:
   - __NAME__: 'Drawings drift'
     __SEE__: 'Each Excalidraw drawing has its own fonts, colors, and overlapping boxes.'
-    __FIX__: 'create-excali and update-excali build drawings in one house style, lint the geometry, and review the real PNG render.'
+    __FIX__: 'excali builds drawings in one house style, lints the geometry, and reviews the real PNG render.'
   - __NAME__: 'Notes lose their shape'
     __SEE__: 'Two concept notes look nothing alike, so neither is easy to scan.'
     __FIX__: 'format-note keeps one fixed format per note-type: map, concept, takeaway, literature, and fleeting.'
@@ -22,7 +22,7 @@ __FAILURES__:
   - __NAME__: 'Claude guesses what is in the vault'
     __SEE__: 'An answer quotes a note from memory instead of reading it.'
     __FIX__: 'A SessionStart hook tells Claude to treat the obsidian CLI as the source of truth.'
-__RESEARCH__: 'The Obsidian syntax skills come from:'
+__RESEARCH__: 'For Obsidian syntax skills, install the official plugin:'
 __RESEARCH_LINKS__:
   - __NAME__: 'obsidianmd/obsidian-skills (MIT)'
     __URL__: 'https://github.com/obsidianmd/obsidian-skills'
@@ -61,24 +61,20 @@ __STEPS__:
     __BODY__: 'After one approval, the cards go into the vault in the format of their note-type.'
 
 __COMMANDS_TITLE__: 'Skills'
-__COMMANDS_INTRO__: 'Type a skill name, or describe the job and Claude picks the skill.'
+__COMMANDS_INTRO__: 'Type a skill name, or describe the job and Claude picks the skill. audit-tags and the session skills run only when you type them.'
 __COMMAND_GROUPS__:
   - __ICON__: 'sparkles'
     __NAME__: 'Drawings'
     __NOTE__: 'Excalidraw in the house style.'
     __VERBS__:
-      - __USAGE__: '/obsidian-kit:create-excali'
-        __BODY__: 'Create a new drawing, lint it, and review the PNG.'
-      - __USAGE__: '/obsidian-kit:update-excali'
-        __BODY__: 'Restyle a drawing and keep every text, formula, and link.'
+      - __USAGE__: '/obsidian-kit:excali'
+        __BODY__: 'Create a drawing, or restyle one and keep every text, formula, and link.'
   - __ICON__: 'notebook-pen'
     __NAME__: 'Notes and tags'
     __NOTE__: 'Formats and the taxonomy.'
     __VERBS__:
       - __USAGE__: '/obsidian-kit:format-note'
         __BODY__: 'Write or check a note by its note-type.'
-      - __USAGE__: '/obsidian-kit:migrate-notes'
-        __BODY__: 'Set note-type across the vault as one approved plan.'
       - __USAGE__: '/obsidian-kit:audit-tags'
         __BODY__: 'Find bad tags and apply one approved rename plan.'
   - __ICON__: 'clock'
