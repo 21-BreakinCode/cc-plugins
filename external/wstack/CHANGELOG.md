@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.62.0 - 2026-12-22
+
+Changes from a prompt audit of the skills, agents, templates, and evals.
+
+- **change:** Verify runs the full test suite of a code task once, after the last review fix. `execute.md` promised this run, but no Verify step did it.
+- **change:** wStack asks before it turns on the Plannotator Inbox on a computer. Before, `inbox.md` and `run-retro` turned it on with no question. In answer llm, the Inbox stays off and the typed answer works.
+- **change:** `/wstack:contract` asks for each repository before it applies a refresh patch, and applies none in answer llm. The question before the setup writes now also lists `wStack.yaml`.
+- **change:** The handover wrap-up reads the notes itself. If the user goes on with more than 15 handovers, it starts subagents.
+- **fix:** `/wstack:task pause` finds the processes that this session started. Claude Code replaced `$1` in the process search with the text of the skill argument, so a pause with an argument listed each traced process as `other`.
+- **fix:** The handover skill and the contract setup ask only questions that `AskUserQuestion` accepts, with at most four options in each.
+- **fix:** The test suite no longer downloads Python again. `tests/_assert.sh` pins the mise folders before a test moves `HOME`. Without the pin, one full run on a slow network took more than 31 minutes.
+- **fix:** The skills, two templates, one agent, and one eval grader no longer name old commands, removed steps, or the ask form that the report page lost. `build-task-page`, `verify.md`, `continue.md`, `capture-evidence`, and `retro-analyst` now match the scripts.
+
 ## 0.61.1 - 2026-12-21
 
 - **fix:** The task page keeps its Outbound section when the pull request text in `outbound.md` holds a `## ` heading inside its fence. Before, the builder renamed that line to the section marker, so the page had no Outbound section, and the Ship, Deliver, and PR review stage links did nothing. A planned section that the rendered page lacks now fails the build with exit 2 and names the section.
