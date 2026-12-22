@@ -7,7 +7,6 @@ snapshot of each plugin in `external/<name>/`, written by
 
 ## Standards
 
-- General: `~/.claude/rules/dev-principles.md`, `~/.claude/rules/coding-style.md`, `~/.claude/rules/git-workflow.md`
 - Plugin development (sourcing, cross-plugin boundaries, generated docs, versioning) — **follow for any plugin change:**
 - Skill authoring (invocation, information hierarchy, leading words, failure modes) — **follow for any skill change:**
   `.claude/rules/writing-great-skills.md`. When you read a `skills/` or
