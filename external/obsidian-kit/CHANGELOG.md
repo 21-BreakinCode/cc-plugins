@@ -1,3 +1,13 @@
+## 3.1.2 — 2026-12-22
+
+- **fix:** the card template of `session-pick-up` matches the note format that `check_note.py` checks. It has the `note-type` frontmatter, a bold one-sentence claim, and the `> [!example] From this session` callout. The `Target:` line shows the folder from `typeFolders`, not a fixed `Permanent/` folder.
+- **fix:** the length limit of a card is 50 body lines everywhere. The checker used 45, the diagram guide said about 40, and the card format said 50. The frontmatter does not count.
+- **fix:** `session-pick-up` takes tags from the `## Allowed` table of the taxonomy file (`taxonomyPath`). If no tag fits, it proposes one and asks before it saves the card. Besides `.obsidian-kit.json`, it reads the contents of no other vault file.
+- **fix:** if `.obsidian-kit.json` is missing, the error names the keys that the file needs.
+- **fix:** the `excali-lint` hook gives the full path of the scoring rubric, and `excali-principles.md` points at `references/excali-kit.md`.
+- **docs:** `simple-mandarin` says that replies in Traditional Chinese follow the reply rules of the skill.
+- **docs:** the plugin rules and the test instructions use paths from the repository root. The plugin rules drop the "(CRITICAL)" labels.
+
 ## 3.1.1 — 2026-12-21
 
 - **docs:** `obsidian-bases` adds a "Views and the CLI" part to Troubleshooting with three Obsidian 1.14 pitfalls. If you open a `.base` file directly, a view that filters on `this.file` shows 0 results, so a view without `this` goes first. A kanban view renders only the columns in the viewport, so DOM counts are too low. `obsidian base:query` can hang for minutes and leave a live process.

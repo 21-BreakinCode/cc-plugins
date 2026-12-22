@@ -870,7 +870,7 @@
     },
     {
       "name": "obsidian-kit",
-      "version": "3.1.1",
+      "version": "3.1.2",
       "sourceUrl": "https://github.com/21-BreakinCode/obsidian-kit",
       "taglineHtml": "One plugin for the vault: draw, format, tag",
       "summaryHtml": "<p>create-excali and update-excali build Excalidraw drawings through ExcalidrawAutomate, lint the geometry, and review the real PNG render. format-note writes and checks notes by their note-type (map, concept, takeaway, literature, fleeting) and keeps the ASCII-diagram and callout rules of the old visualize skill. migrate-notes sets note-type across a vault and renames map notes, as one approved plan. audit-tags finds false, duplicate, typo, and off-taxonomy tags and applies one approved rename plan with backups. session-wrap-up, session-pick-up, and session-recommend turn a working session into reflection take-aways and, after one approval, Zettelkasten cards in the vault. A dedicated skill writes and checks controlled Traditional Chinese inside the vault. A SessionStart hook primes Claude to treat the obsidian CLI as the source of truth. Vault opinions live in the vault file .obsidian-kit.json. No cross-plugin deps.</p>",
@@ -924,6 +924,40 @@
       "dependsOn": [],
       "config": [],
       "changelog": [
+        {
+          "version": "3.1.2",
+          "date": "2026-12-22",
+          "changes": [
+            {
+              "type": "fix",
+              "html": "the card template of <code>session-pick-up</code> matches the note format that <code>check_note.py</code> checks. It has the <code>note-type</code> frontmatter, a bold one-sentence claim, and the <code>&gt; [!example] From this session</code> callout. The <code>Target:</code> line shows the folder from <code>typeFolders</code>, not a fixed <code>Permanent/</code> folder."
+            },
+            {
+              "type": "fix",
+              "html": "the length limit of a card is 50 body lines everywhere. The checker used 45, the diagram guide said about 40, and the card format said 50. The frontmatter does not count."
+            },
+            {
+              "type": "fix",
+              "html": "<code>session-pick-up</code> takes tags from the <code>## Allowed</code> table of the taxonomy file (<code>taxonomyPath</code>). If no tag fits, it proposes one and asks before it saves the card. Besides <code>.obsidian-kit.json</code>, it reads the contents of no other vault file."
+            },
+            {
+              "type": "fix",
+              "html": "if <code>.obsidian-kit.json</code> is missing, the error names the keys that the file needs."
+            },
+            {
+              "type": "fix",
+              "html": "the <code>excali-lint</code> hook gives the full path of the scoring rubric, and <code>excali-principles.md</code> points at <code>references/excali-kit.md</code>."
+            },
+            {
+              "type": "docs",
+              "html": "<code>simple-mandarin</code> says that replies in Traditional Chinese follow the reply rules of the skill."
+            },
+            {
+              "type": "docs",
+              "html": "the plugin rules and the test instructions use paths from the repository root. The plugin rules drop the &quot;(CRITICAL)&quot; labels."
+            }
+          ]
+        },
         {
           "version": "3.1.1",
           "date": "2026-12-21",

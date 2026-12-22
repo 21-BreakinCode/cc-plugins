@@ -9,8 +9,8 @@ description: |
   messages, and release notes written in Chinese. The user's own words
   can trigger this skill too: "繁體中文技術文件", "台灣用語", "受控中文",
   "精簡中文", "simple mandarin", "controlled Chinese", or a request to
-  check text against these rules. The same rules govern the reply in
-  Mandarin. Answer first, in continuous text only.
+  check text against these rules. Replies in Traditional Chinese follow
+  the separate reply rules in this skill.
 license: MIT
 compatibility: claude-code
 metadata:
