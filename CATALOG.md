@@ -40,7 +40,7 @@ Two commands share one loop. /autoresearch:improve makes one change at a time to
 
 ## Review & Design
 
-### [code-reviewer](https://github.com/21-BreakinCode/code-reviewer) · `v3.12.0`
+### [code-reviewer](https://github.com/21-BreakinCode/code-reviewer) · `v3.12.1`
 
 *Multi-agent PR review with a per-repo policy layer*
 

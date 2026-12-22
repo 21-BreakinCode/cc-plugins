@@ -329,7 +329,7 @@
     },
     {
       "name": "code-reviewer",
-      "version": "3.12.0",
+      "version": "3.12.1",
       "sourceUrl": "https://github.com/21-BreakinCode/code-reviewer",
       "taglineHtml": "Multi-agent PR review with a per-repo policy layer",
       "summaryHtml": "<p>Runs five reviewers in parallel on a PR: correctness, tests, security, ops, and simplicity (ponytail and /simplify rules). If the repo has a local review policy, a sixth reviewer cites the repo's own red-flags, pitfalls, and hotspots. Includes <code>refresh-policy</code>, which learns that policy from merged git and PR history. Each finding says why the change is worth making. When two reviewers suggest fixes that pull against each other, the review merges them into one order or marks the disagreement. After the report, it builds a local review page in GitHub colors, in light or dark mode. The page shows architecture diagrams before and after the PR. Then it shows each finding, with the real code and inline diffs as evidence. You answer on the page and paste the reply into the chat. Each reply makes a new page version that shows what changed and answers the questions of your last reply. When every finding has a call, the page shows the review draft as its first panel, and Claude posts it after your approval. <code>/code-reviewer:re-review</code> checks the earlier findings against new commits, and <code>/code-reviewer:clean</code> deletes the reviews of merged PRs. <code>/code-reviewer:walkthrough</code> walks you through a PR in the chat, one stop at a time, with diagrams and check questions, and ends with the impact of the PR. The review page is inspired by and built with answer-me-with-html (MIT) by QingYunA.</p>",
@@ -374,6 +374,44 @@
         }
       ],
       "changelog": [
+        {
+          "version": "3.12.1",
+          "date": "2026-12-22",
+          "changes": [
+            {
+              "type": "fix",
+              "html": "<code>/code-reviewer:refresh-policy --since</code> takes a date only, <code>YYYY-MM-DD</code>. Before, the skill also offered a commit SHA, but <code>lib/mine-pr-signals.sh</code> puts the value into a GitHub date search."
+            },
+            {
+              "type": "fix",
+              "html": "the <code>refresh-policy</code> skill writes the policy dir, the start date, and the base branch into each command as literal values. Before, it used shell variables, which do not last from one Bash call to the next."
+            },
+            {
+              "type": "fix",
+              "html": "the PR comment in the review report follows the style that the review body hook checks: only <code>## Blocker</code> and <code>## Suggestion</code>, with no text before them. What the PR does well moves to its own &quot;Done well&quot; section, and the page builder reads it there."
+            },
+            {
+              "type": "fix",
+              "html": "<code>/code-reviewer:review-pr</code> asks what the PR is about with two or three options drawn from the PR title and body. You can still type your own answer. Before, the step asked for free text only, and <code>AskUserQuestion</code> needs at least two options."
+            },
+            {
+              "type": "fix",
+              "html": "the descriptions of the orchestrator and the page builder name <code>/code-reviewer:re-review</code> as a caller too."
+            },
+            {
+              "type": "refactor",
+              "html": "the walkthrough and the answers on the review page have no fixed sentence or line limits. The prompts name the reader and the goal instead. The walkthrough still has 3 to 6 stops."
+            },
+            {
+              "type": "refactor",
+              "html": "the MIT license of the ponytail rules moves from the simplicity reviewer prompt to <code>lib/ponytail.LICENSE</code>, so a review no longer loads it."
+            },
+            {
+              "type": "docs",
+              "html": "the plugin rules give the paths of a repository that holds one plugin."
+            }
+          ]
+        },
         {
           "version": "3.12.0",
           "date": "2026-12-22",
