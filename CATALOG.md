@@ -28,11 +28,11 @@ claude plugin marketplace update 21-cc-plugins && \
 
 ## Measure & Improve
 
-### [autoresearch](https://github.com/21-BreakinCode/autoresearch) · `v3.0.1`
+### [autoresearch](https://github.com/21-BreakinCode/autoresearch) · `v3.1.0`
 
 *Eval-driven improvement, with an eval you test first*
 
-Two commands share one loop. /autoresearch:improve makes one change at a time to code, prompts, or docs. It scores each change with a shell command, blind LLM judges, or both. Only a change that raises the score stays. A local HTML dashboard shows the run. If the eval changes during the run, the loop stops. /autoresearch:improve-agent first designs the eval of an agent or skill. It walks the eval decisions, writes them down, and tests the eval with known-bad versions. Then it runs the same loop.
+Two commands share one loop. /autoresearch:improve tries small changes to code, prompts, or docs. It scores each change alone with a shell command, blind LLM judges, or both. Only a change that raises the score twice stays. If the score has no room to rise, the loop does not start. A local HTML dashboard shows the run. If the eval changes during the run, the loop stops. /autoresearch:improve-agent first designs the eval of an agent or skill. It walks the eval decisions, writes them down, and tests the eval with known-bad versions. Then it runs the same loop.
 
 **Install** · `claude plugin install autoresearch@21-cc-plugins`
 
