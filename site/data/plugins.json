@@ -5,7 +5,7 @@
     "version": "2.2.0"
   },
   "installAll": {
-    "cli": "claude plugin marketplace add 21-BreakinCode/cc-plugins && \\\n  claude plugin install autoresearch@21-cc-plugins && \\\n  claude plugin install code-reviewer@21-cc-plugins && \\\n  claude plugin install obsidian-kit@21-cc-plugins",
+    "cli": "claude plugin marketplace add 21-BreakinCode/cc-plugins && \\\n  claude plugin install autoresearch@21-cc-plugins && \\\n  claude plugin install clean-code-naming@21-cc-plugins && \\\n  claude plugin install code-reviewer@21-cc-plugins && \\\n  claude plugin install obsidian-kit@21-cc-plugins",
     "settings": {
       "extraKnownMarketplaces": {
         "21-cc-plugins": {
@@ -17,11 +17,12 @@
       },
       "enabledPlugins": {
         "autoresearch@21-cc-plugins": true,
+        "clean-code-naming@21-cc-plugins": true,
         "code-reviewer@21-cc-plugins": true,
         "obsidian-kit@21-cc-plugins": true
       }
     },
-    "update": "claude plugin marketplace update 21-cc-plugins && \\\n  claude plugin update autoresearch@21-cc-plugins && \\\n  claude plugin update code-reviewer@21-cc-plugins && \\\n  claude plugin update obsidian-kit@21-cc-plugins"
+    "update": "claude plugin marketplace update 21-cc-plugins && \\\n  claude plugin update autoresearch@21-cc-plugins && \\\n  claude plugin update clean-code-naming@21-cc-plugins && \\\n  claude plugin update code-reviewer@21-cc-plugins && \\\n  claude plugin update obsidian-kit@21-cc-plugins"
   },
   "categories": [
     {
@@ -40,6 +41,7 @@
       "id": "review",
       "label": "Review & Design",
       "plugins": [
+        "clean-code-naming",
         "code-reviewer"
       ]
     },
@@ -376,6 +378,54 @@
         "en": "__META_TITLE__: 'autoresearch: improve code, prompts, or docs one measured change at a time'\n__META_DESC__: 'A Claude Code plugin. It scores each small change alone, with a command or blind judges, and keeps it only when the score goes up twice. For an agent or skill, it designs and tests the eval first.'\n__EYEBROW__: '$ /autoresearch:improve <goal>'\n__HOOK__: 'Your agent changed it. Did it get better?'\n__HOOK_BODY__: 'Most edits by an agent are never measured. autoresearch scores each change alone, and keeps it only when the score goes up twice.'\n\n__FAILURES_TITLE__: 'Four ways an improvement goes wrong'\n__FAILURES_INTRO__: 'Each failure has one part of autoresearch built against it.'\n__FAILURES__:\n  - __NAME__: 'It changes many things at once'\n    __SEE__: 'A big edit lands, and nobody knows which part helped and which part hurt.'\n    __FIX__: 'One idea in each candidate. Each candidate starts from the last kept version and gets its own score.'\n  - __NAME__: 'It grades its own work'\n    __SEE__: 'The agent that wrote the change also says that the change is better.'\n    __FIX__: 'A shell command scores the change, or blind judges compare it with the last kept version and do not know which one is new.'\n  - __NAME__: 'It keeps a change that made things worse'\n    __SEE__: 'A regression hides inside a run of good edits.'\n    __FIX__: 'A winning change runs a second time next to the last kept version. If the gain does not repeat, the change is discarded.'\n  - __NAME__: 'It trusts a broken eval'\n    __SEE__: 'The eval scores an empty file as better, and every kept edit moves toward it.'\n    __FIX__: '/autoresearch:improve-agent tests the eval with known-bad versions before the loop starts. If the eval changes during the run, the loop stops.'\n__RESEARCH_LINKS__:\n  - __NAME__: 'karpathy/autoresearch'\n    __URL__: 'https://github.com/karpathy/autoresearch'\n  - __NAME__: 'My series on testing agents: How I Test My AI Agents Before Real Work'\n    __URL__: 'https://21-breakincode.com/en/writing/how-i-test-my-ai-agents-before-real-work-and-what-it-misses/'\n\n__BETS_TITLE__: 'What it bets on'\n__BETS_INTRO__: 'Each part exists because a model alone does not do this well. If models get better at it, the part can go.'\n__BETS__:\n  - __TITLE__: 'A score beats an opinion'\n    __BODY__: 'A number from a command, or a blind comparison, is harder to fool than the agent that made the edit.'\n  - __TITLE__: 'Small steps add up'\n    __BODY__: 'Many small kept edits move further than one large edit that nobody can check.'\n  - __TITLE__: 'Test the exam first'\n    __BODY__: 'An eval that scores a known-bad version as good is broken. Known answers find that before the loop trusts the score.'\n\n__MODEL_TITLE__: 'Who does what'\n__MODEL__:\n  - __TITLE__: 'You set the goal and the score'\n    __BODY__: 'You name the files, the score, and when to stop. The loop does not start without a way to measure.'\n    __FOCAL__: true\n  - __TITLE__: 'The experimenter edits'\n    __BODY__: 'An agent proposes one change. A script evaluates it, and keeps or discards it.'\n  - __TITLE__: 'The judges compare'\n    __BODY__: 'For a criteria score, judge agents compare the new version with the last kept one. They do not know which version is new.'\n  - __TITLE__: 'The dashboard shows the run'\n    __BODY__: 'A local HTML page opens in your browser and reloads while the loop runs. It shows the best score, each iteration, and why the loop stopped.'\n\n__PIPELINE_TITLE__: 'One round, four steps'\n__STEPS__:\n  - __NAME__: 'Edit'\n    __BODY__: 'The experimenter proposes one change to the target files.'\n  - __NAME__: 'Eval'\n    __BODY__: 'A shell command, blind judges, or both score the change.'\n  - __NAME__: 'Keep or discard'\n    __BODY__: 'A winning change runs again. If it wins twice, it stays. Every other change is undone.'\n  - __NAME__: 'Log'\n    __BODY__: 'The result goes into experiments.json, and the dashboard updates.'\n__LOOPS__:\n  - 'The loop repeats until your stop condition is true: a score threshold, a number of changes, no gain for a set number of tries, or no room left to gain.'\n  - 'If the loop stops early, the dashboard says so, and the chat has the reason.'\n\n__COMMANDS_TITLE__: 'Commands'\n__COMMANDS_INTRO__: 'Run the loop on anything you can score. For an agent or skill, design and test the eval first.'\n__COMMAND_GROUPS__:\n  - __ICON__: 'refresh-cw'\n    __NAME__: 'Improve'\n    __NOTE__: 'The edit, eval, keep or discard loop.'\n    __VERBS__:\n      - __USAGE__: '/autoresearch:improve <goal>'\n        __BODY__: 'Set up the experiment, then run the loop with a live dashboard.'\n  - __ICON__: 'gauge'\n    __NAME__: 'Improve an agent'\n    __NOTE__: 'Design the eval, test it, then run the loop.'\n    __VERBS__:\n      - __USAGE__: '/autoresearch:improve-agent <goal>'\n        __BODY__: 'Walk the eval decisions, test the eval with known answers, then run the improve loop.'\n\n__NEEDS_TITLE__: 'What it needs'\n__NEEDS__:\n  - 'Claude Code'\n  - 'git'\n  - 'jq'\n  - 'Python 3'\n",
         "zh-TW": "__META_TITLE__: 'autoresearch：一次改一處，每次都量分數'\n__META_DESC__: 'Claude Code 外掛。它為每個小修改單獨打分數，用指令或盲評審，分數兩次都變高才保留。遇到 agent 或 skill，它會先設計並測試評測。'\n__EYEBROW__: '$ /autoresearch:improve <目標>'\n__HOOK__: 'Agent 改了它。它真的變好了嗎？'\n__HOOK_BODY__: 'Agent 做的修改大多沒有被量過。autoresearch 為每個修改單獨打分數，分數兩次都變高才保留。'\n\n__FAILURES_TITLE__: '改進會出錯的四種方式'\n__FAILURES_INTRO__: '每一種失敗，autoresearch 都有一個部分專門擋住它。'\n__FAILURES__:\n  - __NAME__: '一次改太多'\n    __SEE__: '一個大修改進來，沒人知道哪部分有幫助、哪部分有害。'\n    __FIX__: '每個候選只放一個想法。每個候選都從上一個保留版本開始，並有自己的分數。'\n  - __NAME__: '自己改自己評'\n    __SEE__: '寫修改的 agent，也說這個修改比較好。'\n    __FIX__: '由 shell 指令打分數，或由盲評審比較新版與上一個保留版本。評審不知道哪一版是新的。'\n  - __NAME__: '留下變差的修改'\n    __SEE__: '一個退步藏在一串好修改裡。'\n    __FIX__: '贏的修改會和上一個保留版本一起再跑一次。如果進步沒有重現，就捨棄這個修改。'\n  - __NAME__: '相信壞掉的評測'\n    __SEE__: '評測把空檔案評得比較好，每個保留的修改都往那裡走。'\n    __FIX__: '/autoresearch:improve-agent 在循環開始前，先用已知的壞版本測試評測。如果評測在執行中被改動，循環會停止。'\n__RESEARCH_LINKS__:\n  - __NAME__: 'karpathy/autoresearch'\n    __URL__: 'https://github.com/karpathy/autoresearch'\n  - __NAME__: '我測 agent 的系列：我怎麼事前測 AI agent'\n    __URL__: 'https://21-breakincode.com/zh-TW/writing/how-i-test-my-ai-agents-before-real-work-and-what-it-misses/'\n\n__BETS_TITLE__: '它押注的事'\n__BETS_INTRO__: '每個部分存在，是因為模型自己做不好這件事。如果模型變強了，這個部分就可以拿掉。'\n__BETS__:\n  - __TITLE__: '分數勝過意見'\n    __BODY__: '指令給的數字或盲比較，比做修改的 agent 更難被騙。'\n  - __TITLE__: '小步會累積'\n    __BODY__: '很多個被保留的小修改，走得比一個沒人能檢查的大修改更遠。'\n  - __TITLE__: '先測考卷'\n    __BODY__: '把已知的壞版本評成好的評測，就是壞掉的評測。已知答案會在循環相信分數之前找出這個問題。'\n\n__MODEL_TITLE__: '誰做什麼'\n__MODEL__:\n  - __TITLE__: '你決定目標與分數'\n    __BODY__: '你指定檔案、分數與停止條件。沒有量法，循環就不會開始。'\n    __FOCAL__: true\n  - __TITLE__: '實驗者負責修改'\n    __BODY__: '一個 agent 提出一個修改。腳本負責評測，再保留或捨棄。'\n  - __TITLE__: '評審負責比較'\n    __BODY__: '用準則打分數時，評審 agent 比較新版與上一個保留版本，且不知道哪一版是新的。'\n  - __TITLE__: '儀表板呈現過程'\n    __BODY__: '一個本機 HTML 頁面在瀏覽器中開啟，循環進行時會自動重新載入。它顯示最佳分數、每一輪，以及循環停止的原因。'\n\n__PIPELINE_TITLE__: '一輪四步'\n__STEPS__:\n  - __NAME__: '修改'\n    __BODY__: '實驗者對目標檔案提出一個修改。'\n  - __NAME__: '評測'\n    __BODY__: 'Shell 指令、盲評審或兩者為修改打分數。'\n  - __NAME__: '保留或捨棄'\n    __BODY__: '贏的修改再跑一次。兩次都贏才留下，其他修改都還原。'\n  - __NAME__: '記錄'\n    __BODY__: '結果寫進 experiments.json，儀表板跟著更新。'\n__LOOPS__:\n  - '循環一直重複，直到你的停止條件成立：分數門檻、修改數量、連續幾次沒有進步，或已經沒有進步空間。'\n  - '如果循環提早停止，儀表板會標出來，原因寫在對話中。'\n\n__COMMANDS_TITLE__: '指令'\n__COMMANDS_INTRO__: '對任何能打分數的東西執行循環。遇到 agent 或 skill，先設計並測試評測。'\n__COMMAND_GROUPS__:\n  - __ICON__: 'refresh-cw'\n    __NAME__: '改進'\n    __NOTE__: '修改、評測、保留或捨棄的循環。'\n    __VERBS__:\n      - __USAGE__: '/autoresearch:improve <目標>'\n        __BODY__: '設定實驗，再用即時儀表板執行循環。'\n  - __ICON__: 'gauge'\n    __NAME__: '改進 agent'\n    __NOTE__: '設計評測、測試它，再執行循環。'\n    __VERBS__:\n      - __USAGE__: '/autoresearch:improve-agent <目標>'\n        __BODY__: '逐一走過評測的決定，用已知答案測試評測，再執行改進循環。'\n\n__NEEDS_TITLE__: '需要的東西'\n__NEEDS__:\n  - 'Claude Code'\n  - 'git'\n  - 'jq'\n  - 'Python 3'\n"
       }
+    },
+    {
+      "name": "clean-code-naming",
+      "version": "0.1.0",
+      "sourceUrl": "https://github.com/21-BreakinCode/clean-code-naming",
+      "taglineHtml": "Flags badly named functions and variables that a change adds",
+      "summaryHtml": "<p>Checks the names that a change adds, at the end of a Claude Code turn, at git commit, and from <code>/clean-code-naming:check-naming</code>. A function starts with a verb. A variable is not vague, such as <code>tmp</code>, and does not end in a counter, such as <code>plan2</code>. A commit stops until each bad name is renamed or added to <code>.check-naming-allow</code>. Tree-sitter finds the names in Python, JavaScript, TypeScript, shell and Go, and a word list checks them, so no model judges a name. A clean change prints nothing. The check is off until you type <code>/clean-code-naming:check-naming on</code> in a repository. It needs uv.</p>",
+      "zhTW": {
+        "taglineHtml": "標出變更中新增的不良函式與變數名稱",
+        "summaryHtml": "<p>外掛檢查變更中新增的名稱。檢查的時機有三個：Claude Code 回合結束時、git commit 時，以及執行 <code>/clean-code-naming:check-naming</code> 時。函式名稱要以動詞開頭。變數名稱不可含糊，例如 <code>tmp</code>，也不可用編號結尾，例如 <code>plan2</code>。每個不良名稱都要改名，或加入 <code>.check-naming-allow</code>，commit 才會通過。Tree-sitter 找出 Python、JavaScript、TypeScript、shell 與 Go 的名稱，再用單字表檢查，所以不用模型判斷名稱。名稱都沒問題時，外掛不輸出任何內容。檢查預設關閉，在 repo 中輸入 <code>/clean-code-naming:check-naming on</code> 才會開啟。外掛需要 uv。</p>"
+      },
+      "category": "review",
+      "install": "claude plugin install clean-code-naming@21-cc-plugins",
+      "update": "claude plugin marketplace update 21-cc-plugins && claude plugin update clean-code-naming@21-cc-plugins",
+      "oneLiner": "Flags badly named functions and variables that a change adds, at the end of a turn and at git commit. No model judges a name, and a clean change prints nothing.",
+      "commands": [],
+      "skills": [
+        {
+          "name": "check-naming",
+          "descriptionHtml": "Check the names that the current change adds, or switch the automatic check on or off for this repository."
+        }
+      ],
+      "dependsOn": [],
+      "config": [],
+      "changelog": [
+        {
+          "version": "0.1.0",
+          "date": "2026-12-23",
+          "changes": [
+            {
+              "type": "feat",
+              "html": "<code>check-naming</code> flags the badly named functions and variables that a change adds, in Python, JavaScript, TypeScript, shell and Go."
+            },
+            {
+              "type": "feat",
+              "html": "a git hook stops a commit until each bad name is renamed or allow-listed."
+            },
+            {
+              "type": "feat",
+              "html": "a Claude Code hook gives one note per bad name at the end of a turn."
+            },
+            {
+              "type": "feat",
+              "html": "<code>/clean-code-naming:check-naming</code> runs the check by hand, and switches it on or off for a repository."
+            }
+          ]
+        }
+      ]
     },
     {
       "name": "code-reviewer",

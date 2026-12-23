@@ -54,6 +54,7 @@ auto-update for the marketplace in the `/plugin` → **Marketplaces** tab.
 | Plugin | Repository |
 | --- | --- |
 | autoresearch | [21-BreakinCode/autoresearch](https://github.com/21-BreakinCode/autoresearch) |
+| clean-code-naming | [21-BreakinCode/clean-code-naming](https://github.com/21-BreakinCode/clean-code-naming) |
 | code-reviewer | [21-BreakinCode/code-reviewer](https://github.com/21-BreakinCode/code-reviewer) |
 | obsidian-kit | [21-BreakinCode/obsidian-kit](https://github.com/21-BreakinCode/obsidian-kit) |
 | wstack | private, invite only |

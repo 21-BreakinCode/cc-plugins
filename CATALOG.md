@@ -3,13 +3,14 @@
 > Auto-generated from `.claude-plugin/marketplace.json` + each plugin's `catalog/content.json`.
 > Do not edit by hand — run `./scripts/cicd.sh GEN`.
 >
-> **21-cc-plugins** v2.2.0 · 4 plugins · [`21-BreakinCode/cc-plugins`](https://github.com/21-BreakinCode/cc-plugins)
+> **21-cc-plugins** v2.2.0 · 5 plugins · [`21-BreakinCode/cc-plugins`](https://github.com/21-BreakinCode/cc-plugins)
 
 ## Install everything
 
 ```bash
 claude plugin marketplace add 21-BreakinCode/cc-plugins && \
   claude plugin install autoresearch@21-cc-plugins && \
+  claude plugin install clean-code-naming@21-cc-plugins && \
   claude plugin install code-reviewer@21-cc-plugins && \
   claude plugin install obsidian-kit@21-cc-plugins
 ```
@@ -22,6 +23,7 @@ update each installed plugin:
 ```bash
 claude plugin marketplace update 21-cc-plugins && \
   claude plugin update autoresearch@21-cc-plugins && \
+  claude plugin update clean-code-naming@21-cc-plugins && \
   claude plugin update code-reviewer@21-cc-plugins && \
   claude plugin update obsidian-kit@21-cc-plugins
 ```
@@ -39,6 +41,16 @@ Two commands share one loop. /autoresearch:improve tries small changes to code, 
 **Commands** · `/autoresearch:improve` · `/autoresearch:improve-agent`
 
 ## Review & Design
+
+### [clean-code-naming](https://github.com/21-BreakinCode/clean-code-naming) · `v0.1.0`
+
+*Flags badly named functions and variables that a change adds*
+
+Checks the names that a change adds, at the end of a Claude Code turn, at git commit, and from `/clean-code-naming:check-naming`. A function starts with a verb. A variable is not vague, such as `tmp`, and does not end in a counter, such as `plan2`. A commit stops until each bad name is renamed or added to `.check-naming-allow`. Tree-sitter finds the names in Python, JavaScript, TypeScript, shell and Go, and a word list checks them, so no model judges a name. A clean change prints nothing. The check is off until you type `/clean-code-naming:check-naming on` in a repository. It needs uv.
+
+**Install** · `claude plugin install clean-code-naming@21-cc-plugins`
+
+**Skills** · `check-naming`
 
 ### [code-reviewer](https://github.com/21-BreakinCode/code-reviewer) · `v3.13.0`
 

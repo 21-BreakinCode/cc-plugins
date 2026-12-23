@@ -20,6 +20,15 @@
       "strict": true
     },
     {
+      "name": "clean-code-naming",
+      "source": {
+        "source": "github",
+        "repo": "21-BreakinCode/clean-code-naming"
+      },
+      "description": "Flags badly named functions and variables that a change adds, at the end of a turn and at git commit. No model judges a name, and a clean change prints nothing.",
+      "strict": true
+    },
+    {
       "name": "code-reviewer",
       "source": {
         "source": "github",
