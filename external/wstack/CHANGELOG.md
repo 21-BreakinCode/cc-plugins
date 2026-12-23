@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.63.1 - 2026-12-23
+
+Two old bugs that the work on 0.63.0 found.
+
+- **fix:** The guard reads the whole command when a script next to a heredoc can be the heredoc file under another name: `bash "$f"`, `bash *.txt`, another letter case, or a copy such as `cat n.txt > m.sh; bash m.sh`. Before, a guarded step in such a file ran with no question. A plain script that only reads the heredoc file still passes.
+- **fix:** `archive-tasks.py` waits for the current file move before it acts on SIGTERM or SIGINT. Before, a stop between the move and the answer of Obsidian left that file in the archive. With a hung Obsidian, the stop can take about a minute.
+
 ## 0.63.0 - 2026-12-23
 
 A rule that the agent had to remember becomes code that runs.
