@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.63.0 - 2026-12-23
+
+A rule that the agent had to remember becomes code that runs.
+
+- **feat:** Each retro proposal has two new lines. `Seen before` names the earlier retro that found the same problem, and `Enforce by` is `delete`, `code`, `check`, or `text`. `retro-check.py` refuses `text` for a problem that came back, except in the reviewer examples.
+- **feat:** `project-checks.sh` runs the private checks of one project from `checks/<stage>/` in its contract folder in the vault, before Execute, in Verify, and before Deliver. A retro proposal with the target `checks` adds one. The repository of the team stays clean, and a contract task does not archive the folder.
+- **feat:** `task-state.py run-checks` runs each check whose text starts with one command and whose pass rule is `exit 0`. It saves the evidence, looks for skipped cases, and records the result. The checks that need a reader print as `manual`.
+- **feat:** `task-state.py step` writes the run-log line, the tick of the task item, and the handoff in one call.
+- **feat:** `guided-review` is a part that `trial_off` can turn off, so a trial can show if the guided code review in the Inbox earns its cost.
+- **change:** In answer llm, the ship stop builds no page when the pick is Deliver, because Deliver builds the page again before the user reads it.
+- **fix:** The guard no longer refuses a dated log line or a read of a mode file. In a replay of 228 commands from 13 days of transcripts, 10 of 170 flags went away and no new flag came. The refusal for a missing risk judgment now names the step, and names `python3 -I -` when that is the fix.
+
 ## 0.62.0 - 2026-12-22
 
 Changes from a prompt audit of the skills, agents, templates, and evals.
