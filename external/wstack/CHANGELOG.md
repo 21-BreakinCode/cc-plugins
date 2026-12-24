@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.64.0 - 2026-12-24
+
+A spec that a reader without the code can judge, and a report that replays each check.
+
+- **feat:** A code or ops spec explains the change in plain words. `## Goal` holds a picture, one goal sentence, `### Context`, and a `### Terms` table. `## Scope` holds `### AS-IS, TO-BE and AC`, a table with one row for each change: how the system behaves today, how it behaves after the change, and how we know that it works. `### Nice to have` holds the rows that are not in the task. Names of files and functions appear only in `### Implementation note` under `## Task to do`. The nine headings stay as they are.
+- **feat:** `task-state.py spec-shape` refuses a code or ops spec without one of these parts, and it names the part and the fix. Confirmation runs it after the spec is written. A thinking, blog, video, or contract spec passes as before.
+- **change:** The undo rating lines of a code or ops spec stand under the path list of `### Implementation note`, and `spec-shape` refuses them in `## Goal` and `## Scope`. Before, they stood at the end of `## Scope` and could name files there. An `unknown` rating gets one plain reason line. Every other spec keeps the lines at the end of `## Scope`.
+- **feat:** The verification plan opens with `### Behavior proof`: one row for each AC, with the real thing, the proof that the reader gets, and the check. A stand-in such as "the file exists" is a proxy and no proof. The rules name the direct proof for each kind of change, for example "run the real command" for a script and "read the value back" for a stored value. The approval lock covers this part.
+- **feat:** The plan review has a fourth kind of weak check, `proxy`: the check looks at a stand-in and not at the real thing. The user sees it before the approval, as for the other weak checks.
+- **feat:** wStack records each scripted check with `scripts/record-run.py`, with no install. Next to the text log, the check leaves a recorded run: a `.cast` file with the time of each piece of output, the command, the commit, and the exit code. The recorder writes the exit code as a marker line that output text cannot fake, and a title with the commit, also for a run that an agent records by hand. A background program that keeps printing does not hold the recorder. The file has the asciinema format (asciicast v2). The text log holds the same bytes as before.
+- **feat:** The report shows one replay block for each recorded run under Evidence: the command, the commit, the exit result, and the whole output. Play replays the output with its real timing, and a wait of more than 1 second plays as 1 second. `build-task-page.sh` has the new optional flag `--evidence-dir <dir>`. Before, the report showed only the name of each evidence file.
+- **feat:** A table with the line `{table stack}` under it shows each row as a card on a phone, at a page width of 640 px or less, with the column name above each cell. The report adds the line under each AS-IS / TO-BE / AC table of a spec by itself. Before, such a table had 2 to 3 words in a line on a phone.
+- **change:** The words "terminal recording" in a verification plan no longer ask for VHS. wStack records a plain command with its own recorder. A plan that names an interactive terminal session, `vhs`, or a `.tape` file still asks for VHS.
+- **fix:** `find-test-skips.sh` does not read the lines between `--- quoted text: <name>` and `--- end of quoted text` in a test output. A test prints a text there that it did not write, such as the reply of a model. Before, the word "Skipped" in a spec that a live run wrote failed its check. A block with no end line exits 2 and names the fix.
+- **docs:** `docs/spec.md` and `docs/why-and-how.md` describe the new spec parts, Behavior proof, the `proxy` kind, the recorded run, and the replay block.
+
 ## 0.63.3 - 2026-12-24
 
 - **fix:** The band keeps the task of a session after its delivery. It shows `task: <task_id> (delivered)`, and a press opens the report. Before, it showed `task: none`, so the report had no way in from the band. `wstack-mode.sh status` prints the task on a new `delivered_task:` line. The `task:` line still names only an open task, so the guard and the hooks act as before.
