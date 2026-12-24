@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.63.3 - 2026-12-24
+
+- **fix:** The band keeps the task of a session after its delivery. It shows `task: <task_id> (delivered)`, and a press opens the report. Before, it showed `task: none`, so the report had no way in from the band. `wstack-mode.sh status` prints the task on a new `delivered_task:` line. The `task:` line still names only an open task, so the guard and the hooks act as before.
+
 ## 0.63.2 - 2026-12-24
 
 The report of a task stays the template page.
