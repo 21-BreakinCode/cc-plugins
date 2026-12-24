@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.66.0 - 2026-12-25
+
+The report tabs work in the Inbox on the phone, and each task names its Herdr tab.
+
+- **fix:** A tap on a report tab or on a stage link shows its part inside the Plannotator Inbox viewer (issue 69). The viewer cancels the click and writes the address itself, with no real jump, so the part on the screen stayed. The nav script of the report now makes the jump with `location.replace`. Before, it set `location.hash` to the value the address already had, which a browser ignores. Build the report of an open task again to get the fix: `/wstack:report update`.
+- **fix:** An ask sends a copy of the report, `sent/task.html` in the folder of the page, and no later build changes the copy. Before, the Inbox showed the notice "Showing the sent version" some seconds after each ask, because the Stop hook builds the report again.
+- **feat:** A task session in Herdr names its tab after the task: a short name of at most 4 words and 24 characters that Haiku writes one time, kept as `short_name` in `spec.md`. The sidebar entry of a space with one tab shows `<repo> · <short name>`, and a space with more tabs keeps its name. The new `scripts/task-tab-name.sh` does it, and `session-id-add.sh` runs it for the session that runs now. The first session of a task can take some seconds more. When Haiku fails, the words of the task id are the name. A session outside Herdr sees no change.
+- **fix:** A write of `short_name` does not change the version tag of the spec, so the name step drops no approval.
+- **docs:** `docs/decisions.md` records the viewer trial (S-viewer-jump), the sent copy (D-SENT-COPY), and the tab names (D-TAB-NAME). `docs/spec.md`, `docs/why-and-how.md`, and `README.md` describe the names.
+
 ## 0.65.0 - 2026-12-24
 
 A web page of the local stack is tested through the user's own browser, and the recorder proves the calls of the page.

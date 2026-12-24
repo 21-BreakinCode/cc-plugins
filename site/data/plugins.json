@@ -1518,7 +1518,7 @@
     },
     {
       "name": "wstack",
-      "version": "0.65.0",
+      "version": "0.66.0",
       "sourceUrl": "https://github.com/21-BreakinCode/wStack",
       "taglineHtml": "A task workflow: confirm the spec, execute, verify with evidence, deliver",
       "summaryHtml": "<p>wStack runs each task as one pipeline in the Claude session where you start it. A code task gets its own git worktree. One report holds the spec, the evidence, the guided diff, and the review. It keeps task notes in your Obsidian vault and posts evidence on the pull request. Handover commands pass work between sessions. Service contracts record how each service works, and a drift check finds contracts that no longer match the code. A risk map in each contract marks the files that are hard to undo. With the answer set to llm, wStack approves only a spec that is easy to undo. If remote_update is also guarded, each step that others see waits in the morning queue.</p>",
@@ -1586,6 +1586,32 @@
         }
       ],
       "changelog": [
+        {
+          "version": "0.66.0",
+          "date": "2026-12-25",
+          "changes": [
+            {
+              "type": "fix",
+              "html": "A tap on a report tab or on a stage link shows its part inside the Plannotator Inbox viewer (issue 69). The viewer cancels the click and writes the address itself, with no real jump, so the part on the screen stayed. The nav script of the report now makes the jump with <code>location.replace</code>. Before, it set <code>location.hash</code> to the value the address already had, which a browser ignores. Build the report of an open task again to get the fix: <code>/wstack:report update</code>."
+            },
+            {
+              "type": "fix",
+              "html": "An ask sends a copy of the report, <code>sent/task.html</code> in the folder of the page, and no later build changes the copy. Before, the Inbox showed the notice &quot;Showing the sent version&quot; some seconds after each ask, because the Stop hook builds the report again."
+            },
+            {
+              "type": "feat",
+              "html": "A task session in Herdr names its tab after the task: a short name of at most 4 words and 24 characters that Haiku writes one time, kept as <code>short_name</code> in <code>spec.md</code>. The sidebar entry of a space with one tab shows <code>&lt;repo&gt; · &lt;short name&gt;</code>, and a space with more tabs keeps its name. The new <code>scripts/task-tab-name.sh</code> does it, and <code>session-id-add.sh</code> runs it for the session that runs now. The first session of a task can take some seconds more. When Haiku fails, the words of the task id are the name. A session outside Herdr sees no change."
+            },
+            {
+              "type": "fix",
+              "html": "A write of <code>short_name</code> does not change the version tag of the spec, so the name step drops no approval."
+            },
+            {
+              "type": "docs",
+              "html": "<code>docs/decisions.md</code> records the viewer trial (S-viewer-jump), the sent copy (D-SENT-COPY), and the tab names (D-TAB-NAME). <code>docs/spec.md</code>, <code>docs/why-and-how.md</code>, and <code>README.md</code> describe the names."
+            }
+          ]
+        },
         {
           "version": "0.65.0",
           "date": "2026-12-24",
