@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.65.0 - 2026-12-24
+
+A web page of the local stack is tested through the user's own browser, and the recorder proves the calls of the page.
+
+- **feat:** `scripts/stack-web.sh <stack id> <verb>` tests a web page of an app in a local stack that is up. The page runs in ego-browser, the user's own browser, and reaches the app through the recorder. The verb `flow --app <app> --name <flow>` runs the script `web/<flow>.mjs` of the app's slice, then compares the calls of the browser with `web/<flow>.expect`, one `<METHOD> <path> <status>` line for each call. It exits 1 on a missing call and lists the calls that it saw. The verbs `url`, `calls`, and `check` serve a session that the agent drives by hand.
+- **feat:** The command never logs in, and it writes no cookie and no password to any file. A browser call with status 401 or 403, or a call to a path of `web/login-paths` in the slice, means that the login is lost. The verb then exits 3, names the address, and tells the agent to ask the user to log in.
+- **feat:** The recorder has one entry `browser-><app>` for each app with a web port, published on `127.0.0.1`. The new entries come after the old ones, so no old listener port moves. A stack from an older wStack needs one new build, and the command says so.
+- **feat:** `/wstack:stack web <url | flow | calls | check>` is the new verb of the stack skill. `skills/stack/references/web.md` holds the steps and the login rule, the slice guide describes the folder `web/`, and the `capture-evidence` skill points to the command for a web feature of a stacked service.
+- **feat:** Each verb of the command prints examples with `--help`. A missing flag stops at once with exit 2 and prints a call that works, so an agent never waits on a prompt.
+
 ## 0.64.0 - 2026-12-24
 
 A spec that a reader without the code can judge, and a report that replays each check.
