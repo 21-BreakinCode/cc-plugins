@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.67.0 - 2026-12-25
+
+A task that ends stops its programs and deletes its leftover pictures and videos, and four parts of old solutions are gone.
+
+- **feat:** The cleanup step. Step 9 of "Finish" in the `deliver-task` skill stops the programs that the session started for the task (background shells, test runs, dev servers, `playwright-cli` sessions), with the trace rule of the pause step. Then it runs the new `scripts/task-cleanup.sh <task folder>`. The step that left the worktree is now step 10.
+- **feat:** `task-cleanup.sh` deletes the evidence files that no later stage reads. For an `in-review` task: `gh/`, the pull request copies, and each picture or video in `raw/` that `review.md` does not name. For a `delivered` task: also the pictures and videos at the top level and in `raw/`. Text logs, recorded runs, `page/`, `stack/`, and the report always stay. A delivered task with `local commits` only keeps its pictures, because it can still open a pull request. Any other status exits 1 and deletes nothing.
+- **feat:** The audit runs `task-cleanup.sh` at each of its two closes, after it sets `delivered`. It stops no program there, because that session did not start them.
+- **breaking:** The old drawing path is gone. `build-task-page.sh` no longer draws the `diagram.excalidraw` of a task from before 0.59.0, and a scene file in a task folder changes nothing. Every such file was in a closed, archived task. `scripts/render-excalidraw.sh` stays for the diagrams of the README.
+- **breaking:** The old answer file names are gone. The report and the skills read only `away-decisions.md`, not `night-decisions.md` (before 0.29.0) or `sleep-decisions.md` (before 0.27.0). Every such file was in a closed, archived task.
+- **breaking:** The compress choice `--target r2` of `compress-media.sh` is now `--target local`, because nothing goes to R2. The old name exits 2 with the usage line.
+- **change:** The pane rule of the old terminal tool left the Execute text. The cleanup step stops what a task leaves running.
+- **change:** `tests/test_stale_parts.sh` fails when shipped text names one of the deleted parts again.
+
 ## 0.66.0 - 2026-12-25
 
 The report tabs work in the Inbox on the phone, and each task names its Herdr tab.
