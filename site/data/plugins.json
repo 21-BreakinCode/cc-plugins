@@ -381,28 +381,50 @@
     },
     {
       "name": "clean-code-naming",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "sourceUrl": "https://github.com/21-BreakinCode/clean-code-naming",
       "taglineHtml": "Flags badly named functions and variables that a change adds",
-      "summaryHtml": "<p>Checks the names that a change adds, at the end of a Claude Code turn, at git commit, and from <code>/clean-code-naming:check-naming</code>. A function starts with a verb. A variable is not vague, such as <code>tmp</code>, and does not end in a counter, such as <code>plan2</code>. A commit stops until each bad name is renamed or added to <code>.check-naming-allow</code>. Tree-sitter finds the names in Python, JavaScript, TypeScript, shell and Go, and a word list checks them, so no model judges a name. A clean change prints nothing. The check is off until you type <code>/clean-code-naming:check-naming on</code> in a repository. It needs uv.</p>",
+      "summaryHtml": "<p>Finds badly named functions and variables that a change adds, right after the install, with no setup in a repository. At the end of each Claude Code turn, Claude gets one note per bad name. A function starts with a verb. A variable is not vague, such as <code>tmp</code>, and does not end in a counter, such as <code>plan2</code>. Tree-sitter finds the names in Python, JavaScript, TypeScript, shell and Go, and a word list checks them, so no model judges a name. A clean change prints nothing. To silence one repository, type <code>/clean-code-naming:check-naming off</code> in it. To also stop a commit until each bad name is renamed or added to <code>.check-naming-allow</code>, type <code>/clean-code-naming:check-naming on</code>. It needs uv.</p>",
       "zhTW": {
         "taglineHtml": "標出變更中新增的不良函式與變數名稱",
-        "summaryHtml": "<p>外掛檢查變更中新增的名稱。檢查的時機有三個：Claude Code 回合結束時、git commit 時，以及執行 <code>/clean-code-naming:check-naming</code> 時。函式名稱要以動詞開頭。變數名稱不可含糊，例如 <code>tmp</code>，也不可用編號結尾，例如 <code>plan2</code>。每個不良名稱都要改名，或加入 <code>.check-naming-allow</code>，commit 才會通過。Tree-sitter 找出 Python、JavaScript、TypeScript、shell 與 Go 的名稱，再用單字表檢查，所以不用模型判斷名稱。名稱都沒問題時，外掛不輸出任何內容。檢查預設關閉，在 repo 中輸入 <code>/clean-code-naming:check-naming on</code> 才會開啟。外掛需要 uv。</p>"
+        "summaryHtml": "<p>外掛找出變更中新增的不良函式與變數名稱。安裝後立即生效，不必在 repo 中設定。每次 Claude Code 回合結束時，Claude 會收到通知，每個不良名稱只通知一次。函式名稱要以動詞開頭。變數名稱不可含糊，例如 <code>tmp</code>，也不可用編號結尾，例如 <code>plan2</code>。Tree-sitter 找出 Python、JavaScript、TypeScript、shell 與 Go 的名稱，再用單字表檢查，所以不用模型判斷名稱。名稱都沒問題時，外掛不輸出任何內容。若要關閉某個 repo 的檢查，在其中輸入 <code>/clean-code-naming:check-naming off</code>。若也要擋下 commit，輸入 <code>/clean-code-naming:check-naming on</code>，每個不良名稱都要改名，或加入 <code>.check-naming-allow</code>，commit 才會通過。外掛需要 uv。</p>"
       },
       "category": "review",
       "install": "claude plugin install clean-code-naming@21-cc-plugins",
       "update": "claude plugin marketplace update 21-cc-plugins && claude plugin update clean-code-naming@21-cc-plugins",
-      "oneLiner": "Flags badly named functions and variables that a change adds, at the end of a turn and at git commit. No model judges a name, and a clean change prints nothing.",
+      "oneLiner": "Flags badly named functions and variables that a change adds, at the end of a turn in every git repository, and at git commit where you ask for it. No model judges a name, and a clean change prints nothing.",
       "commands": [],
       "skills": [
         {
           "name": "check-naming",
-          "descriptionHtml": "Check the names that the current change adds, or switch the automatic check on or off for this repository."
+          "descriptionHtml": "Check the names that the current change adds, silence the end-of-turn check in this repository (off), or also check each git commit here (o…"
         }
       ],
       "dependsOn": [],
       "config": [],
       "changelog": [
+        {
+          "version": "0.2.0",
+          "date": "2026-12-24",
+          "changes": [
+            {
+              "type": "feat",
+              "html": "the end-of-turn check works in every git repository right after the install, with no command to type."
+            },
+            {
+              "type": "feat",
+              "html": "<code>off</code> silences the end-of-turn check in one repository and its linked worktrees."
+            },
+            {
+              "type": "feat",
+              "html": "a warning at the start of a session tells you when uv is missing."
+            },
+            {
+              "type": "change",
+              "html": "<code>on</code> is now needed only to stop commits. If you typed <code>off</code> before this version, type it again, because the old version did not save it."
+            }
+          ]
+        },
         {
           "version": "0.1.0",
           "date": "2026-12-23",

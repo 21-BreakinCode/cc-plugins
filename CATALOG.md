@@ -42,11 +42,11 @@ Two commands share one loop. /autoresearch:improve tries small changes to code, 
 
 ## Review & Design
 
-### [clean-code-naming](https://github.com/21-BreakinCode/clean-code-naming) · `v0.1.0`
+### [clean-code-naming](https://github.com/21-BreakinCode/clean-code-naming) · `v0.2.0`
 
 *Flags badly named functions and variables that a change adds*
 
-Checks the names that a change adds, at the end of a Claude Code turn, at git commit, and from `/clean-code-naming:check-naming`. A function starts with a verb. A variable is not vague, such as `tmp`, and does not end in a counter, such as `plan2`. A commit stops until each bad name is renamed or added to `.check-naming-allow`. Tree-sitter finds the names in Python, JavaScript, TypeScript, shell and Go, and a word list checks them, so no model judges a name. A clean change prints nothing. The check is off until you type `/clean-code-naming:check-naming on` in a repository. It needs uv.
+Finds badly named functions and variables that a change adds, right after the install, with no setup in a repository. At the end of each Claude Code turn, Claude gets one note per bad name. A function starts with a verb. A variable is not vague, such as `tmp`, and does not end in a counter, such as `plan2`. Tree-sitter finds the names in Python, JavaScript, TypeScript, shell and Go, and a word list checks them, so no model judges a name. A clean change prints nothing. To silence one repository, type `/clean-code-naming:check-naming off` in it. To also stop a commit until each bad name is renamed or added to `.check-naming-allow`, type `/clean-code-naming:check-naming on`. It needs uv.
 
 **Install** · `claude plugin install clean-code-naming@21-cc-plugins`
 
