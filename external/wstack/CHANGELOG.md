@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.63.2 - 2026-12-24
+
+The report of a task stays the template page.
+
+- **fix:** The guard refuses a Claude artifact publish in a session with an open task, in answer me and in answer llm. It covers the `Artifact` tool and `publish_version`, `publish_files`, `edit_version`, and `create_from_type` of an artifacts server. The refusal tells the session to build the report with `build-task-page.sh` and to send the link in the Inbox. Before, nothing stopped a task session that chose an artifact. A session with no task still publishes, and `~/.wstack/guard-off` turns the rule off.
+
 ## 0.63.1 - 2026-12-23
 
 Two old bugs that the work on 0.63.0 found.
