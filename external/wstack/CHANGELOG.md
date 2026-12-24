@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.68.0 - 2026-12-25
+
+Two ideas of pstack, in wStack's own form, and an answer for the 8 ideas that the user listed.
+
+- **feat:** Behavior pin. A plan for a change that keeps the behavior and changes only the structure (a refactor, a move, a rename, a split, a cleanup) gets a check with the name `behavior pin`. A work step runs one command that shows the behavior, before any change, and saves its output as the baseline. The check runs the same command after the change and compares. A check that only compiles, lints, or starts the system is no pin. Before, such a plan had no rule for a before-and-after proof.
+- **feat:** Measured decision. In answer llm, when a short run in the work folder can settle a question, wStack runs each option and picks from the result. The Decision cell of `away-decisions.md` starts with `Measured:` and says what the run showed, so the report shows which answers come from a run. A measured run changes nothing outside the work folder. A choice of taste or product has no such run. Before, wStack picked from what it read.
+- **docs:** `docs/decisions.md` has the entry D-PSTACK. For each of the 8 pstack ideas (sharpen, reframe, teach, refactor then tdd, verification skill, formal verification skill, technical writing, unslop) it says what the idea is, where wStack does the same, and the verdict with its reason. It gives a recommendation for each open choice.
+- **docs:** `docs/spec.md` and `docs/why-and-how.md` describe the behavior pin and the measured decision.
+- **fix:** `tests/test_stack_cdn.sh` reads the server certificate with `openssl x509 -text`. Before, it used `-ext`, which the LibreSSL of macOS does not have, so the test failed in a shell that finds `/usr/bin/openssl` first.
+
 ## 0.67.0 - 2026-12-25
 
 A task that ends stops its programs and deletes its leftover pictures and videos, and four parts of old solutions are gone.
