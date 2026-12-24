@@ -1080,7 +1080,7 @@
     },
     {
       "name": "obsidian-kit",
-      "version": "4.0.0",
+      "version": "4.0.1",
       "sourceUrl": "https://github.com/21-BreakinCode/obsidian-kit",
       "taglineHtml": "One plugin for the vault: draw, format, tag",
       "summaryHtml": "<p>excali creates and refines Excalidraw drawings through ExcalidrawAutomate, lints the geometry, and reviews the real PNG render. format-note writes and checks notes by their note-type (map, concept, takeaway, literature, fleeting), with rules for ASCII diagrams and callouts. audit-tags finds false, duplicate, typo, and off-taxonomy tags and applies one approved rename plan with backups. session-wrap-up, session-recommend, and session-pick-up run when you type them, and turn a working session into take-aways and, after one approval, Zettelkasten cards in the vault. simple-mandarin writes and checks controlled Traditional Chinese. bases-pitfalls holds known traps of Obsidian Bases. A SessionStart hook primes Claude to treat the obsidian CLI as the source of truth. Vault opinions live in the vault file .obsidian-kit.json. No cross-plugin deps.</p>",
@@ -1126,6 +1126,16 @@
       "dependsOn": [],
       "config": [],
       "changelog": [
+        {
+          "version": "4.0.1",
+          "date": "2026-12-24",
+          "changes": [
+            {
+              "type": "fix",
+              "html": "<code>simple-mandarin</code> rules 3 and 4 say 「句子要短」 and no longer set a hard cap of 20 or 25 characters. The numbers stay in the rule catalog and in the self-check of the SessionStart text, as the point to consider a split. A hard cap made Chinese text choppy on models that follow it closely."
+            }
+          ]
+        },
         {
           "version": "4.0.0",
           "date": "2026-12-23",

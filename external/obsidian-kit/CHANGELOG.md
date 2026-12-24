@@ -1,3 +1,7 @@
+## 4.0.1 — 2026-12-24
+
+- **fix:** `simple-mandarin` rules 3 and 4 say 「句子要短」 and no longer set a hard cap of 20 or 25 characters. The numbers stay in the rule catalog and in the self-check of the SessionStart text, as the point to consider a split. A hard cap made Chinese text choppy on models that follow it closely.
+
 ## 4.0.0 — 2026-12-23
 
 - **BREAKING:** `create-excali` and `update-excali` are now one skill, `excali`.

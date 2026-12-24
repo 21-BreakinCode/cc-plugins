@@ -76,7 +76,7 @@ wStack runs each task as one pipeline in the Claude session where you start it. 
 
 ## Writing & Content
 
-### [obsidian-kit](https://github.com/21-BreakinCode/obsidian-kit) · `v4.0.0`
+### [obsidian-kit](https://github.com/21-BreakinCode/obsidian-kit) · `v4.0.1`
 
 *One plugin for the vault: draw, format, tag*
 
