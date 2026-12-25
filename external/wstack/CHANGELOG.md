@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.70.0 - 2026-12-26
+
+A service contract can say how to start and drive its service, and wStack checks the text that it posts for AI filler words.
+
+- **feat:** Proof recipe. A service contract can hold the optional section `proof_recipe`: the steps to start the service, to drive it as its user does, and to stop it. Each step has a name, a kind (`start`, `drive`, `stop`), one sentence, its command, and a ref to the file that shows the command. The contract check judges the shape, the contract note and the contract page show the part "Proof recipe", and a change to a source file of the recipe marks it stale. Before, a contract could not say how to run its service.
+- **feat:** The plan uses the recipe. The `contract-reader` agent puts the steps in the brief under `Proof recipe:`. A check of the plan that needs the running service takes its commands from those lines and marks each one as `recipe: <step>`. For a task that needs the running service, the reader proposes the first recipe of a contract in the gate patch. Before, each plan worked out the start command again.
+- **feat:** A rebuild keeps the recipe. The new draft check `recipe-kept` of `contract-verify-draft.sh` fails for a draft with no recipe when the live contract has one. Its evidence file is `check-recipe-kept.txt`.
+- **feat:** Writing check. `scripts/writing-check.sh` prints one line for each AI writing pattern in a text, with a hint for the rewrite. `scripts/writing-patterns.txt` holds 22 patterns in English. After a write of the outbound text or of a review reply draft, the session gets a note with the hits. The report shows the hits as a warning box on top of the Outbound section and of the Review points section. A hit never blocks a delivery. Before, wStack checked no text that it posts.
+- **docs:** `docs/decisions.md` has the entries D-RECIPE and D-WRITING, and D-PSTACK says that both ideas are built. `docs/spec.md` and `docs/why-and-how.md` describe the proof recipe and the writing check.
+- **change:** A contract with a proof recipe fails the contract check of a plugin older than 0.70.0. Update the plugin on each computer that reads the vault before a contract gets a recipe.
+
 ## 0.69.0 - 2026-12-25
 
 The permission prompt of Claude Code says what a wStack script does before you say yes.
