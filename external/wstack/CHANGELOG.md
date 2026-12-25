@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.71.0 - 2026-12-26
+
+A task can no longer start the Google Chrome app, and wStack stops each browser that a task leaves running.
+
+- **feat:** The browser lock. In a session with an open task, and in its helper agents, the guard refuses each step that starts the Google Chrome app or the Edge app: a browser script with the channel `chrome` or `msedge`, the flags `--channel` and `--browser`, the program of the app, `open -a` with the app, the write of a script file that asks for it, and `playwright-cli open` with no browser named. The refusal says how to use the headless shell. For a check that only Chrome can do, the model writes `- Not run:` with the reason.
+- **feat:** The sweep. `scripts/stop-leftovers.sh` stops each browser that a script started and that has no owner, and it closes each wStack browser session whose opening script is gone. It asks the program to end, waits 5 seconds, and forces it only then. Each stop is one printed line and one line in `~/.wstack/errors.log`. A browser of the user and a browser with a live script stay.
+- **feat:** The sweep runs by itself at the end of each turn and of the session (`scripts/stop-leftovers-hook.sh`, a `Stop` and `SessionEnd` hook that never blocks). `task-cleanup.sh` runs it for the task and closes the browser session of the task. The pause step, the cancel steps, and the audit of a closed pull request name the same command.
+- **fix:** The pause step no longer trusts `playwright-cli close` alone. The tool finds a session only from the folder where it was opened, and it exits 0 when it finds none. The sweep checks that the session process is gone.
+- **docs:** `docs/decisions.md` has the entry D-SHELL-LOCK. `docs/why-and-how.md`, `docs/spec.md`, and the README describe the lock, its limit, and the sweep.
+- **change:** The lock reads the text of a command only. A script file from before the task that asks for Chrome still runs, and the sweep stops what it leaves. A Bash command that writes a doc with the text `channel: 'chrome'` is refused in a task session: write such a doc with the Write tool.
+
 ## 0.70.0 - 2026-12-26
 
 A service contract can say how to start and drive its service, and wStack checks the text that it posts for AI filler words.
