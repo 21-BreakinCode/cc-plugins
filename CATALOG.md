@@ -52,7 +52,7 @@ Finds badly named functions and variables that a change adds, right after the in
 
 **Skills** · `check-naming`
 
-### [code-reviewer](https://github.com/21-BreakinCode/code-reviewer) · `v3.13.0`
+### [code-reviewer](https://github.com/21-BreakinCode/code-reviewer) · `v3.14.0`
 
 *Multi-agent PR review with a per-repo policy layer*
 
