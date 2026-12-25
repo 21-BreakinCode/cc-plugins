@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.69.0 - 2026-12-25
+
+The permission prompt of Claude Code says what a wStack script does before you say yes.
+
+- **feat:** A card in the permission prompt of each wStack script. When Claude Code asks before it runs a wStack script, the prompt shows four lines above the command: `Does`, `Changes`, `Reach`, and `Undo`, then the line that Claude wrote. A script that only reads says "Reads only. Changes nothing." A command with more than three scripts shows three cards and the names of the others. `scripts/script_card.py` is a new `PreToolUse` hook on Bash, after the guard. It gives no permission decision, so it adds no prompt and removes none, and a question of the guard shows under the card.
+- **feat:** `scripts/script-cards.ini` holds 119 cards for the 79 scripts that a skill, an agent, or a template tells Claude to run. A script with verbs, such as `contract-edit.sh` or `task-state.py`, has one card for each verb. A wStack script with no card shows "no card yet" in the prompt, and the hook writes a line in `~/.wstack/errors.log`. If a text names a script or a verb with no card, `tests/test_script_card.sh` fails.
+- **docs:** `docs/decisions.md` has the spike S-card and the decision D-CARD. `docs/spec.md`, `docs/why-and-how.md`, and `README.md` describe the card.
+
 ## 0.68.0 - 2026-12-25
 
 Two ideas of pstack, in wStack's own form, and an answer for the 8 ideas that the user listed.
