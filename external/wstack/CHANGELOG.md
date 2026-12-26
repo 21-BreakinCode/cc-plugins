@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.72.0 - 2026-12-26
+
+The card in the permission prompt is short, and its first line says what needs your attention.
+
+- **change:** The card starts with a verdict line, such as "⚠ Step 3 has NO UNDO. This computer only." It names each step with no undo, each step that other people see, each step that can do more than its card says, and each script with no card.
+- **change:** Each script is one short step: its kind (READ, CHANGE, DELETE, or SEND), its action, a line for a side effect if it has one, and a line for the undo. A command with three scripts gives 11 lines and not 16. Five steps show in full, and not three.
+- **change:** All 120 card texts in `scripts/script-cards.ini` are written again in plain words, with new keys: `kind`, `does`, `also`, `undo` or `no_undo`, and `reach`. `tests/test_script_card.sh` fails for a text that is too long, that holds two sentences, that starts with no command verb, or that has a word of the ban list. It needs no writing plugin.
+- **docs:** `docs/decisions.md` has the entry D-CARD-SHORT. `docs/spec.md`, `docs/why-and-how.md`, and the README describe the new card.
+
 ## 0.71.0 - 2026-12-26
 
 A task can no longer start the Google Chrome app, and wStack stops each browser that a task leaves running.
